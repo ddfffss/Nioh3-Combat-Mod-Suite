@@ -1,0 +1,8 @@
+分享版已内置 dinput8.dll（MIT 许可）与默认 LooseFileLoader.ini。
+如需启用散文件功能（妖怪技模型 / 残心音画 / 太刀双招），请从原作者发布页下载适配当前游戏的 Loose File Loader：
+https://www.nexusmods.com/nioh3/mods/90
+
+将下载的原包（ZIP / 7z / RAR）或解压出的 LooseFileLoader.dll 直接放入本目录，或在管理器「前置、备份与诊断」页点击「导入原包」。
+
+已有文件一律保留。纯冲 A 滑板鞋模式不需要任何前置。请退出游戏后再操作。
+感谢 kassent 制作并分享 NIOH3-Plugin-Loader 与 Loose File Loader。

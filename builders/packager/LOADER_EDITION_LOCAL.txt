@@ -1,0 +1,3 @@
+本包为 **自用离线版（Local-Only）**，内含从源码编译的 `dinput8.dll`、`LooseFileLoader.dll` 与默认配置。**请勿对外转传本离线版。**
+
+This is a **Local-Only private edition** bundling `dinput8.dll` and `LooseFileLoader.dll`. **DO NOT REDISTRIBUTE.**

@@ -1,0 +1,52 @@
+{
+  "schema_version": "2.0.0",
+  "game_version": "Nioh 3 Steam v2.02.0",
+  "verified_against": "<MODDING_TOOLS_DIR>\\evidence\\runtime-code\\text.bin (59,638,411 bytes, .text RVA 0x1000)",
+  "notes": "Phase-1 v2.0.0 binary-verified 28-byte AOB additions (58 -> 62 total). All 4 patterns have exact_match_count == 1 AND masked_match_count == 1.",
+  "anchors": [
+    {
+      "name": "GetPlayerLockOnTarget",
+      "rva": "0x020D5FC8",
+      "aob_offset": 16,
+      "aob_28b": "E8 D7 1D 49 FE 84 C0 74 0C 49 8B C8 48 83 C4 28 E9 07 00 00 00 33 C0 48 83 C4 28 C3",
+      "aob_28b_masked": "E8 ?? ?? ?? ?? 84 C0 74 0C 49 8B C8 48 83 C4 28 E9 ?? ?? ?? ?? 33 C0 48 83 C4 28 C3",
+      "aob_match_count": 1,
+      "aob_masked_match_count": 1,
+      "signature": "void* __fastcall GetPlayerLockOnTarget()",
+      "verified_semantics": "Returns Character* directly (from LockOnCameraState+0x520 via 0x020D5FF4 -> 0x00567054), or nullptr if not locked on."
+    },
+    {
+      "name": "Model_StartDissolveFade",
+      "rva": "0x002BC5DC",
+      "aob_offset": 0,
+      "aob_28b": "83 61 0C 00 0F 57 C0 0F 2F C2 F3 0F 10 59 08 F3 0F 11 19 F3 0F 11 49 04 F3 0F 11 51",
+      "aob_28b_masked": "83 61 0C 00 0F 57 C0 0F 2F C2 F3 0F 10 59 08 F3 0F 11 19 F3 0F 11 49 04 F3 0F 11 51",
+      "aob_match_count": 1,
+      "aob_masked_match_count": 1,
+      "signature": "void __fastcall Model_StartDissolveFade(void* model_plus_0x240, float target_opacity_0_to_1, float duration_frames_60)",
+      "verified_semantics": "Opacity fade on Model+0x240 (1.0f = opaque/visible, 0.0f = dissolved/invisible; Model_Draw skips draw when [model+0x248] <= 0.0f). Safe on player body and EquipMgr part models (0x003FDBD1)."
+    },
+    {
+      "name": "Camera_Quake",
+      "rva": "0x00A12200",
+      "aob_offset": 0,
+      "aob_28b": "48 83 EC 28 8B C1 48 8B 0D 83 F2 D3 03 48 85 C9 74 14 4C 8B C2 48 81 C1 40 07 00 00",
+      "aob_28b_masked": "48 83 EC 28 8B C1 48 8B 0D ?? ?? ?? ?? 48 85 C9 74 14 4C 8B C2 48 81 C1 40 07 00 00",
+      "aob_match_count": 1,
+      "aob_masked_match_count": 1,
+      "signature": "void __fastcall Camera_Quake(uint32_t quake_id, const alignas(16) Vec4* world_pos, float scale)",
+      "verified_semantics": "Triggers vanilla camera shake preset (1..30 from .data table 0x044C1F10). world_pos must be 16-byte aligned (read via movaps). Preset 11 = crisp 8f burst (Morph Enter); Preset 1 = heavy 30f vertical slam (Impact)."
+    },
+    {
+      "name": "Sound_PlaySE2D",
+      "rva": "0x0034EE84",
+      "aob_offset": 0,
+      "aob_28b": "48 83 EC 28 33 C0 89 4C 24 38 48 8B 0D CB 48 27 04 89 44 24 3C 48 85 C9 74 16 48 8B",
+      "aob_28b_masked": "48 83 EC 28 33 C0 89 4C 24 38 48 8B 0D ?? ?? ?? ?? 89 44 24 3C 48 85 C9 74 16 48 8B",
+      "aob_match_count": 1,
+      "aob_masked_match_count": 1,
+      "signature": "uint32_t __fastcall Sound_PlaySE2D(uint32_t se_id)",
+      "verified_semantics": "Null-safe 2D SE trigger via g_SoundMgr (0x045C3760) + 0x1B0 audioSys. Uses same 32-bit SE ID namespace as 0x003ECFB4 (e.g. 0x0B356E6B player burst activation SE)."
+    }
+  ]
+}

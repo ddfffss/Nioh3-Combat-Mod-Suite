@@ -1,0 +1,10 @@
+{
+  "before": "fdc6050c03954821bf80bb43c80f066926c32bdad69e319f6912f14fa7b203a5",
+  "after": "979f64b8d4d1abb403912aafa44453dbffbfa8eaf86d4280b055ee95f7d9199f",
+  "probe": "5cfdef8e00ff59e52547ed2ccd89c6aa61539da43a46409f9e61f98bc052eaf0",
+  "observe": true,
+  "rules": false,
+  "score_interface": true,
+  "rank_header": "b96384b6630da91d8ccf022da8b4cd842e409623d045f3b1dbcedb02678eb64e",
+  "soul_core_json": "399a24b78d1a81fd3bea508a0eec995bd02bb04c1d64d50075fb14678d8692e4"
+}

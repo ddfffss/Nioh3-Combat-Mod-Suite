@@ -1,0 +1,4 @@
+自用离线版已内置 dinput8.dll、LooseFileLoader.dll 与默认配置。请勿公开转传本离线版压缩包。
+
+已有文件一律保留。纯冲 A 滑板鞋模式不需要任何前置。请退出游戏后再操作。
+感谢 kassent 制作并分享 NIOH3-Plugin-Loader 与 Loose File Loader。

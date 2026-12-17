@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>${name} · 特效材质对照</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#314159;--soft:#aab8cf;--accent:#94f3e7}
+body{margin:0 auto;padding:clamp(16px,3vw,48px);max-width:1510px;background:#0d1421;color:#f3f6fd;
+font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header,.legend,h2,.window,.jump,nav{display:flex;align-items:center;gap:12px}
+header,.legend,h2{justify-content:space-between}
+header{margin-bottom:20px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3vw,38px);letter-spacing:.03em}
+h2{font-size:21px}h3{font-weight:500;font-size:15px;margin-top:22px;border-top:1px solid var(--line);padding-top:15px}
+.meta{overflow-wrap:anywhere;line-height:1.75}small,.window span,dt,footer{color:var(--soft);font-size:13px;font-weight:400}
+code{font:13px Consolas,monospace;color:#9daac0}b{color:var(--accent);font-weight:500;letter-spacing:.08em}
+button{color:#d8e2f5;border:1px solid var(--line);background:#121e30;border-radius:8px;
+font:inherit;font-size:14px;cursor:pointer;padding:8px 14px}
+button small{margin-left:7px}button:hover,button:focus-visible{border-color:var(--accent)}
+button[aria-pressed=true]{color:var(--accent);border-color:#60b0ab;background:#17323a}
+nav{flex-wrap:wrap;gap:8px;margin-bottom:16px}
+section:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) clamp(324px,28%,370px);gap:16px}
+article,aside{background:#121d2e;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+article{display:flex;flex-direction:column;justify-content:space-between}
+.legend,.jump{padding:14px 20px;font-size:14px}.jump{justify-content:center;flex-wrap:wrap;gap:6px}
+.legend span:last-child{color:var(--accent)}.stage{display:grid;place-items:center;flex:1;background:#182236}
+.frame{width:100%;position:relative;overflow:hidden;--pct:50%;isolation:isolate}
+.frame img,.frame input{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.frame input{opacity:0;cursor:ew-resize;touch-action:pan-y;appearance:none}
+.frame input::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
+.frame:focus-within{outline:2px solid var(--accent);outline-offset:-2px}
+.base{clip-path:inset(0 calc(100% - var(--pct)) 0 0)}
+.cursor{position:absolute;inset:0 auto 0 var(--pct);width:1px;background:#e1fffddd;pointer-events:none}
+.cursor:after{content:"↔";position:absolute;left:0;top:50%;transform:translate(-50%,-50%);border-radius:50%;
+width:30px;text-align:center;line-height:30px;font-weight:bold;background:#eafffd;color:#0d1421}
+.frame.full .cursor{display:none}
+aside{padding:20px;align-self:start}
+.window{padding:17px 0;margin-top:14px;border-block:1px solid var(--line);gap:20px;font-size:13px;color:var(--soft)}
+.uv{width:88px;height:88px;overflow:visible}
+strong{font:600 19px/1.8 "Segoe UI",sans-serif;color:var(--accent);display:block}
+dl{display:grid;grid-template-columns:auto 1fr;gap:10px 6px;margin:17px 0 4px;font-size:14px}
+dd{margin:0;text-align:right}footer{margin-top:20px;max-width:92ch}
+@media(max-width:850px){section:not([hidden]){grid-template-columns:1fr}aside{width:100%}
+.legend,.jump{padding:12px;font-size:12px}.jump button{font-size:12px;padding:8px}
+button{padding:7px 10px}button small{display:none}.meta small{display:block}}
+</style>
+<body>
+<header>
+  <div><b>G1EM　/　BLENDER 离线预览</b><h1>特效材质对照</h1></div>
+  <div class="meta">${name}　<code>${source}</code><br>${texture}　<code>${dds}</code>　<small>${size}</small></div>
+</header>
+<nav aria-label="选择子网格">${controls}</nav>
+<main>${panels}</main>
+<footer>
+<p>拖动分界线或使用方向键查看同一机位的两次渲染。每层独立取景，单独看层时不能比较实际尺寸。</p>
+<p>取样统计按原始 UV 在第 0 级贴图重复寻址，取每个顶点最近的纹素。图中使用 Blender 插值和透明混合。游戏的 UV 动画、光照、曝光、发射器与残影还要结合实机确认。</p>
+</footer>
+<script>
+for(const button of document.querySelectorAll("nav button")){
+  button.onclick=()=>{
+    for(const entry of document.querySelectorAll("nav button")){
+      entry.setAttribute("aria-pressed",String(entry===button))
+      document.getElementById(entry.getAttribute("aria-controls")).hidden=entry!==button
+    }
+  }
+}
+for(const article of document.querySelectorAll("article")){
+  const range=article.querySelector("input"),frame=range.parentElement
+  range.oninput=()=>{
+    frame.style.setProperty("--pct",range.value+"%")
+    frame.classList.toggle("full",["0","100"].includes(range.value))
+  }
+  for(const button of article.querySelectorAll("button")){
+    button.onclick=()=>{range.value=button.dataset.pct;range.oninput()}
+  }
+}
+</script>
+</body>
+</html>

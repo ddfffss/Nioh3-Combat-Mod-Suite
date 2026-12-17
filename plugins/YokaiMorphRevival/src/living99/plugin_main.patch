@@ -1,0 +1,106 @@
+--- a/src/plugin_main.cpp
++++ b/src/plugin_main.cpp
+@@ -33,6 +33,10 @@
+ #include "soul_core_stat_scaler.hpp"
+ #include "summon_and_reiryoku.hpp"
+ #include "v3_ui_shared_state.hpp"
++#include "living99/mode.hpp"
++#if YMR_LIVING99_OBSERVE
++#include "living99/probe.hpp"
++#endif
+ #include "style99/rank_snapshot.hpp"
+ #if YMR_STYLE_CAPTURE
+ #include "style99/c1_observer.hpp"
+@@ -119,6 +123,9 @@
+ }
+ #endif
+ 
++#if YMR_LIVING99_OBSERVE
++c1living::Probe g_living99;
++#endif
+ std::mutex    g_log_mutex{};
+ std::ofstream g_log_file{};
+ 
+@@ -462,6 +469,9 @@
+         g_style.Clear(); g_style_rank={}; g_style_view={};
+ #endif
+         PublishUiSnapshot(nullptr, guard, frame_state);
++#if YMR_LIVING99_OBSERVE
++        g_living99.Tick(g_arbiter_tick_id,0,false,0,{},&LogLine);
++#endif
+         return;
+     }
+ 
+@@ -562,6 +572,20 @@
+                 style.rank.rank,style.view.bar,style.rank.trusted?1:0);
+ #endif
+     PublishUiSnapshot(player, guard, frame_state);
++#if YMR_LIVING99_OBSERVE
++    const unsigned living_busy=unsigned(g_morph.IsMorphActive()) | (unsigned(g_morph.IsPlayerFullyHidden())<<1)
++        | (unsigned(g_burst_ctrl.IsActive())<<2) | (unsigned(g_gs_revival.HasPendingCast())<<3)
++        | (unsigned(g_gs_revival.IsTalismanCastActive())<<4) | (unsigned(g_gs_revival.HasActiveGsSummon())<<5)
++        | (unsigned(g_burst_ctrl.HasPendingRetaliation())<<6);
++#if YMR_STYLE_CAPTURE
++    const auto& living_rank=g_style_rank;
++#else
++    const c1style::RankSnapshot living_rank{};
++#endif
++    g_living99.Tick(g_arbiter_tick_id,reinterpret_cast<std::uintptr_t>(player),
++        guard==yokai::WatchdogReason::None && frame_state==1u && std::isfinite(delta_frames_60)
++        && delta_frames_60>0.0f,living_busy,living_rank,&LogLine);
++#endif
+ }
+ 
+ // ---------------------------------------------------------------------------
+@@ -569,6 +593,9 @@
+ // ---------------------------------------------------------------------------
+ 
+ void OnInputGatewayMidHook(SafetyHookContext& ctx) {
++#if YMR_LIVING99_OBSERVE
++    const auto living_before = g_living99.Input(ctx);
++#endif
+     g_input_gw.HandleMidHook(
+         ctx,
+         g_morph.IsMorphActive(),
+@@ -576,6 +603,9 @@
+         g_api.fn_is_in_ranged_aim,
+         &g_input_phys_api,
+         g_gs_revival.TriggerMode());
++#if YMR_LIVING99_OBSERVE
++    g_living99.KeysSeen(living_before,g_living99.Input(ctx),&LogLine);
++#endif
+ }
+ 
+ void OnUiInputAfterPollMidHook(SafetyHookContext& ctx) {
+@@ -645,7 +675,16 @@
+     if (g_morph.ShouldBlockGrabStart(target_char, local_player, burst_grab)) {
+         return false;
+     }
++#if YMR_LIVING99_OBSERVE
++    const bool accepted=g_hook_grab_start.call<bool>(attacker_fsm, target_char, arg3);
++    if (target_char==local_player && local_player) {
++        g_living99.Grab(reinterpret_cast<std::uintptr_t>(attacker_fsm),
++                        reinterpret_cast<std::uintptr_t>(local_player),accepted,&LogLine);
++    }
++    return accepted;
++#else
+     return g_hook_grab_start.call<bool>(attacker_fsm, target_char, arg3);
++#endif
+ }
+ 
+ void OnHitResultCanHitGateMidHook(SafetyHookContext& ctx) {
+@@ -930,6 +969,14 @@
+ 
+         // Bind APIs & controllers BEFORE activating hooks
+         g_api.BindFromResolved(resolved);
++#if YMR_LIVING99_OBSERVE
++        if (c1living::MatchesBuild(mod.module_base,mod.image_size)) {
++            g_living99.Bind(mod.module_base+0x4709B50u);
++            LogLine("[99 P1] observe=1 rules=0 game_writes=0 input=1:AE,2:14");
++        } else {
++            LogLine("[99 P1] observe=0 rules=0 layout_mismatch");
++        }
++#endif
+         g_owned_inv_api.BindFromResolved(resolved);
+         g_burst_api.BindFromResolved(resolved);
+         g_gs_api.BindFromResolved(resolved);

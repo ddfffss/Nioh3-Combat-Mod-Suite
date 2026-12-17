@@ -1,0 +1,573 @@
+# =====================================================================================
+#  HIJACK REGISTRY  —  every place our mods intercept, overwrite or borrow game behaviour
+# =====================================================================================
+#  Checked by:  python tools/harness/check_hijacks.py     (fails on unregistered sites)
+#
+#  RULES (see AGENTS.md):
+#   * Any new hook / ctx register rewrite / game-memory write / mutating native call /
+#     archive patch / loose-file override / borrowed native ID MUST be added here first.
+#   * scope:
+#       mod_only  – only ever touches objects/IDs the mod created (safe for vanilla)
+#       guarded   – code path runs for vanilla too, but early-returns unless a mod context is armed
+#       global    – changes behaviour of vanilla flows (HIGH conflict risk; needs a plan to remove)
+#   * scope_verified: true only after a code review / live test proved the guard.
+#   * shared_with_vanilla: does vanilla content also use the target (function, table row, ID, asset)?
+# -------------------------------------------------------------------------------------
+
+meta:
+  game_build: "2.0.2.0"
+  last_reviewed: "2026-12-08"
+  owners:
+    yokai.core: 仁王3妖怪技变身复活 plugin_main (dispatcher / tick)
+    yokai.morph: proxy morph (yokai skills via hidden player + summon child)
+    yokai.burst: burst counter (妖反)
+    yokai.gs: guardian spirit ult (天御鸟) + classic GS
+    yokai.input: LT gateway / input remap
+    yokai.stat: soul-core stat scaler / kasha drain
+    yokai.summon: summon & reiryoku
+    yokai.inventory: read-only soul core bag scan
+    yokai.ui: DX12 overlay / HUD / shrine menu
+    yokai.arbiter: unified ActionArbiter (sole caller of fn_fsm_force_change_action, fn_char_set_pos_full, fn_char_set_yaw_deg)
+    uss: 仁王3武技槽位魔改 UnrestrictedSkillSlots.dll
+    uss.skill_scroll: UnrestrictedSkillSlots Customize Skills row window and hit testing
+    uss.skill_menu: UnrestrictedSkillSlots canonical skill menu filters
+    skates: 仁王3冲A滑板鞋优化 (data only)
+    lfl: LooseFileLoader (3rd party, kassent)
+
+# -------------------------------------------------------------------------------------
+# 1. CODE HOOKS  (auto-detected; key = file + symbol)
+# -------------------------------------------------------------------------------------
+hooks:
+  - id: H01
+    match: {file: plugin_main.cpp, symbol: OnInputGatewayMidHook}
+    target: PlayerInputCtrl_MidHook_AimGateway (0x43647C)
+    owner: yokai.input
+    effect: rewrites held/pressed bitsets on stack, wipes native InputRingBuf (ic+0x9B0) and hold frames (ic+0xA4); swallows ~60 input codes while LT held
+    scope: global
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: high
+    dispatches_to: [yokai.morph, yokai.burst, yokai.gs]
+  - id: H02
+    match: {file: plugin_main.cpp, symbol: OnUiInputAfterPollMidHook}
+    target: UI_InputMgr_AfterPoll (0x4354AF)
+    owner: yokai.ui
+    effect: masks UI input while shrine overlay is open
+    scope: guarded
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: low
+  - id: H03
+    match: {file: plugin_main.cpp, symbol: OnGameMainTickMidHook}
+    target: GameMain_Tick_PostPlayer (0x39E5AB)
+    owner: yokai.core
+    effect: single per-frame tick for morph, burst, gs, inventory scan, loadout, HUD, WATCHDOG
+    scope: global
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: high
+    notes: idle watchdog now disabled by default (EnableVanillaSealWatchdog=0) and whitelists 0x28BC..0x28C1
+    dispatches_to: [yokai.morph, yokai.burst, yokai.gs, yokai.inventory, yokai.ui]
+  - id: H04
+    match: {file: plugin_main.cpp, symbol: OnCharSubmitRenderPostHideMidHook}
+    target: Char_SubmitRender_PostHide (0x404D7C)
+    owner: yokai.morph
+    effect: hides player model while proxy-morphed
+    scope: guarded
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: med
+  - id: H05
+    match: {file: plugin_main.cpp, symbol: OnMasterDamageStatScaleMidHook}
+    target: MasterDamage_ScaleOutgoingAndDR (0x7960B5)
+    owner: yokai.stat
+    effect: soul-core stat scaling + kasha life drain
+    scope: guarded
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: med
+  - id: H06
+    match: {file: plugin_main.cpp, symbol: OnMasterDamageScaleDRMidHook}
+    target: MasterDamage_ScaleDR (0x7962BB)
+    owner: yokai.morph
+    effect: damage reduction while morphed / bursting
+    scope: guarded
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: med
+    dispatches_to: [yokai.morph, yokai.burst]
+  - id: H07
+    match: {file: plugin_main.cpp, symbol: OnApplyHpDamageMidHook}
+    target: ApplyHpDamage (0x786C84)
+    owner: yokai.morph
+    effect: scales incoming HP damage (ctx.rdx)
+    scope: guarded
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: med
+    dispatches_to: [yokai.morph, yokai.burst]
+  - id: H08
+    match: {file: plugin_main.cpp, symbol: OnProcessHitResultSuperArmorMidHook}
+    target: ProcessHitResult_SuperArmor (0x327C9F)
+    owner: yokai.morph
+    effect: grants super armor (ctx.rsi)
+    scope: guarded
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: med
+    dispatches_to: [yokai.morph, yokai.burst]
+  - id: H09
+    match: {file: plugin_main.cpp, symbol: OnHitAcceptGrabBlockMidHook}
+    target: HitAccept_GrabBlock (0x117A99F)
+    owner: yokai.morph
+    effect: redirects ctx.rip to reject epilogue 0x117C6ED (blocks grab hits)
+    scope: guarded
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: high
+    notes: during Burst Counter (FeralDash/PhantomParry) without active Proxy-Morph, lets Red Burst Grabs (ctx.rsi in Red Burst, Ghidra-verified FUN_14117a6d0) pass through to H15 (78A7FE)
+    dispatches_to: [yokai.morph, yokai.burst]
+  - id: H10
+    match: {file: plugin_main.cpp, symbol: OnGrabStartDetour}
+    target: Grab_Start (0xA51B84) INLINE detour
+    owner: yokai.morph
+    effect: returns false to cancel grab start
+    scope: guarded
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: high
+    dispatches_to: [yokai.morph, yokai.burst]
+  - id: H11
+    match: {file: plugin_main.cpp, symbol: OnBurstBreakCheck327432MidHook}
+    target: ProcessHitResult_AfterBurstBreakCheck (0x327432)
+    owner: yokai.burst
+    effect: promotes native Burst Break (ctx.rax)
+    scope: guarded
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: high
+  - id: H12
+    match: {file: plugin_main.cpp, symbol: OnBurstBreakReact327D0AMidHook}
+    target: ProcessHitResult_BurstBreakReact (0x327D0A)
+    owner: yokai.burst
+    effect: forces burst-break hit reaction (ctx.rax)
+    scope: guarded
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: high
+  - id: H13
+    match: {file: plugin_main.cpp, symbol: OnBurstBreakDmg795CA4MidHook}
+    target: MasterDamage_AfterBurstBreakCheck (0x795CA4)
+    owner: yokai.burst
+    effect: burst-break damage branch (ctx.rax)
+    scope: guarded
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: high
+  - id: H14
+    match: {file: plugin_main.cpp, symbol: OnOnmyoBoxCalcStatAfterSlot0MidHook}
+    target: OnmyoBox_CalcStat_AfterSlot0 (0x1AB3C44) optional
+    owner: yokai.stat
+    effect: swaps in mod soul-core ItemInstance (ctx.rax) for yang slot 0
+    scope: guarded
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: high
+  - id: H15
+    match: {file: plugin_main.cpp, symbol: OnHitResultCanHitGateMidHook}
+    target: HitResult_CanHit_Gate (0x78A7FE) optional
+    owner: yokai.morph
+    effect: morph drops hits from dissolving child (rax=0); burst cancels red-attack hit + queues synthetic retaliation
+    scope: guarded
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: high
+    notes: intercepts live Red Burst hits (*(u8*)(rbx+0x14C) != 0) even when Feral 0x271C dodge i-frames caused HitResult_CanHit to return al=0 (Ghidra-verified FUN_14078a7f0 -> FUN_14078ac18 -> FUN_1402a3264)
+    dispatches_to: [yokai.morph, yokai.burst]
+  - id: H16
+    match: {file: plugin_main.cpp, symbol: OnSpawnActorHitboxMidHook}
+    target: SpawnActorHitbox (0x2B7F30) optional
+    owner: yokai.morph
+    effect: blocks hitbox creation (ctx.r8=0) for actors owned by a dissolving child
+    scope: guarded
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: high
+    notes: ctx.r8 = 0 (param_3 == 0) early-return is Ghidra-verified safe in FUN_1402b7f30
+  - id: H17
+    match: {file: plugin_main.cpp, symbol: OnShapeHitboxCreateMidHook}
+    target: ShapeHitboxCreate (0x5CA5D8) optional
+    owner: yokai.morph
+    effect: same as H16 for shape hitboxes
+    scope: guarded
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: high
+    notes: ctx.r8 = 0 (param_3 == 0) early-return is Ghidra-verified safe in FUN_1405ca5d8
+  - id: H18
+    match: {file: plugin_main.cpp, symbol: OnReiryokuAddMidHook}
+    target: ReiryokuMgr_AddReiryoku (0x623E88) — only if gain scale != 1
+    owner: yokai.summon
+    effect: scales spirit gauge gain
+    scope: global
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: med
+  - id: H19
+    match: {file: dx12_overlay_hook.cpp, symbol: DetourPresent}
+    target: IDXGISwapChain::Present (inline)
+    owner: yokai.ui
+    effect: draws overlay
+    scope: mod_only
+    scope_verified: true
+    shared_with_vanilla: no
+    risk: low
+    notes: conflicts possible with other overlays (ReShade, Steam, RTSS) — chain-friendly via SafetyHook
+  - id: H20
+    match: {file: dx12_overlay_hook.cpp, symbol: DetourResizeBuffers}
+    target: IDXGISwapChain::ResizeBuffers (inline)
+    owner: yokai.ui
+    effect: releases overlay RTVs
+    scope: mod_only
+    scope_verified: true
+    shared_with_vanilla: no
+    risk: low
+  - id: H21
+    match: {file: dx12_overlay_hook.cpp, symbol: DetourExecuteCommandLists}
+    target: ID3D12CommandQueue::ExecuteCommandLists (inline)
+    owner: yokai.ui
+    effect: captures command queue
+    scope: mod_only
+    scope_verified: true
+    shared_with_vanilla: no
+    risk: low
+  - id: H22
+    match: {file: dx12_overlay_hook.cpp, symbol: OverlayWndProc}
+    target: game window WndProc subclass
+    owner: yokai.ui
+    effect: keyboard/mouse for shrine menu, swallows input while open
+    scope: guarded
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: low
+  - id: H23
+    match: {file: plugin_main.cpp, symbol: Site1MidHookCallback, project: uss}
+    target: StartOrChainAction (0x35BDFA)
+    owner: uss
+    effect: skill slot filter on action start
+    scope: global
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: med
+    notes: every ForceChangeAction from yokai.* also flows through here (semantic coupling, no coordination)
+  - id: H24
+    match: {file: plugin_main.cpp, symbol: Site2MidHookCallback, project: uss}
+    target: EvaluateTransitions (0x480BB5)
+    owner: uss
+    effect: FSM transition filter
+    scope: global
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: med
+  - id: H25
+    match: {file: skill_scroll.cpp, symbol: ScrollRender, project: uss}
+    target: CustomizeSkills (0x01F2A5B2)
+    owner: uss.skill_scroll
+    effect: use a ten-row view for a synchronous native redraw
+    scope: guarded
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: med
+  - id: H26
+    match: {file: skill_scroll.cpp, symbol: ScrollPreserveCursor, project: uss}
+    target: CustomizeSkills (0x01F2B4D0)
+    owner: uss.skill_scroll
+    effect: limit paint count and preserve the absolute cursor range
+    scope: guarded
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: med
+  - id: H27
+    match: {file: skill_scroll.cpp, symbol: ScrollAlternateLimit, project: uss}
+    target: CustomizeSkills (0x01EB35F5)
+    owner: uss.skill_scroll
+    effect: limit the alternate paint loop to the physical row count
+    scope: guarded
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: med
+  - id: H28
+    match: {file: skill_scroll.cpp, symbol: ScrollMouse, project: uss}
+    target: CustomizeSkills (0x01F60B28)
+    owner: uss.skill_scroll
+    effect: map hovered row to absolute item after hit testing
+    scope: guarded
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: med
+  - id: H29
+    match: {file: skill_scroll.cpp, symbol: ScrollHighlight, project: uss}
+    target: CustomizeSkills (0x01F726C7)
+    owner: uss.skill_scroll
+    effect: present a relative highlight on long skill lists
+    scope: guarded
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: med
+  - id: H30
+    match: {file: skill_menu.cpp, symbol: SamuraiDirectory, project: uss}
+    target: CustomizeSkills (0x01F03450)
+    owner: uss.skill_menu
+    effect: match eligible samurai commands in the directory
+    scope: guarded
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: med
+  - id: H31
+    match: {file: skill_menu.cpp, symbol: NinjaDirectory, project: uss}
+    target: CustomizeSkills (0x01F02914)
+    owner: uss.skill_menu
+    effect: match eligible ninja commands in the directory
+    scope: guarded
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: med
+  - id: H32
+    match: {file: skill_menu.cpp, symbol: SlotAvailability, project: uss}
+    target: CustomizeSkills (0x01EA2B0E)
+    owner: uss.skill_menu
+    effect: offer active commands to the native unlock check
+    scope: guarded
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: med
+  - id: H33
+    match: {file: skill_menu.cpp, symbol: SlotCandidates, project: uss}
+    target: CustomizeSkills (0x01EB2998)
+    owner: uss.skill_menu
+    effect: match eligible skills in the alternate list
+    scope: guarded
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: med
+  - id: H34
+    match: {file: skill_menu.cpp, symbol: LoadoutCandidates, project: uss}
+    target: CustomizeSkills (0x01F2A786)
+    owner: uss.skill_menu
+    effect: match eligible skills in the loadout list
+    scope: guarded
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: med
+  - id: H35
+    match: {file: skill_menu.cpp, symbol: DirectoryLayout, project: uss}
+    target: CustomizeSkills (0x01EFAD86)
+    owner: uss.skill_menu
+    effect: bind the 40 native widgets on a full directory draw
+    scope: guarded
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: med
+  - id: H36
+    match: {file: skill_menu.cpp, symbol: DirectoryScroll, project: uss}
+    target: CustomizeSkills (0x01F6DB91)
+    owner: uss.skill_menu
+    effect: repaint rebound rows and preserve the directory scroll offset
+    scope: guarded
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: med
+  - id: H37
+    match: {file: skill_menu.cpp, symbol: DirectoryMouse, project: uss}
+    target: CustomizeSkills (0x01F60AC9)
+    owner: uss.skill_menu
+    effect: resolve the logical row for a directory mouse hit
+    scope: guarded
+    scope_verified: false
+    shared_with_vanilla: yes
+    risk: med
+
+# -------------------------------------------------------------------------------------
+# 2. MID-HOOK REGISTER REWRITES  (auto-detected; key = file + function)
+# -------------------------------------------------------------------------------------
+ctx_mutations:
+  - {id: C01, match: {file: burst_counter_controller.cpp, function: "BurstCounterController::HandleHitResultCanHitGate_78A7FE"}, via: H15, owner: yokai.burst, effect: "rax=0 drops hit", scope: guarded}
+  - {id: C02, match: {file: burst_counter_controller.cpp, function: "BurstCounterController::HandleAfterBurstBreakCheck_327432"}, via: H11, owner: yokai.burst, effect: "forces burst-break flag", scope: guarded}
+  - {id: C03, match: {file: burst_counter_controller.cpp, function: "BurstCounterController::HandleBurstBreakReact_327D0A"}, via: H12, owner: yokai.burst, effect: "forces ground burst reaction", scope: guarded}
+  - {id: C04, match: {file: burst_counter_controller.cpp, function: "BurstCounterController::HandleMasterDamageBurstBreak_795CA4"}, via: H13, owner: yokai.burst, effect: "forces burst-break damage branch", scope: guarded}
+  - {id: C05, match: {file: proxy_morph_controller.cpp, function: "ProxyMorphController::HandleHitboxCreateMidHook"}, via: H16/H17, owner: yokai.morph, effect: "r8=0 blocks hitbox (Ghidra-verified safe early-return in FUN_1402b7f30 & FUN_1405ca5d8)", scope: guarded}
+  - {id: C06, match: {file: proxy_morph_controller.cpp, function: "ProxyMorphController::HandleHitResultCanHitGateDissolve_78A7FE"}, via: H15, owner: yokai.morph, effect: "rax=0 drops hit from dissolving child", scope: guarded}
+  - {id: C07, match: {file: proxy_morph_controller.cpp, function: "ProxyMorphController::HandleApplyHpDamageDR"}, via: H07, owner: yokai.morph, effect: "rdx=scaled damage", scope: guarded}
+  - {id: C08, match: {file: proxy_morph_controller.cpp, function: "ProxyMorphController::HandleProcessHitResultSuperArmor"}, via: H08, owner: yokai.morph, effect: "rsi super armor", scope: guarded}
+  - {id: C09, match: {file: proxy_morph_controller.cpp, function: "ProxyMorphController::HandleHitAcceptGrabBlock"}, via: H09, owner: yokai.morph, effect: "rip -> reject epilogue", scope: guarded}
+  - {id: C10, match: {file: soul_core_stat_scaler.cpp, function: "SoulCoreStatScaler::HandleOnmyoBoxCalcStatAfterSlot0_1AB3C44"}, via: H14, owner: yokai.stat, effect: "rax = mod ItemInstance", scope: guarded}
+  - {id: C11, match: {file: slot_filter.cpp, function: HandleSite1MidHook}, via: H23, owner: uss, effect: "rax filter result", scope: global}
+  - {id: C12, match: {file: slot_filter.cpp, function: HandleSite2MidHook}, via: H24, owner: uss, effect: "rax transition allow/deny", scope: global}
+  - {id: C13, match: {file: skill_scroll.cpp, function: ScrollRender}, via: H25, owner: uss.skill_scroll, effect: "use a ten-row view for a synchronous native redraw", scope: guarded}
+  - {id: C14, match: {file: skill_scroll.cpp, function: ScrollPreserveCursor}, via: H26, owner: uss.skill_scroll, effect: "limit paint count and preserve the absolute cursor range", scope: guarded}
+  - {id: C15, match: {file: skill_scroll.cpp, function: ScrollAlternateLimit}, via: H27, owner: uss.skill_scroll, effect: "limit the alternate paint loop to the physical row count", scope: guarded}
+  - {id: C16, match: {file: skill_scroll.cpp, function: ScrollMouse}, via: H28, owner: uss.skill_scroll, effect: "map hovered row to absolute item after hit testing", scope: guarded}
+  - {id: C17, match: {file: skill_scroll.cpp, function: ScrollHighlight}, via: H29, owner: uss.skill_scroll, effect: "present a relative highlight on long skill lists", scope: guarded}
+  - {id: C18, match: {file: skill_menu.cpp, function: SamuraiDirectory}, via: H30, owner: uss.skill_menu, effect: "match eligible samurai commands in the directory", scope: guarded}
+  - {id: C19, match: {file: skill_menu.cpp, function: NinjaDirectory}, via: H31, owner: uss.skill_menu, effect: "match eligible ninja commands in the directory", scope: guarded}
+  - {id: C20, match: {file: skill_menu.cpp, function: SlotAvailability}, via: H32, owner: uss.skill_menu, effect: "offer active commands to the native unlock check", scope: guarded}
+  - {id: C21, match: {file: skill_menu.cpp, function: SlotCandidates}, via: H33, owner: uss.skill_menu, effect: "match eligible skills in the alternate list", scope: guarded}
+  - {id: C22, match: {file: skill_menu.cpp, function: LoadoutCandidates}, via: H34, owner: uss.skill_menu, effect: "match eligible skills in the loadout list", scope: guarded}
+  - {id: C23, match: {file: skill_menu.cpp, function: DirectoryScroll}, via: H36, owner: uss.skill_menu, effect: "restore prior header translation after a directory redraw", scope: guarded}
+  - {id: C24, match: {file: skill_menu.cpp, function: DirectoryMouse}, via: H37, owner: uss.skill_menu, effect: "map a visible hit to its logical row or ignore the shared offscreen widget", scope: guarded}
+
+# -------------------------------------------------------------------------------------
+# 3. DIRECT WRITES TO GAME MEMORY  (auto-detected; key = file + function)
+#    internal: true  => the write targets a mod-owned buffer / local copy, not game state
+# -------------------------------------------------------------------------------------
+mem_writes:
+  - {id: M20, match: {file: skill_menu.cpp, function: Bind}, owner: uss.skill_menu, target: "bind native widget indices (+4) in the samurai menu row vector, keeping common commands fixed", scope: guarded, shared_with_vanilla: yes, risk: med}
+  - {id: M01, match: {file: proxy_morph_controller.cpp, function: SehCancelActionWithKiPulse}, owner: yokai.morph, target: "fsm+0x911 (ki-pulse cancel latch); also fsm+0x1060 bits 0x18-0x1A via fn_fsm_set_flag_bit", scope: guarded, shared_with_vanilla: yes, risk: high}
+  - {id: M02, match: {file: proxy_morph_controller.cpp, function: ApplyModelHideFlags}, owner: yokai.morph, target: "model+0x3B1/+0x78/+0x3B2/+0x0C on body + 49 equip slots", scope: guarded, shared_with_vanilla: yes, risk: med}
+  - {id: M03, match: {file: soul_core_stat_scaler.cpp, function: SehHealPlayerClamped}, owner: yokai.stat, target: "player HP pd+0x58 (kasha drain)", scope: guarded, shared_with_vanilla: yes, risk: med}
+  - {id: M04, match: {file: input_lt_remap.cpp, function: ClearRingBufSlotsNoSeh}, owner: yokai.input, target: "InputRingBuf entries ic+0x9B0 stride 0x60 (memset)", scope: global, shared_with_vanilla: yes, risk: high}
+  - {id: M05, match: {file: input_lt_remap.cpp, function: "InputAimGateway::ProcessPlayerInputFrame"}, owner: yokai.input, target: "held/pressed bitsets on hooked stack frame (rsp+0x60/0x80)", scope: global, shared_with_vanilla: yes, risk: high}
+  - {id: M06, match: {file: input_lt_remap.cpp, function: SehClearRawDevMapBool}, owner: yokai.input, target: "raw device key map node +0x14 = 0", scope: global, shared_with_vanilla: yes, risk: med}
+  - {id: M07, match: {file: burst_counter_controller.cpp, function: SehSubmitSyntheticRetaliation}, owner: yokai.burst, target: "engine HitInfo object built by fn_hit_info_ctor (+0x13C, +0xA0)", scope: mod_only, shared_with_vanilla: no, risk: med}
+  - {id: M08, match: {file: burst_counter_controller.cpp, function: SehInitPersistentBurstAttackData}, internal: true, owner: yokai.burst, target: "g_burst_retal_attack_data (mod-owned copy of common attack 0x21E)"}
+  - {id: M09, match: {file: summon_and_reiryoku.cpp, function: SehBuildSpawnMatAndSpawn}, internal: true, owner: yokai.summon, target: "local spawn matrix"}
+  - {id: M10, match: {file: input_lt_remap.cpp, function: "InputAimGateway::Reset"}, internal: true, owner: yokai.input, target: "member state"}
+  - {id: M11, match: {file: dx12_overlay_hook.cpp, function: "*"}, internal: true, owner: yokai.ui, target: "overlay GPU buffers / scratch"}
+  - {id: M12, match: {file: aob_resolver.cpp, function: "*"}, internal: true, owner: yokai.core, target: "local disp/rel decode"}
+  - {id: M13, match: {file: "*", function: "Seh*Read*"}, internal: true, owner: "*", target: "SEH-guarded reads into locals"}
+  - {id: M14, match: {file: "*", function: "Seh*Query*"}, internal: true, owner: "*", target: "SEH-guarded reads into locals"}
+  - {id: M15, match: {file: owned_soul_core_inventory.cpp, function: "*"}, internal: true, owner: yokai.inventory, target: "copies of bag items (read-only scan)"}
+  - {id: M16, match: {file: soul_core_stat_scaler.cpp, function: "SoulCoreStatScaler::ArmActiveCastItemInstance"}, internal: true, owner: yokai.stat, target: "mod-owned ItemInstance storage (pointer later fed to H14)"}
+  - {id: M17, match: {file: summon_and_reiryoku.cpp, function: "SummonReiryokuManager::ResolveSlotCore"}, internal: true, owner: yokai.summon, target: "local copy"}
+  - {id: M18, match: {file: proxy_morph_controller.cpp, function: "Seh*Pos"}, internal: true, owner: yokai.morph, target: "local copy"}
+  - {id: M19, match: {file: proxy_morph_controller.cpp, function: ClearSummonMgrPending120Bytes}, owner: yokai.morph, target: "player+0xA9A0+0x120..0x123 (SummonMgr orphaned pending cast flags)", scope: guarded, shared_with_vanilla: yes, risk: med}
+
+# -------------------------------------------------------------------------------------
+# 4. NATIVE FUNCTION CALLS THAT MUTATE GAME STATE  (auto-detected; key = symbol)
+#    allowed_owners: who may call it. New callers fail the check -> forces arbitration review.
+#    Any symbol not listed here AND not in native_readonly fails the check.
+# -------------------------------------------------------------------------------------
+native_mutating:
+  fn_render_directory: {allowed_owners: [uss.skill_menu], risk: med, notes: "CustomizeSkills v2.02.0 0x01EFAD60, repaint row bindings during H36"}
+  fn_render_skill_rows: {allowed_owners: [uss.skill_scroll], risk: med, notes: "CustomizeSkills v2.02.0 0x01F2A564, synchronous UI paint only via H25/H26"}
+  fn_fsm_force_change_action: {allowed_owners: [yokai.arbiter], risk: high, notes: "routed solely through ActionArbiter with per-tick priority arbitration"}
+  fn_fsm_set_flag_bit: {allowed_owners: [yokai.morph], risk: high}
+  fn_fsm_ki_pulse_vfxsfx: {allowed_owners: [yokai.morph], risk: med}
+  fn_fsm_post_ki_pulse: {allowed_owners: [yokai.morph], risk: med}
+  fn_kimgr_apply_ki_pulse: {allowed_owners: [yokai.morph], risk: med}
+  fn_kimgr_set_current_ki: {allowed_owners: [yokai.morph], risk: med}
+  fn_char_set_pos_full: {allowed_owners: [yokai.arbiter], risk: high, notes: "routed solely through ActionArbiter"}
+  fn_char_set_yaw_deg: {allowed_owners: [yokai.arbiter], risk: med, notes: "routed solely through ActionArbiter"}
+  fn_movecomp_add_yaw_delta: {allowed_owners: [yokai.morph], risk: med}
+  fn_spawn_child_obj: {allowed_owners: [yokai.gs], risk: high, notes: "uses child slot 0x1E = native GS slot"}
+  fn_spawn_child_object: {allowed_owners: [yokai.summon], risk: high}
+  fn_spawn_child_summon: {allowed_owners: [yokai.summon], risk: high}
+  fn_despawn_child_slot: {allowed_owners: [yokai.summon], risk: med}
+  fn_despawn_slot: {allowed_owners: [yokai.gs], risk: med}
+  fn_item_use_clear_pending: {allowed_owners: [yokai.morph], risk: high, notes: "WATCHDOG clears vanilla pending item"}
+  fn_summon_mgr_cancel_if_unused: {allowed_owners: [yokai.morph], risk: high, notes: "WATCHDOG; conditional native, loops forever"}
+  fn_model_start_dissolve_fade: {allowed_owners: [yokai.morph], risk: med}
+  fn_attack_coll_delete_all: {allowed_owners: [yokai.morph], risk: med}
+  fn_effect_comp_erase_by_id: {allowed_owners: [yokai.morph], risk: med}
+  fn_effect_mgr_spawn_on_char: {allowed_owners: [yokai.morph], risk: low}
+  fn_effect_spawn_param_init: {allowed_owners: [yokai.morph], risk: low}
+  fn_effect_play_on_char: {allowed_owners: [yokai.morph, yokai.burst, yokai.gs], risk: low}
+  fn_sound_play_se2d: {allowed_owners: [yokai.morph, yokai.burst, yokai.gs], risk: low}
+  fn_camera_quake: {allowed_owners: [yokai.morph, yokai.burst, yokai.gs], risk: low}
+  fn_build_hit_result: {allowed_owners: [yokai.burst], risk: high}
+  fn_submit_hit: {allowed_owners: [yokai.burst], risk: high, notes: "synthetic retaliation hit"}
+  fn_hit_info_ctor: {allowed_owners: [yokai.burst], risk: med}
+  fn_hit_info_dtor: {allowed_owners: [yokai.burst], risk: med}
+  fn_burst_break_on_attacker: {allowed_owners: [yokai.burst], risk: high}
+  fn_burst_break_on_defender: {allowed_owners: [yokai.burst], risk: high}
+  fn_sub_reiryoku: {allowed_owners: [yokai.summon], risk: med}
+  fn_request_load_asset: {allowed_owners: [yokai.summon], risk: low}
+  fn_request_preload: {allowed_owners: [yokai.gs], risk: low}
+  fn_unload_asset: {allowed_owners: [yokai.gs, yokai.summon], risk: med}
+  fn_equip_set_all_disp: {allowed_owners: [yokai.morph], risk: med}
+
+native_readonly:
+  - fn_action_fsm_has_flag
+  - fn_calc_attack
+  - fn_calc_defense
+  - fn_char_get_last_land_pos
+  - fn_char_get_yaw_rad
+  - fn_char_is_die_or_dying
+  - fn_enemy_iter_begin
+  - fn_enemy_iter_next
+  - fn_equip_get_slots_base
+  - fn_get_active_gauge
+  - fn_get_actor_skill_comp
+  - fn_get_child_char
+  - fn_get_child_character
+  - fn_get_child_entry
+  - fn_get_child_slot_entry
+  - fn_get_common_attack_data
+  - fn_get_enemy_list
+  - fn_get_equip_data
+  - fn_get_equipped_skill_from_buf
+  - fn_get_fam_tier
+  - fn_get_item_data
+  - fn_get_local_player
+  - fn_get_lock_on_target
+  - fn_get_onmyo_box_slot
+  - fn_get_onmyo_slot_save
+  - fn_get_parent_actor
+  - fn_get_sc0186_by_item_id
+  - fn_get_skill_data_294
+  - fn_hit_result_resolve_owner
+  - fn_is_asset_loaded
+  - fn_is_loaded
+  - fn_item_get_level
+  - fn_kimgr_can_ki_pulse
+  - fn_kimgr_is_perfect_pulse
+  - fn_load_is_load_end
+  - fn_motion_get_frame
+  - fn_movie_is_end_of_play
+  - fn_rtm_is_playing
+  - fn_rtm_is_rtm_mode
+  - fn_save_is_busy
+  - fn_se_format_name_w
+  - fn_se_format_value_w
+  - fn_se_get_type_id
+  - fn_se_get_type_row
+  - fn_stage_dead_area_check
+  - fn_stance_to_idx
+  - fn_test_action_state
+  - fn_ui_is_open_main_menu
+  - fn_wep_type_to_skill_wep_id
+  - fn_yashiro_is_open_menu
+  # not engine functions (local lambdas / input readers inside the mod)
+  - fn_call
+  - fn_held
+  - fn_pressed
+  - fn_is_player_grabbed_override
+
+# -------------------------------------------------------------------------------------
+# 5. ARCHIVE DATA PATCHES  (auto-read from build manifests; stack order bottom -> top)
+#    Every patched entry is listed by check_hijacks.py. Declare known-shared tables here.
+# -------------------------------------------------------------------------------------
+archive_layers: [uss, skates, yokai]
+shared_tables:
+  - {table: a01, range: "summon FSMs (yokai 'Universal_InstantCast' + Top10 retimes)", shared_with: "vanilla summoning talismans (使役符) and N3 native soul-core use", risk: high,
+     notes: "every 1:1 N2 retime also changes vanilla behaviour; move to mod-owned cloned FSM rows"}
+  - {table: a01, index: 282, shared_with: "player base FSM (all weapons)", risk: high, notes: "Yokai states 0x2980..0x2985 and optional USS 0x651A fallback after vanilla downed routes"}
+  - {table: a01, index: 472, shared_with: "sheathed FSM and skates", risk: med, notes: "Optional USS 0x651A uses only existing downed windows and requires command 26 equipped. Final opt-in combat pass prioritizes guarded step/roll attacks only in 22 existing sheathed windows."}
+  - {table: a01, index: 278, shared_with: "chara 0x00065136 'Oh' — any vanilla spawn of Oh now runs Ame-no-Mitori", risk: med}
+  - {table: a01, index: 291, shared_with: "mixed enemy + summon rows", risk: med}
+  - {table: a01, range: "16 weapon FSMs", shared_with: "patched by BOTH uss and skates in sequence (rebuild order matters)", risk: med,
+     notes: "Optional active_slots.py appends weapon-local dispatchers (0x6500 + cmd) only after checking for collisions. 294/917 use canonical IDs. Release combat variants run last on each completed profile, changing transition references only for early combos, recoil stance, and guarded evades."}
+
+# -------------------------------------------------------------------------------------
+# 6. BORROWED NATIVE IDs  (curated)  — IDs that vanilla content also owns
+# -------------------------------------------------------------------------------------
+id_reuse:
+  - {id: I01, owner: yokai.burst, what: "player motion slots 70800, 25010, 25011, 25020, 25021, 8140, 8144, 14, 245, 247, 634 hold N2 burst/talisman curves", shared_with_vanilla: unknown,
+     notes: "chosen as 'unused in a01' — exe/cutscene use not ruled out; replace with NEW KTIDs (RdbTool Insert / runtime asset-db merge)"}
+  - {id: I02, owner: yokai.gs, what: "motion 28000 / asset 0x4FB0D6FA.g1a overrides an EXISTING vanilla N3 animation (talisman cast)", shared_with_vanilla: yes}
+  - {id: I03, owner: yokai.gs, what: "chara 0x00065136 'Oh' model/OID/3 textures/7 anims replaced globally by Ame-no-Mitori", shared_with_vanilla: yes}
+  - {id: I04, owner: yokai.gs, what: "child slot 0x1E (engine-reserved vanilla guardian spirit slot)", shared_with_vanilla: yes}
+  - {id: I05, owner: yokai.burst, what: "VFX 0x182E9, 0x184DF, 0x183A6, 0x183E5 (native GS / style-shift effects)", shared_with_vanilla: yes, notes: "reuse of effect IDs is generally fine (spawn only)"}
+  - {id: I06, owner: yokai.burst, what: "common attack 0x21E used as template for synthetic retaliation hit", shared_with_vanilla: yes, notes: "copied into mod buffer (M08) — ok"}
+  - {id: I07, owner: yokai.morph, what: "child slots 0x10..0x13 for mod summons", shared_with_vanilla: unknown}
+  - {id: I08, owner: yokai.morph, what: "init_action 0x0C52 (vanilla seal spawn action) prepended as unconditional instant cast in 70 summon FSMs", shared_with_vanilla: yes}

@@ -1,0 +1,1688 @@
+_doc: 'Engine functions / hook sites for Nioh3.exe. status: verified | inferred | imported_unreviewed | wrong | VANISHED_FROM_CODE.
+  evidence: list of file paths / Ghidra refs / log lines that prove the meaning.'
+game_build: 2.0.2.0
+functions:
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: PlayerInputCtrl_MidHook_AimGateway
+  rva: '0x0043647C'
+  source_spec: input_aim
+  aob_offset: 0
+  pattern: 48 8B 05 ?? ?? ?? ?? 44 0F 28 4D 90 44 0F 28 45 80 0F 28 7C 24 70 40 8A B0 EC 0A 00
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: IsPlayerInRangedAim
+  rva: '0x004309C0'
+  source_spec: input_aim
+  aob_offset: 0
+  pattern: 48 8B 15 ?? ?? ?? ?? 33 C9 48 85 D2 74 20 48 8B 42 10 48 39 42 08 74 16 48 8B 50 F8
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: ActionFSM_ForceChangeAction
+  rva: '0x0066C4A8'
+  source_spec: input_aim
+  aob_offset: 0
+  pattern: 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 40 48 8B 01 41 8B D8 0F 29 74 24 30 8B FA
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: KiMgr_CanKiPulse
+  rva: '0x000F6594'
+  source_spec: input_aim
+  aob_offset: 0
+  pattern: 40 53 48 83 EC 20 80 B9 82 00 00 00 00 48 8B D9 0F 85 ?? ?? ?? ?? F3 0F 10 43 78 0F
+  masked_unique: true
+  optional: false
+  same_rva_as:
+  - Cond_02EF_KiPulseReady_F6594
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: KiMgr_IsPerfectKiPulse
+  rva: '0x008440FC'
+  source_spec: input_aim
+  aob_offset: 0
+  pattern: 40 53 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 84 C0 75 08 32 C0 48 83 C4 20 5B C3 F3 0F
+  masked_unique: true
+  optional: false
+  same_rva_as:
+  - Cond_02F0_KiPulsePerfect_8440FC
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: KiMgr_ApplyKiPulseRecovery
+  rva: '0x00844440'
+  source_spec: input_aim
+  aob_offset: 0
+  pattern: 40 53 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? F3 0F 58 43 14 48 8B CB 0F 28 C8 E8 ?? ?? ?? ??
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: KiMgr_SetCurrentKi
+  rva: '0x002F88D0'
+  source_spec: input_aim
+  aob_offset: 0
+  pattern: 40 53 48 83 EC 30 F3 0F 10 61 18 0F 57 DB 0F 28 D4 0F 29 74 24 20 F3 0F 5C 91 88 00
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: ActionFSM_KiPulseVFXSFX
+  rva: '0x0084422C'
+  source_spec: input_aim
+  aob_offset: 0
+  pattern: 48 8B C4 48 89 58 10 48 89 70 18 48 89 78 20 55 41 54 41 56 48 8D A8 58 FF FF FF 48
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: ActionFSM_PostKiPulse
+  rva: '0x00845188'
+  source_spec: input_aim
+  aob_offset: 0
+  pattern: 40 53 48 83 EC 20 48 8B D9 48 8B 89 E0 00 00 00 83 B9 84 AB 00 00 FF 74 5C 48 8B 49
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: ActionFSM_SetFlagBit
+  rva: '0x00FC1A20'
+  source_spec: input_aim
+  aob_offset: 0
+  pattern: 48 83 EC 28 45 0F B6 D0 4C 8B C9 48 83 FA 77 73 40 48 8B C2 48 C1 E8 06 4C 8D 04 C1
+  masked_unique: true
+  optional: false
+- status: wrong_name
+  evidence:
+  - audit 2026-12-08 (conversation 204c9560)
+  notes: Actually Keyboard/Mouse physical key held query (+0x2C8/+0x308). Legacy-wrong enum name.
+  name: Gamepad_IsKeyHeld
+  rva: '0x004340BC'
+  source_spec: input_aim
+  aob_offset: 0
+  pattern: 89 54 24 10 48 83 EC 28 80 39 00 74 1D 83 FA FF 74 18 48 81 C1 C8 02 00 00 48 8D 54
+  masked_unique: true
+  optional: false
+- status: wrong_name
+  evidence:
+  - audit 2026-12-08 (conversation 204c9560)
+  notes: Actually Keyboard/Mouse just-pressed query. Legacy-wrong enum name.
+  name: Gamepad_IsKeyJustPressed
+  rva: '0x004340EC'
+  source_spec: input_aim
+  aob_offset: 0
+  pattern: 89 54 24 10 48 83 EC 28 80 39 00 74 1D 83 FA FF 74 18 48 81 C1 08 03 00 00 48 8D 54
+  masked_unique: true
+  optional: false
+- status: wrong_name
+  evidence:
+  - audit 2026-12-08 (conversation 204c9560)
+  notes: Actually PS/DInput physical key held query (+0x48/+0x88). Enum name is legacy-wrong; see plugin_main.cpp ~L772.
+  name: KBM_IsKeyHeld
+  rva: '0x004324DC'
+  source_spec: input_aim
+  aob_offset: 0
+  pattern: 89 54 24 10 48 83 EC 28 80 39 00 4C 8B D1 74 79 83 FA FF 74 74 49 B8 25 23 22 84 E4
+  masked_unique: true
+  optional: false
+- status: wrong_name
+  evidence:
+  - audit 2026-12-08 (conversation 204c9560)
+  notes: Actually PS/DInput physical key just-pressed query. Legacy-wrong enum name.
+  name: KBM_IsKeyJustPressed
+  rva: '0x00432138'
+  source_spec: input_aim
+  aob_offset: 70
+  pattern: 49 8B 8A B8 00 00 00 49 23 C8 4D 8B 82 A0 00 00 00 48 03 C9 49 8B 44 C8 08 49 3B 82
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: GetLocalPlayerActor
+  rva: '0x0020A914'
+  source_spec: summon_onmyo
+  aob_offset: 0
+  pattern: 48 8B 15 2D AA 53 04 33 C0 48 85 D2 74 16 83 F9 03 77 11 48 63 C1 48 05 CD 00 00 00
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: GetPlayerEquipData
+  rva: '0x0037695C'
+  source_spec: summon_onmyo
+  aob_offset: 0
+  pattern: 48 8B 81 90 2D 00 00 48 85 C0 75 07 48 8D 81 A8 25 00 00 C3 40 53 48 83 EC 20 F3 0F
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: GetOnmyoBoxSlot
+  rva: '0x005536F4'
+  source_spec: summon_onmyo
+  aob_offset: 0
+  pattern: 80 FA 08 73 0E 0F B6 C2 48 69 C0 E8 00 00 00 48 03 C1 C3 48 8B C1 C3 CC 48 89 5C 24
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: GetOnmyoBoxSlotFromSave
+  rva: '0x005529D8'
+  source_spec: summon_onmyo
+  aob_offset: 0
+  pattern: 48 83 EC 28 48 8B 09 E8 24 00 00 00 8B 10 33 C0 85 D2 78 17 48 83 C1 10 48 3B 91 C0
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: GetItemData
+  rva: '0x000F4DBC'
+  source_spec: summon_onmyo
+  aob_offset: 24
+  pattern: 48 8B F9 0F B7 F2 8B D6 4C 8B 5B 08 4C 8B 53 10 4D 2B D3 49 C1 FA 03 E8 B8 D6 B6 00
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: GetSoulCore0186ByItemId
+  rva: '0x005549AC'
+  source_spec: summon_onmyo
+  aob_offset: 0
+  pattern: 40 53 48 83 EC 20 48 8B 1D 77 54 06 04 0F B7 D1 48 8B 4B 68 E8 F7 03 BA FF 48 85 C0
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: ReiryokuMgr_GetActiveGauge
+  rva: '0x00377D30'
+  source_spec: summon_onmyo
+  aob_offset: 0
+  pattern: 48 8B 41 08 F6 80 88 01 00 00 02 74 18 48 63 81 18 02 00 00 83 F8 04 74 0C 48 6B D0
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: ReiryokuGauge_SetValue
+  rva: '0x00916FF0'
+  source_spec: summon_onmyo
+  aob_offset: 0
+  pattern: 40 53 48 83 EC 40 0F 29 74 24 30 0F 28 C1 F3 0F 10 31 48 8B D9 0F 2E F0 44 0F 29 44
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: ReiryokuMgr_AddReiryoku
+  rva: '0x00623E88'
+  source_spec: summon_onmyo
+  aob_offset: 0
+  pattern: 48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 57 48 83 EC 30 0F 29 70 E8 41 8A E9 48
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: ReiryokuMgr_SubReiryoku
+  rva: '0x01ABCEA4'
+  source_spec: summon_onmyo
+  aob_offset: 0
+  pattern: 48 89 5C 24 08 57 48 83 EC 30 0F 29 74 24 20 48 8B D9 0F 28 F1 E8 E2 99 5C FE 83 B8
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: RequestLoadCharacterAsset
+  rva: '0x003F9E58'
+  source_spec: summon_onmyo
+  aob_offset: 0
+  pattern: 48 89 5C 24 10 55 56 57 41 56 41 57 48 8B EC 48 83 EC 70 48 8B 05 BE E0 0B 04 48 33
+  masked_unique: true
+  optional: false
+  same_rva_as:
+  - ResMgr_RequestPreload
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: UnloadCharacterAsset
+  rva: '0x003F9900'
+  source_spec: summon_onmyo
+  aob_offset: 0
+  pattern: 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 40 8B D9 41 8B F8 48 8D 4C 24 20 8B F2 E8
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: IsCharacterAssetLoaded
+  rva: '0x00669480'
+  source_spec: summon_onmyo
+  aob_offset: 0
+  pattern: 48 89 5C 24 08 57 48 83 EC 20 8B FA 8B D9 8B D1 E8 7F AE AC FF 48 8B 0D C4 09 F5 03
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: SpawnChildSummon
+  rva: '0x01FF8EC0'
+  source_spec: summon_onmyo
+  aob_offset: 0
+  pattern: 4C 8B DC 48 81 EC A8 00 00 00 0F B6 84 24 D0 00 00 00 3C 04 73 5B 41 0F 28 00 83 C0
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: UpdateChildSummons
+  rva: '0x01FF7918'
+  source_spec: summon_onmyo
+  aob_offset: 0
+  pattern: 48 89 5C 24 08 57 48 83 EC 20 48 8B 79 08 48 85 FF 74 40 BB 18 00 00 00 8B D3 48 8B
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: HasActiveChildSummon
+  rva: '0x01FFEE18'
+  source_spec: summon_onmyo
+  aob_offset: 0
+  pattern: 48 83 EC 28 4C 8B 49 08 4D 85 C9 74 33 41 B8 18 00 00 00 41 8B D0 49 8B C9 E8 2A B5
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: GetChildSlotEntry
+  rva: '0x00683E24'
+  source_spec: summon_onmyo
+  aob_offset: 0
+  pattern: 83 FA 1F 77 0C 48 63 C2 48 8B 84 C1 F0 0E 00 00 C3 33 C0 C3 48 89 5C 24 08 57 48 83
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: GetChildCharacter
+  rva: '0x0066A42C'
+  source_spec: summon_onmyo
+  aob_offset: 0
+  pattern: 48 8B 51 20 33 C0 48 85 D2 74 07 F6 02 0F 48 0F 44 C2 C3 CC 48 89 5C 24 08 48 89 6C
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: DespawnChildSlot
+  rva: '0x00681DF4'
+  source_spec: summon_onmyo
+  aob_offset: 0
+  pattern: 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 8B F2 48 8B F9 E8 17 20 00 00 48 85 C0
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: Effect_PlayOnChar
+  rva: '0x003FBE00'
+  source_spec: summon_onmyo
+  aob_offset: 0
+  pattern: 48 83 EC 38 45 8B C8 C6 44 24 28 00 44 8B C2 C6 44 24 20 00 48 8B D1 48 8B 89 A8 00
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: GameMain_Tick_PostPlayer_39e5ab
+  rva: '0x0039E5AB'
+  source_spec: morph_engine
+  aob_offset: 0
+  pattern: 83 3E 01 75 16 0F 28 CE 48 8B CB E8 ?? ?? ?? ?? 0F 28 CE 48 8B CB E8 ?? ?? ?? ?? E8
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: Char_SubmitRender_PostHide_404d7c
+  rva: '0x00404D7C'
+  source_spec: morph_engine
+  aob_offset: 0
+  pattern: 49 8D BE 20 01 00 00 49 8B CE 49 8D B6 10 01 00 00 4C 8B CF 49 8D 9E 60 01 00 00 4C
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: EquipMgr_GetSlotsBase
+  rva: '0x000F5358'
+  source_spec: morph_engine
+  aob_offset: 0
+  pattern: 48 8B 81 60 9F 00 00 48 85 C0 75 05 48 8D 41 20 C3 83 B9 6C 9F 00 00 00 75 F6 EB F0
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: EquipMgr_SetAllDisp
+  rva: '0x02054B70'
+  source_spec: morph_engine
+  aob_offset: 0
+  pattern: 48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 30 40 8A F2 48 8D 3D ?? ??
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: Char_SetPos_Full
+  rva: '0x00669AB8'
+  source_spec: morph_engine
+  aob_offset: 0
+  pattern: 48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 30 41 8A E8 48 8B FA 48 8B
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: Char_GetYawRad
+  rva: '0x00356018'
+  source_spec: morph_engine
+  aob_offset: 0
+  pattern: 40 53 48 83 EC 30 48 8B D9 E8 ?? ?? ?? ?? 48 8D 93 20 01 00 00 4C 8B C0 48 8D 4C 24
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: Char_SetYawDeg
+  rva: '0x02192834'
+  source_spec: morph_engine
+  aob_offset: 0
+  pattern: 40 53 48 83 EC 60 F3 0F 59 0D ?? ?? ?? ?? 48 8B D9 48 8D 4C 24 20 E8 ?? ?? ?? ?? 0F
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: MoveComp_AddYawDelta
+  rva: '0x005F8CE0'
+  source_spec: morph_engine
+  aob_offset: 2
+  pattern: 48 83 EC 30 0F 29 74 24 20 48 8B D9 0F 28 F1 E8 ?? ?? ?? ?? 0F 28 CE 48 8B CB F3 0F
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: Stage_Raycast
+  rva: '0x0019BB08'
+  source_spec: morph_engine
+  aob_offset: 7
+  pattern: 48 89 70 10 48 89 78 18 4C 89 60 20 55 41 56 41 57 48 8D 68 C1 48 81 EC C0 00 00 00
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: Stage_DeadAreaCheck
+  rva: '0x0031DDF0'
+  source_spec: morph_engine
+  aob_offset: 0
+  pattern: 48 89 5C 24 18 57 48 83 EC 20 48 8B 41 18 40 32 FF 48 89 54 24 38 48 8B 00 48 89 44
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: Char_GetLastLandPos
+  rva: '0x005B30BC'
+  source_spec: morph_engine
+  aob_offset: 0
+  pattern: 84 D2 0F 84 ?? ?? ?? ?? 48 63 81 50 03 00 00 85 C0 78 0E 48 C1 E0 04 48 03 C1 48 05
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: MasterDamage_ScaleDR_7962bb
+  rva: '0x007962BB'
+  source_spec: morph_engine
+  aob_offset: 0
+  pattern: 41 0F 28 C3 41 0F 28 D7 F3 41 0F 5C C7 41 0F 28 CB E8 ?? ?? ?? ?? F3 41 0F 11 86 24
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: ApplyHpDamage
+  rva: '0x00786C84'
+  source_spec: morph_engine
+  aob_offset: 3
+  pattern: 48 89 58 08 44 89 48 20 44 89 40 18 55 56 57 41 54 41 55 41 56 41 57 48 8D 68 A8 48
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: ProcessHitResult_SuperArmor_327c9f
+  rva: '0x00327C9F'
+  source_spec: morph_engine
+  aob_offset: 0
+  pattern: 40 84 F6 0F 84 ?? ?? ?? ?? 44 38 AF AE 02 00 00 74 07 B8 28 00 00 00 EB 52 48 8B CF
+  masked_unique: true
+  optional: false
+- status: verified
+  evidence:
+  - GhidraMCP Nioh3_2.0.2.0_unpacked.exe VA=0x14117A6D0 (HitAccept_Entry)
+  - docs/research/phase1_ghidra_findings.md
+  notes: 'Inside HitAccept_Entry (0x14117A6D0): rsi=attacker, rbx=defender, r13=AttackData*, rejection epilogue 0x14117C70D
+    (RVA 0x0117C6ED). Phase 0 passes through Red Burst grabs when Feral/Phantom window is active.'
+  name: HitAccept_GrabBlock_117a99f
+  rva: '0x0117A99F'
+  source_spec: morph_engine
+  aob_offset: 0
+  pattern: 41 0F B7 45 4C A8 01 0F 84 ?? ?? ?? ?? 84 C0 79 7A 48 8B 86 B0 03 00 00 48 85 C0 74
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: Grab_Start
+  rva: '0x00A51B84'
+  source_spec: morph_engine
+  aob_offset: 0
+  pattern: 48 89 5C 24 08 57 48 83 EC 20 48 8B FA 48 8B D9 48 85 D2 75 04 32 C0 EB 63 48 8B 81
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: Char_IsDieOrDying_Internal
+  rva: '0x004892A8'
+  source_spec: morph_engine
+  aob_offset: 0
+  pattern: 40 53 48 83 EC 20 48 8B 81 A0 03 00 00 48 8B D9 48 85 C0 0F 84 ?? ?? ?? ?? 83 78 48
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: Load_IsLoadEnd_Internal
+  rva: '0x003B3424'
+  source_spec: morph_engine
+  aob_offset: 0
+  pattern: 48 89 4C 24 08 53 48 83 EC 40 E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? B2 01 48 81 C1 00
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: UI_IsOpenMainMenu_Internal
+  rva: '0x005A37D4'
+  source_spec: morph_engine
+  aob_offset: 13
+  pattern: 48 8B 98 70 01 00 00 48 85 DB 74 1D 48 8B 03 48 8B CB FF 90 00 01 00 00 84 C0 74 0D
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: Yashiro_IsOpenMenu_Internal
+  rva: '0x005A377C'
+  source_spec: morph_engine
+  aob_offset: 0
+  pattern: 40 53 48 83 EC 20 48 8B 05 ?? ?? ?? ?? 48 8B 98 30 04 00 00 48 85 DB 74 19 48 8B 03
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: RTM_IsPlaying_Internal
+  rva: '0x000DA7C0'
+  source_spec: morph_engine
+  aob_offset: 0
+  pattern: 48 8B 0D ?? ?? ?? ?? 48 85 C9 0F 85 ?? ?? ?? ?? 32 C0 C3 CC 8B 01 83 F8 08 74 10 83
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: RTM_IsRtmMode_Internal
+  rva: '0x00281870'
+  source_spec: morph_engine
+  aob_offset: 0
+  pattern: 48 8B 15 ?? ?? ?? ?? 48 85 D2 74 08 48 63 C1 8A 44 10 18 C3 32 C0 C3 CC 48 83 EC 28
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: Movie_IsEndOfPlay_Internal
+  rva: '0x01C9DB58'
+  source_spec: morph_engine
+  aob_offset: 0
+  pattern: 48 8B 05 ?? ?? ?? ?? 48 85 C0 75 03 B0 01 C3 83 B8 8C 15 00 00 00 0F 94 C0 C3 CC CC
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: Save_IsBusy_Internal
+  rva: '0x005B6344'
+  source_spec: morph_engine
+  aob_offset: 0
+  pattern: 48 8B 05 ?? ?? ?? ?? 48 85 C0 74 08 8A 80 AD 01 00 00 90 C3 C3 CC CC CC 48 83 EC 28
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: GetPlayerLockOnTarget
+  rva: '0x020D5FC8'
+  source_spec: v2_phase1
+  aob_offset: 16
+  pattern: E8 ?? ?? ?? ?? 84 C0 74 0C 49 8B C8 48 83 C4 28 E9 ?? ?? ?? ?? 33 C0 48 83 C4 28 C3
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: Model_StartDissolveFade
+  rva: '0x002BC5DC'
+  source_spec: v2_phase1
+  aob_offset: 0
+  pattern: 83 61 0C 00 0F 57 C0 0F 2F C2 F3 0F 10 59 08 F3 0F 11 19 F3 0F 11 49 04 F3 0F 11 51
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: Camera_Quake
+  rva: '0x00A12200'
+  source_spec: v2_phase1
+  aob_offset: 0
+  pattern: 48 83 EC 28 8B C1 48 8B 0D ?? ?? ?? ?? 48 85 C9 74 14 4C 8B C2 48 81 C1 40 07 00 00
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: Sound_PlaySE2D
+  rva: '0x0034EE84'
+  source_spec: v2_phase1
+  aob_offset: 0
+  pattern: 48 83 EC 28 33 C0 89 4C 24 38 48 8B 0D ?? ?? ?? ?? 89 44 24 3C 48 85 C9 74 16 48 8B
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: anchor_g_inventoryManager
+  rva: '0x002FEA80'
+  source_spec: v3_engine
+  aob_offset: 0
+  pattern: 48 8B 05 ?? ?? ?? ?? 48 8B 08 83 B9 2C B6 23 00 00 0F 95 C0 C3 CC CC CC 40 53 48 83
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: anchor_g_ResManager
+  rva: '0x005549B2'
+  source_spec: v3_engine
+  aob_offset: 0
+  pattern: 48 8B 1D ?? ?? ?? ?? 0F B7 D1 48 8B 4B 68 E8 ?? ?? ?? ?? 48 85 C0 74 18 0F B7 90 80
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: anchor_g_UIManager
+  rva: '0x005A3782'
+  source_spec: v3_engine
+  aob_offset: 0
+  pattern: 48 8B 05 ?? ?? ?? ?? 48 8B 98 30 04 00 00 48 85 DB 74 19 48 8B 03 48 8B CB FF 50 48
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: anchor_g_InputMgr
+  rva: '0x00436464'
+  source_spec: v3_engine
+  aob_offset: 0
+  pattern: 48 8B 15 ?? ?? ?? ?? 48 8D 4C 24 60 48 81 C2 70 05 00 00 E8 ?? ?? ?? ?? 48 8B 05 ??
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: anchor_g_actorRoot
+  rva: '0x004885E5'
+  source_spec: v3_engine
+  aob_offset: 0
+  pattern: 48 8B 0D ?? ?? ?? ?? 48 85 C9 74 09 48 8D 55 A0 E8 ?? ?? ?? ?? 4C 8B 45 A8 48 8D 4D
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: anchor_g_SaveData
+  rva: '0x023A9FBC'
+  source_spec: v3_engine
+  aob_offset: 0
+  pattern: 48 8B 0D ?? ?? ?? ?? 44 39 8A 2C B6 23 00 0F 95 C2 E8 ?? ?? ?? ?? 41 0F B6 C9 41 8D
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: anchor_g_StatsMgr
+  rva: '0x02369459'
+  source_spec: v3_engine
+  aob_offset: 0
+  pattern: 48 8B 0D ?? ?? ?? ?? BA BF 00 00 00 4D 8B C7 E8 ?? ?? ?? ?? BA D3 A4 00 00 48 8D 8B
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: Inv_GetCount
+  rva: '0x000F5454'
+  source_spec: v3_engine
+  aob_offset: 0
+  pattern: 48 83 EC 28 48 8B 09 45 33 C9 48 83 C1 10 33 D2 45 8B C1 E8 ?? ?? ?? ?? BA C4 09 00
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: Item_GetFamiliarityTier
+  rva: '0x002FA5CC'
+  source_spec: v3_engine
+  aob_offset: 0
+  pattern: 48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 48 89 78 20 41 56 48 83 EC 20 33 DB 80
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: SoulCore_CalcAttack
+  rva: '0x0095F76C'
+  source_spec: v3_engine
+  aob_offset: 49
+  pattern: 48 8B 89 18 01 00 00 E8 ?? ?? ?? ?? 48 85 C0 74 38 8B 4C 24 40 0F B7 70 34 0F B7 78
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: SoulCore_CalcDefense
+  rva: '0x0095F688'
+  source_spec: v3_engine
+  aob_offset: 49
+  pattern: 48 8B 89 18 01 00 00 E8 ?? ?? ?? ?? 48 85 C0 74 38 8B 4C 24 40 0F B7 70 38 0F B7 78
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: MasterDamage_ScaleOutgoingAndDR_7960B5
+  rva: '0x007960B5'
+  source_spec: v3_engine
+  aob_offset: 0
+  pattern: 49 8B 4D 00 45 0F 28 CC F3 44 0F 58 CF 48 81 C1 98 00 00 00 41 0F 28 C9 E8 ?? ?? ??
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: ActionFSM_GetParentChar
+  rva: '0x0035920C'
+  source_spec: v3_engine
+  aob_offset: 0
+  pattern: 48 8B 91 F0 0F 00 00 33 C0 48 85 D2 75 01 C3 F6 02 0F 48 0F 44 C2 C3 CC 83 B9 64 03
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: UI_InputMgr_AfterPoll_4354AF
+  rva: '0x004354AF'
+  source_spec: v3_engine
+  aob_offset: 0
+  pattern: 8B 8B 94 00 00 00 39 8B 8C 00 00 00 89 8B 8C 00 00 00 0F 95 C0 88 83 90 00 00 00 48
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: UI_IsKeyJustPressed
+  rva: '0x00560AD4'
+  source_spec: v3_engine
+  aob_offset: 37
+  pattern: 32 C0 48 8B 5C 24 30 48 83 C4 20 5F C3 B0 01 EB F1 CC CC 89 54 24 10 48 83 EC 28 48
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: UI_IsKeyHeld
+  rva: '0x005609C8'
+  source_spec: v3_engine
+  aob_offset: 31
+  pattern: 0F 84 ?? ?? ?? ?? 32 C0 48 8B 5C 24 30 48 83 C4 20 5F C3 B0 01 EB F1 CC CC 48 89 5C
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: CharLogic_TestActionState
+  rva: '0x004893B8'
+  source_spec: v3_engine
+  aob_offset: 0
+  pattern: 40 53 48 83 EC 20 48 8B 49 08 33 DB 48 85 C9 74 26 48 8B 01 4C 8B 80 C0 00 00 00 48
+  masked_unique: true
+  optional: false
+  same_rva_as:
+  - ActionFSM_HasFlag_4893B8
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: IsBurstBreakHit_786898
+  rva: '0x00786898'
+  source_spec: v3_engine
+  aob_offset: 0
+  pattern: 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 41 8A F8 48 8B DA 48 8B F1 48 85 D2 74
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: ProcessHitResult_AfterBurstBreakCheck_327432
+  rva: '0x00327432'
+  source_spec: v3_engine
+  aob_offset: 0
+  pattern: 84 C0 45 0F B6 E5 48 8B 87 90 01 00 00 45 0F 45 E6 44 88 AF 8D 02 00 00 44 89 65 30
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: ProcessHitResult_BurstBreakReact_327D0A
+  rva: '0x00327D0A'
+  source_spec: v3_engine
+  aob_offset: 0
+  pattern: 89 87 FC 01 00 00 83 BF E0 01 00 00 02 74 0F 83 F8 FF 75 0A C7 87 FC 01 00 00 0C 00
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: MasterDamage_AfterBurstBreakCheck_795CA4
+  rva: '0x00795CA4'
+  source_spec: v3_engine
+  aob_offset: 0
+  pattern: 84 C0 75 2C BA A7 4B 00 00 49 8B CF E8 ?? ?? ?? ?? 48 8B D8 48 85 C0 74 38 49 8B CE
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: BurstBreak_OnDefender_11789D0
+  rva: '0x011789D0'
+  source_spec: v3_engine
+  aob_offset: 0
+  pattern: 4C 8B DC 55 56 41 56 41 57 49 8D 6B A1 48 81 EC A8 00 00 00 48 8B 81 60 10 00 00 48
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: BurstBreak_OnAttacker_23693A0
+  rva: '0x023693A0'
+  source_spec: v3_engine
+  aob_offset: 0
+  pattern: 48 8B C4 48 89 58 08 48 89 70 10 48 89 78 18 55 41 56 41 57 48 8D 68 A1 48 81 EC 90 00 00 00 41
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: ActorRoot_GetEnemyList
+  rva: '0x0039753C'
+  source_spec: v3_engine
+  aob_offset: 0
+  pattern: 4C 8B 81 A8 0B 00 00 48 8B 81 A0 0B 00 00 EB 0A 48 83 38 00 75 09 48 83 C0 10 49 3B
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: EnemyIter_Begin
+  rva: '0x007F7DC8'
+  source_spec: v3_engine
+  aob_offset: 0
+  pattern: 48 83 21 00 48 83 61 08 00 48 89 51 10 4C 89 41 18 49 3B D0 74 06 48 8B 02 48 89 01 48 8B C1 C3 48 8B C4 48
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: EnemyIter_Next_CallSite
+  rva: '0x00488630'
+  source_spec: v3_engine
+  aob_offset: 0
+  pattern: BA 75 00 00 00 E8 ?? ?? ?? ?? 84 C0 75 0B 48 8D 4D B8 E8 ?? ?? ?? ?? EB C2 0F 57 C0
+  masked_unique: true
+  optional: false
+- status: duplicate_entry
+  evidence:
+  - audit 2026-12-08 (conversation 204c9560)
+  notes: Same function as RequestLoadCharacterAsset (RVA 0x003F9E58). Consolidate.
+  name: ResMgr_RequestPreload
+  rva: '0x003F9E58'
+  source_spec: v3_engine
+  aob_offset: 0
+  pattern: 48 89 5C 24 10 55 56 57 41 56 41 57 48 8B EC 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33
+  masked_unique: true
+  optional: false
+  same_rva_as:
+  - RequestLoadCharacterAsset
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: SpawnChildObject
+  rva: '0x00682C00'
+  source_spec: v3_engine
+  aob_offset: 0
+  pattern: 85 D2 0F 84 ?? ?? ?? ?? 48 8B C4 48 89 58 20 55 56 57 41 54 41 55 41 56 41 57 48 8D A8 08 FE FF
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: GS_CalcStats_81895C
+  rva: '0x0081895C'
+  source_spec: v3_engine
+  aob_offset: 0
+  pattern: 48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 48 89 78 20 41 54 41 56 41 57 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ??
+    4C 8B F0
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: GS_Skill_Dispatch
+  rva: '0x005FABC8'
+  source_spec: v3_engine
+  aob_offset: 23
+  pattern: 41 57 48 83 EC 30 48 8B 81 E0 00 00 00 45 33 F6 48 8B D9 44 39 B0 84 AB 00 00 75 62
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: SaveData_GetEquippedGS
+  rva: '0x002FEA68'
+  source_spec: v3_engine
+  aob_offset: 0
+  pattern: 80 FA 02 73 0E 48 8B 01 0F B6 D2 8B 84 90 00 01 00 00 C3 33 C0 C3 CC CC 48 8B 05 ??
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: GS_Table_Lookup
+  rva: '0x003748E0'
+  source_spec: v3_engine
+  aob_offset: 0
+  pattern: 40 53 48 83 EC 20 48 8B D9 48 8B 49 20 E8 ?? ?? ?? ?? 48 8B 0B 3B 41 04 73 13 8B C0 48 C1 E0 08
+  masked_unique: true
+  optional: false
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: anchor_g_MouseMgr
+  rva: '0x004345A3'
+  source_spec: v4_engine
+  aob_offset: 0
+  pattern: 48 8B 3D ?? ?? ?? ?? 48 8B D9 80 7F 10 00 0F 84 ?? ?? ?? ?? 80 7F 11 00 41 BE 03 00
+  masked_unique: true
+  optional: true
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: anchor_g_HitMgr
+  rva: '0x005CA18A'
+  source_spec: v4_engine
+  aob_offset: 0
+  pattern: 48 8B 0D ?? ?? ?? ?? 48 85 C9 74 0C 48 8B 89 D0 5B 00 00 E9 ?? ?? ?? ?? 33 C0 C3 CC
+  masked_unique: true
+  optional: true
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: anchor_g_CollisionWorld
+  rva: '0x006670F4'
+  source_spec: v4_engine
+  aob_offset: 0
+  pattern: 48 83 3D ?? ?? ?? ?? 00 74 07 8B D1 E8 ?? ?? ?? ?? 48 83 C4 28 C3 CC CC 48 89 5C 24 08 48 89 6C 24 10 48 89
+  masked_unique: true
+  optional: true
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: anchor_g_EffectManager
+  rva: '0x008442EB'
+  source_spec: v4_engine
+  aob_offset: 0
+  pattern: 48 8B 0D ?? ?? ?? ?? 41 F6 DE 66 0F 7F 45 30 45 1B C0 48 83 64 24 28 00 41 83 E0 0A
+  masked_unique: true
+  optional: true
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: RawDev_IsHeld_XInput_2974344
+  rva: '0x02974344'
+  source_spec: v4_engine
+  aob_offset: 0
+  pattern: 89 54 24 10 48 83 EC 28 80 39 00 74 1A 83 FA FF 74 15 48 81 C1 88 01 00 00 48 8D 54
+  masked_unique: true
+  optional: true
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: RawDev_IsJustPressed_XInput_2974B7C
+  rva: '0x02974B7C'
+  source_spec: v4_engine
+  aob_offset: 0
+  pattern: 89 54 24 10 48 83 EC 28 80 39 00 74 1A 83 FA FF 74 15 48 81 C1 C8 01 00 00 48 8D 54
+  masked_unique: true
+  optional: true
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: Item_GetLevel_2FA524
+  rva: '0x002FA524'
+  source_spec: v4_engine
+  aob_offset: 0
+  pattern: F7 41 18 00 00 20 00 75 12 0F B7 41 06 B9 B4 00 00 00 66 3B C1 73 01 C3 8B C1 C3 33
+  masked_unique: true
+  optional: true
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: EquipArr_GetSlot_F65D8
+  rva: '0x000F65D8'
+  source_spec: v4_engine
+  aob_offset: 0
+  pattern: 48 63 81 E0 1E 00 00 4C 8B C1 85 C0 78 2A 4C 8B C8 48 83 F8 02 73 21 85 D2 78 1D 48
+  masked_unique: true
+  optional: true
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: SpecialEffect_GetTypeId_557DA0
+  rva: '0x00557DA0'
+  source_spec: v4_engine
+  aob_offset: 0
+  pattern: 40 53 48 83 EC 20 8B 51 04 33 DB 83 FA FF 74 22 48 8B 0D ?? ?? ?? ?? 48 8B 89 C8 00
+  masked_unique: true
+  optional: true
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: GetSpecialEffectType_558C50
+  rva: '0x00558C50'
+  source_spec: v4_engine
+  aob_offset: 52
+  pattern: 33 D2 8B C0 49 F7 F2 45 33 C0 48 8B CA 41 8B E8 4D 85 D2 74 69 4C 63 CA 43 0F B7 04
+  masked_unique: true
+  optional: true
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: SpecialEffect_FormatNameW_1BBE2B0
+  rva: '0x01BBE2B0'
+  source_spec: v4_engine
+  aob_offset: 12
+  pattern: 41 56 41 57 48 8B EC 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 F8 4C 8B 3D
+  masked_unique: true
+  optional: true
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: SpecialEffect_FormatValueW_1BC1C6C
+  rva: '0x01BC1C6C'
+  source_spec: v4_engine
+  aob_offset: 0
+  pattern: 48 83 EC 38 44 89 4C 24 20 4D 8B C8 4C 8B C2 8B 51 34 E8 ?? ?? ?? ?? 48 83 C4 38 C3
+  masked_unique: true
+  optional: true
+- status: duplicate_entry
+  evidence:
+  - audit 2026-12-08 (conversation 204c9560)
+  notes: Same function as CharLogic_TestActionState (RVA 0x004893B8). Consolidate.
+  name: ActionFSM_HasFlag_4893B8
+  rva: '0x004893B8'
+  source_spec: v4_engine
+  aob_offset: 0
+  pattern: 40 53 48 83 EC 20 48 8B 49 08 33 DB 48 85 C9 74 26 48 8B 01 4C 8B 80 C0 00 00 00 48
+  masked_unique: true
+  optional: true
+  same_rva_as:
+  - CharLogic_TestActionState
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: HitResult_ResolveOwner_325F4C
+  rva: '0x00325F4C'
+  source_spec: v4_engine
+  aob_offset: 0
+  pattern: 48 83 EC 28 4C 8B C1 48 85 C9 74 54 44 8B 09 41 83 E1 0F 41 8B C9 75 08 49 8B C0 48
+  masked_unique: true
+  optional: true
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: HitInfo_Ctor_2B42B4
+  rva: '0x002B42B4'
+  source_spec: v4_engine
+  aob_offset: 0
+  pattern: 48 89 5C 24 08 57 48 83 EC 20 33 FF 48 8B D9 48 89 39 48 83 C1 08 E8 ?? ?? ?? ?? 48
+  masked_unique: true
+  optional: true
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: BuildHitResult_2B4A3C
+  rva: '0x002B4A3C'
+  source_spec: v4_engine
+  aob_offset: 0
+  pattern: 48 85 C9 0F 84 ?? ?? ?? ?? 48 8B C4 48 89 58 10 4C 89 48 20 55 56 57 41 54 41 55 41
+  masked_unique: true
+  optional: true
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: SubmitHit_7897B0
+  rva: '0x007897B0'
+  source_spec: v4_engine
+  aob_offset: 0
+  pattern: 48 8B C1 48 8B 0D ?? ?? ?? ?? 48 85 C9 74 0E 4D 8B C8 4C 8B C2 48 8B D0 E9 ?? ?? ?? ?? 32 C0 C3 48 89 5C 24
+  masked_unique: true
+  optional: true
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: HitInfo_Dtor_2B8504
+  rva: '0x002B8504'
+  source_spec: v4_engine
+  aob_offset: 0
+  pattern: 40 53 48 83 EC 20 48 8B D9 48 83 C1 58 48 83 39 00 75 1A 48 8D 4B 40 48 83 39 00 75
+  masked_unique: true
+  optional: true
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: GetCommonAttackDataById_5CA188
+  rva: '0x005CA188'
+  source_spec: v4_engine
+  aob_offset: 0
+  pattern: 8B D1 48 8B 0D ?? ?? ?? ?? 48 85 C9 74 0C 48 8B 89 D0 5B 00 00 E9 ?? ?? ?? ?? 33 C0
+  masked_unique: true
+  optional: true
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: CollisionHandle_Delete_6670F0
+  rva: '0x006670F0'
+  source_spec: v4_engine
+  aob_offset: 12
+  pattern: 74 07 8B D1 E8 ?? ?? ?? ?? 48 83 C4 28 C3 CC CC 48 89 5C 24 08 48 89 6C 24 10 48 89
+  masked_unique: true
+  optional: true
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: ClearActorAttackHitboxes_666FA0
+  rva: '0x00666FA0'
+  source_spec: v4_engine
+  aob_offset: 0
+  pattern: 48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B 59 08 40 8A EA 48
+  masked_unique: true
+  optional: true
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: EffectComp_EraseById_2CA15C
+  rva: '0x002CA15C'
+  source_spec: v4_engine
+  aob_offset: 0
+  pattern: 48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 57 48 83 EC 30 44 88 48 F0 8B EA 44 89
+  masked_unique: true
+  optional: true
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: EffectMgr_SpawnOnChar_2C6CE0
+  rva: '0x002C6CE0'
+  source_spec: v4_engine
+  aob_offset: 0
+  pattern: 48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 40 49 8B D9 41 8B F8 48 8B
+  masked_unique: true
+  optional: true
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: EffectSpawnParam_Init_48E97C
+  rva: '0x0048E97C'
+  source_spec: v4_engine
+  aob_offset: 0
+  pattern: 40 53 48 83 EC 20 83 21 00 48 8B D9 83 61 04 00 83 61 0C 00 C6 41 08 00 E8 ?? ?? ??
+  masked_unique: true
+  optional: true
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: AttackCollMgr_DeleteAll_5B4DA4
+  rva: '0x005B4DA4'
+  source_spec: v4_engine
+  aob_offset: 5
+  pattern: 48 89 74 24 10 57 48 83 EC 20 48 8B 59 08 48 8B F1 48 8B 1B 48 3B 5E 08 75 10 48 8B
+  masked_unique: true
+  optional: true
+- status: duplicate_entry
+  evidence:
+  - audit 2026-12-08 (conversation 204c9560)
+  notes: Same function as KiMgr_CanKiPulse (RVA 0x000F6594). Consolidate.
+  name: Cond_02EF_KiPulseReady_F6594
+  rva: '0x000F6594'
+  source_spec: v4_engine
+  aob_offset: 0
+  pattern: 40 53 48 83 EC 20 80 B9 82 00 00 00 00 48 8B D9 0F 85 ?? ?? ?? ?? F3 0F 10 43 78 0F
+  masked_unique: true
+  optional: true
+  same_rva_as:
+  - KiMgr_CanKiPulse
+- status: duplicate_entry
+  evidence:
+  - audit 2026-12-08 (conversation 204c9560)
+  notes: Same function as KiMgr_IsPerfectKiPulse (RVA 0x008440FC). Consolidate.
+  name: Cond_02F0_KiPulsePerfect_8440FC
+  rva: '0x008440FC'
+  source_spec: v4_engine
+  aob_offset: 0
+  pattern: 40 53 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 84 C0 75 08 32 C0 48 83 C4 20 5B C3 F3 0F
+  masked_unique: true
+  optional: true
+  same_rva_as:
+  - KiMgr_IsPerfectKiPulse
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: NiohTenshin_PlayAura_842BB0
+  rva: '0x00842BB0'
+  source_spec: v4_engine
+  aob_offset: 0
+  pattern: 48 83 EC 38 44 8B C2 C6 44 24 28 01 48 8B D1 C6 44 24 20 00 48 8B 89 A8 00 00 00 41
+  masked_unique: true
+  optional: true
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: Child_GracefulEnd_681E9C
+  rva: '0x00681E9C'
+  source_spec: v4_engine
+  aob_offset: 0
+  pattern: 48 83 EC 28 48 8B D1 48 8B 0D ?? ?? ?? ?? 48 85 C9 74 0C 48 81 C1 D0 0B 00 00 E8 ??
+  masked_unique: true
+  optional: true
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: OnmyoBox_CalcStat_AfterSlot0_1AB3C44
+  rva: '0x01AB3C44'
+  source_spec: v4_engine
+  aob_offset: 0
+  pattern: 48 8B 0D ?? ?? ?? ?? 48 8B F0 0F B7 10 48 8B 49 68 E8 ?? ?? ?? ?? 48 8B E8 48 85 C0
+  masked_unique: true
+  optional: true
+- status: verified
+  evidence:
+  - GhidraMCP Nioh3_2.0.2.0_unpacked.exe VA=0x14078A7F0 (HitQueue_ProcessEntry)
+  - docs/research/phase1_ghidra_findings.md
+  notes: 'Inside FUN_14078A7F0 right after HitResult_CanHit (0x14078AC18): if al==0 or *(char*)(rbx+0x14C)==0, sets *(byte*)(rbx+0x2A0)=1.
+    Phase 0 intercepts Red Burst hits whenever *(char*)(rbx+0x14C)==1 even if al==0 due to Feral 0x271C i-frames.'
+  name: HitResult_CanHit_Gate_78A7FE
+  rva: '0x0078A7FE'
+  source_spec: v4_engine
+  aob_offset: 0
+  pattern: 84 C0 74 26 80 BB 4C 01 00 00 00 74 1D 48 8B CB E8 ?? ?? ?? ?? 48 8B CB E8 ?? ?? ??
+  masked_unique: true
+  optional: true
+- status: verified
+  evidence:
+  - GhidraMCP Nioh3_2.0.2.0_unpacked.exe VA=0x1402B7F30
+  - docs/research/phase1_ghidra_findings.md
+  notes: Guards param_3 == 0 (r8 == 0) at entry and returns -1 early; zeroing ctx.r8 in H16 is 100% binary-safe.
+  name: SpawnActorHitbox_2B7F30
+  rva: '0x002B7F30'
+  source_spec: v4_engine
+  aob_offset: 0
+  pattern: 48 8B C4 48 89 58 08 48 89 70 10 48 89 78 18 55 41 54 41 55 41 56 41 57 48 8D 68 A1 48 81 EC 90 00 00 00 0F 29
+    70 C8 45 33 ED 4C 39
+  masked_unique: true
+  optional: true
+- status: verified
+  evidence:
+  - GhidraMCP Nioh3_2.0.2.0_unpacked.exe VA=0x1405CA5D8
+  - docs/research/phase1_ghidra_findings.md
+  notes: Guards param_3 == 0 (r8 == 0) at entry and returns early; zeroing ctx.r8 in H17 is 100% binary-safe.
+  name: ShapeHitboxCreate_5CA5D8
+  rva: '0x005CA5D8'
+  source_spec: v4_engine
+  aob_offset: 0
+  pattern: 48 8B C4 55 53 56 57 41 54 41 55 41 56 41 57 48 8D 68 A1 48 81 EC F8 00 00 00 0F 29 70 A8 0F 29 78 98 44 0F 29
+    48 88 48 8B 05 ?? ??
+  masked_unique: true
+  optional: true
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: Motion_GetFrame_481414
+  rva: '0x00481414'
+  source_spec: v41_fixes
+  aob_offset: 0
+  pattern: 48 83 EC 28 45 33 C9 84 D2 74 1A FE CA 0F B6 C2 48 8D 14 C0 48 03 D2 F3
+  masked_unique: true
+  optional: true
+- status: verified
+  evidence:
+  - re_v41_fixes/bug2_9fb0_callers.txt:170
+  - re_v41_fixes/V41_BUG_RE_REPORT.md:256
+  - docs/research/native_player_injection_route.md
+  notes: 'Machine-code proven root of 6063x WATCHDOG deadlock: checks +0x120[slot] (set by BeginCast 0x020552F8); if !=0,
+    Cold_9AC2EC_1924842 (0x0192484B) no-ops without resetting state=4. Triggered because IsVanillaItemOrSealAction missed
+    YangSeal codes 0x28BC..0x28C1.'
+  name: SummonMgr_CancelIfUnused_9AC2EC
+  rva: '0x009AC2EC'
+  source_spec: v41_fixes
+  aob_offset: 0
+  pattern: 45 33 C9 45 8A C1 41 8B C1 44 38 8C 01 24 01 00 00 75 2C 48 FF C0 48 83 F8 04 7C ED
+  masked_unique: true
+  optional: true
+- status: imported_unreviewed
+  evidence: []
+  notes: ''
+  name: ItemUse_ClearPending_74CBB8
+  rva: '0x0074CBB8'
+  source_spec: v41_fixes
+  aob_offset: 0
+  pattern: 83 49 04 FF 33 C0 66 89 01 88 41 0C 89 41 10 66 89 41 14 88 41 16 88 41 44 C7 41 08
+  masked_unique: true
+  optional: true
+- name: ActionTable_LoadSlot
+  rva: '0x011719A0'
+  source_spec: re_db
+  status: verified
+  notes: Loads an a01 ActionFSM into a player ActionTable slot (called by 0x0074BF30 for 11 player slots; slot 0x1A/26 unused
+    on local player & higher priority than slot 0 a01[282]).
+  evidence:
+  - re_v4_engine/a01_actions/step1c_player_a01_loader.txt:816-935
+  - docs/research/native_player_injection_route.md
+- name: ActionTable_Lookup
+  rva: '0x0049B688'
+  source_spec: re_db
+  status: verified
+  notes: Resolves action_code across ActionTable slots in priority order via 0x0049B720 (table 0x03BDBA70) & 0x00FBEC20.
+  evidence:
+  - re_v4_engine/a01_actions/step1c_player_a01_loader.txt
+  - docs/research/native_player_injection_route.md
+- name: ActionTable_FindInSlot
+  rva: '0x00FBEC20'
+  source_spec: re_db
+  status: verified
+  notes: Looks up action_code inside one ActionTable slot; candidate hook point for zero-overwrite mod ActionFSM injection.
+  evidence:
+  - re_v4_engine/a01_actions/step1c_player_a01_loader.txt
+  - docs/research/native_player_injection_route.md
+- name: GetCharacterParam
+  rva: '0x00134358'
+  source_spec: re_db
+  status: verified
+  notes: Looks up CharacterParam row (0x398B stride, 1022 rows, 97 unused) in a03[0970] by chara_id; candidate hook for isolated
+    mod-cloned CharacterParam IDs.
+  evidence:
+  - re_ippon_2a/IPPON_2A_RE_REPORT.md:13
+  - re_v3_engine/final4_d5.txt:115-172
+- name: VisualTokenLookup_A0958
+  rva: '0x000A0958'
+  source_spec: re_db
+  status: verified
+  notes: 'Called from 0x0035B653 (inside 0x0035B024): rcx=Puppet, edx=MotionKey (sec1+0xF0), r8d=mot_id/action_id, [rsp+0x20]=start_frame.'
+  evidence:
+  - re_v41_fixes/task6_g1a_hash_chain.py
+  - <MODDING_TOOLS_DIR>/src/motion-selection-011/INTEGRATION.md
+- name: MotionPack_Lookup_A0B28
+  rva: '0x000A0B28'
+  source_spec: re_db
+  status: verified
+  notes: 'Leaf function (3 callers: 0x1400A0AE8, 0x1410DEF6D, 0x14203F7D8). Reads pack=*(*(rcx+0x60)+0x28), linear-scans *(u32*)(pack+0x0C)
+    keys at *(pack+0x38), returns (*(void***)(pack+0x40))[i] MotionHandle* (packed 64-bit atomic refcount at *handle, G2A*
+    at +0x28).'
+  evidence:
+  - GhidraMCP Nioh3_2.0.2.0_unpacked.exe VA=0x1400A0B28
+  - docs/research/phase1_ghidra_findings.md
+  - re_v41_fixes/task6_g1a_hash_chain.py
+- name: G1AFile_Deserialize_4D1A28
+  rva: '0x004D1A28'
+  source_spec: re_db
+  status: verified
+  notes: G1AFile (type 0x6FA91671) +0xB0 deserialize; packed branch 0x004D1BF4 accepts _A2G 0100..0400 and rejects 0500.
+  evidence:
+  - <MODDING_TOOLS_DIR>/animation/host/visual_loaded_object_012/README.md
+- name: ArchiveManager_QueueRdb_3246E48
+  rva: '0x03246E48'
+  source_spec: re_db
+  status: verified
+  notes: 2-arg RDB queue function used by DragonBladePoC AssetBootstrap (after bumping capacity 2->3 at 0x26F5A60) to mount
+    a private class-0 .rdb before native index build; passed 26/26 live checks in PID 10292.
+  evidence:
+  - <MODDING_TOOLS_DIR>/src/asset-bootstrap/README.md
+  - <MODDING_TOOLS_DIR>/evidence/runtime-011-startup-10292/verification.json
+- name: SummonMgr_BeginCast_20552F8
+  rva: '0x020552F8'
+  source_spec: re_db
+  status: verified
+  notes: Sets byte [player+0xA9A0 + 0x120 + slot] = 1 during vanilla YangSeal cast; cleared only by TriggerSpawn 0x0204F3A4.
+  evidence:
+  - re_v41_fixes/bug2_9fb0_callers.txt:170
+- name: Defender_CanBeHit_2A3238
+  rva: '0x002A3238'
+  source_spec: re_db
+  status: verified
+  notes: Delegates to FUN_1402A3264(defender, hit_type), which checks *(char*)(defender+0xEA1) (Feral 0x271C dodge i-frames)
+    and returns 1 (unhittable) when hit_type != 4, causing HitResult_CanHit (0x14078AC18) to return 0.
+  evidence:
+  - GhidraMCP Nioh3_2.0.2.0_unpacked.exe VA=0x1402A3238, 0x1402A3264
+  - docs/research/phase1_ghidra_findings.md
+- name: Defender_CheckInvuln_2A3264
+  rva: '0x002A3264'
+  source_spec: re_db
+  status: verified
+  notes: Checks *(char*)(actor+0xEA1) (dodge/Feral 0x271C i-frame byte) and param_2 != 4 -> returns 1 (unhittable).
+  evidence:
+  - GhidraMCP Nioh3_2.0.2.0_unpacked.exe VA=0x1402A3264
+  - docs/research/phase1_ghidra_findings.md
+- name: HitQueue_ProcessEntry_78A7F0
+  rva: '0x0078A7F0'
+  source_spec: re_db
+  status: verified
+  notes: Called by FUN_14078A458 inside HitQueue_Flush (0x140789B5C). Calls HitResult_CanHit (0x14078AC18); if al==0 or *(char*)(hr+0x14C)==0,
+    sets *(byte*)(hr+0x2A0)=1 to discard hit.
+  evidence:
+  - GhidraMCP Nioh3_2.0.2.0_unpacked.exe VA=0x14078A7F0
+  - docs/research/phase1_ghidra_findings.md
+- name: HitResult_CanHit_78AC18
+  rva: '0x0078AC18'
+  source_spec: re_db
+  status: verified
+  notes: Invokes Defender_CanBeHit (0x1402A3238) and returns 0 when defender is invulnerable (e.g. Feral 0x271C).
+  evidence:
+  - GhidraMCP Nioh3_2.0.2.0_unpacked.exe VA=0x14078AC18
+  - docs/research/phase1_ghidra_findings.md
+- name: HitAccept_Entry_117A6D0
+  rva: '0x0117A6D0'
+  source_spec: re_db
+  status: verified
+  notes: Combat hit-acceptance entry (rsi=attacker, rbx=defender, r13=AttackData*, rejection epilogue 0x14117C70D). Contains
+    HitAccept_GrabBlock_117a99f.
+  evidence:
+  - GhidraMCP Nioh3_2.0.2.0_unpacked.exe VA=0x14117A6D0
+  - docs/research/phase1_ghidra_findings.md
+- name: ActionTable_Parse16Sec_49BD28
+  rva: '0x0049BD28'
+  source_spec: re_db
+  status: verified
+  notes: Complete 16-section a01 ActionFSM deserializer (sec0 0x150 @+0x10, sec2 0xC0 @+0x18/+0xA0, sec3/9..13 0x80, sec4
+    0x30, sec5 0xD0, ActionObj 0xF0 @+0x1E8 with +0x40 sec2 ptrs, +0x48 start, +0x4A count). Primary Phase 2 zero-.bin hook
+    candidate.
+  evidence:
+  - GhidraMCP Nioh3_2.0.2.0_unpacked.exe VA=0x14049BD28
+  - docs/research/phase1_ghidra_findings.md
+- name: ActionFSM_TickSec2Hitboxes_35A220
+  rva: '0x0035A220'
+  source_spec: re_db
+  status: verified
+  notes: Per-frame ActionObj+0x40 sec2 hitbox evaluator; reads +0x08 start_frame, calls Sec2_GetEndFrame (0x140907FC0), checks
+    +0xA0/+0x55 condition gate, dispatches HitboxMgr_SpawnFromSec2 (0x1405C9F94) or FUN_1409B9DD0.
+  evidence:
+  - GhidraMCP Nioh3_2.0.2.0_unpacked.exe VA=0x14035A220
+  - docs/research/phase1_ghidra_findings.md
+- name: Sec2_GetEndFrame_907FC0
+  rva: '0x00907FC0'
+  source_spec: re_db
+  status: verified
+  notes: 'Leaf function returning sec2 end frame: (*(u16*)(s2+0x0A) != 0xFFFF) ? (float)*(u16*)(s2+0x0A) : (float)(*(u16*)(s2+0x08)
+    + *(u16*)(s2+0x0C)). Proves +0x08=start, +0x0A=explicit_end (0xFFFF sentinel), +0x0C=duration.'
+  evidence:
+  - GhidraMCP Nioh3_2.0.2.0_unpacked.exe VA=0x140907FC0
+  - docs/research/phase1_ghidra_findings.md
+- name: Sec2_HasValidBone50_9A3CA8
+  rva: '0x009A3CA8'
+  source_spec: re_db
+  status: verified
+  notes: Leaf function tail-called by FUN_1409A3C74; checks (float)*(u16*)(s2+0x50) != 65535.0f (0x143BD4328).
+  evidence:
+  - GhidraMCP Nioh3_2.0.2.0_unpacked.exe VA=0x1409A3CA8
+  - docs/research/phase1_ghidra_findings.md
+- name: HitboxMgr_SpawnFromSec2_5C9F94
+  rva: '0x005C9F94'
+  source_spec: re_db
+  status: verified
+  notes: Maps sec2+0x48 bits (0x10->2, 0x20->1, 0x40->1) and calls SpawnActorHitbox_2B7F30 + FUN_1405CA04C.
+  evidence:
+  - GhidraMCP Nioh3_2.0.2.0_unpacked.exe VA=0x1405C9F94
+  - docs/research/phase1_ghidra_findings.md
+- name: HitboxMgr_SpawnShapeFromSec2_5C9EA0
+  rva: '0x005C9EA0'
+  source_spec: re_db
+  status: verified
+  notes: Maps sec2+0x48 bits (0x10->2, 0x20->1, 0x40->1) and calls ShapeHitboxCreate_5CA5D8 + FUN_1405CA04C.
+  evidence:
+  - GhidraMCP Nioh3_2.0.2.0_unpacked.exe VA=0x1405C9EA0
+  - docs/research/phase1_ghidra_findings.md
+- name: HitboxMgr_SpawnReactiveSec2_5C9BE0
+  rva: '0x005C9BE0'
+  source_spec: re_db
+  status: verified
+  notes: Event-driven reactive hitbox spawner (used by parry/burst hitboxes like a01[50] 0x4314 s2[180] where +0x08==0xFFFF);
+    resolves sec2* via FUN_1405C9348 and calls FUN_1405C9F94.
+  evidence:
+  - GhidraMCP Nioh3_2.0.2.0_unpacked.exe VA=0x1405C9BE0, 0x1405C9348
+  - docs/research/phase1_ghidra_findings.md
+- name: VFS_LoadLFMB_098490
+  rva: '0x00098490'
+  source_spec: re_db
+  status: verified
+  notes: Single low-level LFMB/VFS async loader (param_1=g_VfsMgr 0x1445B9E80, param_2=AsyncLoadRequest*). Looks up path via
+    FNV-1a FUN_14009938C, allocates *(req+0x418) via *(req+0x458) vtable+0x38, queues opcodes 9/6/2 (0x1407515B8/50C/490)
+    + completion 0x140752E64; falls back to FUN_141BE7E44.
+  evidence:
+  - GhidraMCP Nioh3_2.0.2.0_unpacked.exe VA=0x140098490
+  - docs/research/phase1_ghidra_findings.md
+- name: VFS_HashLookupFNV1a_09938C
+  rva: '0x0009938C'
+  source_spec: re_db
+  status: verified
+  notes: Computes FNV-1a 32-bit (0x811C9DC5 / 0x01000193) on '/<path>' to resolve mounted LFMB/VFS archive layer index and
+    uncompressed size.
+  evidence:
+  - GhidraMCP Nioh3_2.0.2.0_unpacked.exe VA=0x14009938C
+  - docs/research/phase1_ghidra_findings.md
+- name: VFS_LoadOSFallback_1BE7E44
+  rva: '0x01BE7E44'
+  source_spec: re_db
+  status: verified
+  notes: OS disk fallback called by VFS_LoadLFMB_098490 when path is not found in mounted LFMB layers; queues FUN_14293C508
+    -> FUN_14075150C -> 0x140752E64.
+  evidence:
+  - GhidraMCP Nioh3_2.0.2.0_unpacked.exe VA=0x141BE7E44
+  - docs/research/phase1_ghidra_findings.md
+- name: ActionFSM_OnAsyncLoaded_097760
+  rva: '0x00097760'
+  source_spec: re_db
+  status: verified
+  notes: vt_1438E5CF0+0x70 completion callback for a01 ActionFSM; allocates 0x1F8 ActionTable via FUN_140A096A4, invokes ActionTable_Parse16Sec_49BD28(*pl,
+    *(req+0x418), size), then frees raw buffer via FUN_14009965C (**alloc+0x58).
+  evidence:
+  - GhidraMCP Nioh3_2.0.2.0_unpacked.exe VA=0x140097760
+  - docs/research/phase1_ghidra_findings.md
+- name: TMG_OnAsyncLoaded_09701C
+  rva: '0x0009701C'
+  source_spec: re_db
+  status: verified
+  notes: vt_1438E5CF0+0x20 completion callback for a02 TMG_PACK; constructs parsed TMG wrapper via FUN_140096CC0 -> FUN_140096DFC
+    (copies t3 hash table at +0x28).
+  evidence:
+  - GhidraMCP Nioh3_2.0.2.0_unpacked.exe VA=0x14009701C, 0x140096CC0
+  - docs/research/phase1_ghidra_findings.md
+- name: TMG_InitHashTable_096DFC
+  rva: '0x00096DFC'
+  source_spec: re_db
+  status: verified
+  notes: Copies TMG_PACK t3 open-addressed hash table (*t3 = cnt_slots; t3+8 = cnt_slots pairs of (int32 key, int32 entry_idx))
+    into runtime array.
+  evidence:
+  - GhidraMCP Nioh3_2.0.2.0_unpacked.exe VA=0x140096DFC
+  - docs/research/phase1_ghidra_findings.md
+- name: MotionPack_OnAsyncLoaded_99EBA4
+  rva: '0x0099EBA4'
+  source_spec: re_db
+  status: verified
+  notes: vt_1438E5E30+0x48 completion callback for MotionPack/TMG; reads +0x14 n_ent, +0x24 t2, +0x28 t3, deserializes _A2G
+    entries via FUN_14099EDD4, builds t3 hash table via FUN_14099F04C, frees raw buffer via FUN_14009965C.
+  evidence:
+  - GhidraMCP Nioh3_2.0.2.0_unpacked.exe VA=0x14099EBA4
+  - docs/research/phase1_ghidra_findings.md
+- name: OpenHash_Lookup_3F5C30
+  rva: '0x003F5C30'
+  source_spec: re_db
+  status: verified
+  notes: Open-addressed 8-byte (key, val) hash lookup using OpenHash_Compute_3F5CC0 % capacity with linear probing and sentinel
+    *(int*)(tbl+4). Verified 1,569/1,569 (100%) on a02[971] TMG_PACK t3+8.
+  evidence:
+  - GhidraMCP Nioh3_2.0.2.0_unpacked.exe VA=0x1403F5C30
+  - docs/research/phase1_ghidra_findings.md
+- name: OpenHash_Compute_3F5CC0
+  rva: '0x003F5CC0'
+  source_spec: re_db
+  status: verified
+  notes: 'Leaf hash function: h=(key*9)&0x7FFFFFFF; t=h^(h>>11); return (((t<<15)+t)+(key>>16))&0x7FFFFFFF.'
+  evidence:
+  - GhidraMCP Nioh3_2.0.2.0_unpacked.exe VA=0x1403F5CC0
+  - docs/research/phase1_ghidra_findings.md
+- name: MotionHandle_Bind_0A0718
+  rva: '0x000A0718'
+  source_spec: re_db
+  status: verified
+  notes: Binds MotionHandle* to animation slot (+0x18), atomically increments/decrements 64-bit packed refcount at *handle
+    (low 31b weak, high 31b strong), calls MotionHandle_Release_4D5498 on strong==0, reads duration float at *(*(handle+0x28)+0x08).
+  evidence:
+  - GhidraMCP Nioh3_2.0.2.0_unpacked.exe VA=0x1400A0718
+  - docs/research/phase1_ghidra_findings.md
+- name: MotionHandle_Release_4D5498
+  rva: '0x004D5498'
+  source_spec: re_db
+  status: verified
+  notes: Releases MotionHandle on strong refcount zero; decrements low 31b weak count and frees via allocator vtable at handle[4]
+    (+0x70..+0xA0 / +0x58).
+  evidence:
+  - GhidraMCP Nioh3_2.0.2.0_unpacked.exe VA=0x1404D5498
+  - docs/research/phase1_ghidra_findings.md
+- name: G2A_Deserialize_4D1BF4
+  rva: '0x004D1BF4'
+  source_spec: re_db
+  status: verified
+  notes: Stream deserializer for _A2G (0x4732415F) 0300/0400/0500 animation blobs via allocator vtable +0x38/+0x58.
+  evidence:
+  - GhidraMCP Nioh3_2.0.2.0_unpacked.exe VA=0x1404D1BF4
+  - docs/research/phase1_ghidra_findings.md
+- name: G2A_Deserialize_99EDD4
+  rva: '0x0099EDD4'
+  source_spec: re_db
+  status: verified
+  notes: Memory-stream _A2G deserializer used inside MotionPack_OnAsyncLoaded_99EBA4.
+  evidence:
+  - GhidraMCP Nioh3_2.0.2.0_unpacked.exe VA=0x14099EDD4
+  - docs/research/phase1_ghidra_findings.md
+- name: NiohTenshin_Activate_843010
+  rva: '0x00843010'
+  source_spec: re_db
+  status: verified
+  notes: Handles Nioh Tenshin gauge/flags, aura VFX 0x183D5 (FUN_1403FBE00), audio 0x4D5E (FUN_140845338), and state refresh;
+    does not perform generic non-humanoid skeleton swap.
+  evidence:
+  - GhidraMCP Nioh3_2.0.2.0_unpacked.exe VA=0x140843010
+  - docs/research/phase1_ghidra_findings.md
+- name: Victim_EnterGrabbed_A512A8
+  rva: '0x00A512A8'
+  source_spec: re_db
+  status: verified
+  notes: Sets *(uint64_t*)(victim_fsm + 0xA8) |= 0x100040ULL (bit 20 = 0x100000ULL grabbed-victim flag; does not conflict
+    with player execution bit 23 0x800000).
+  evidence:
+  - Nioh3.exe v2.02.0 disassembly VA=0x140A512A8 (unique caller RVA 0x004F782F)
+- name: Grab_ClearVictim_A454A8
+  rva: '0x00A454A8'
+  source_spec: re_db
+  status: verified
+  notes: Clears grabbed-victim bit 20 (0x100000ULL) on victim_fsm + 0xA8 (paired with ActionFSM::Reset @ RVA 0x0074B620).
+  evidence:
+  - Nioh3.exe v2.02.0 disassembly VA=0x140A454A8 (clear at RVA 0x00A454AE)
+- name: Grab_Release_A4541C
+  rva: '0x00A4541C'
+  source_spec: re_db
+  status: verified
+  notes: Restores *(uint32_t*)(target_char + 0x8F0) from [target_char + 0x8EC] on grab release (paired with PlayerActionFSM::Tick
+    @ RVA 0x004807A4, reversing Grab_Start @ 0x00A51B84 setting +0x8F0 = 2).
+  evidence:
+  - Nioh3.exe v2.02.0 disassembly VA=0x140A4541C (restore at RVA 0x00A45461)
+- name: FSM_IsGrabbing_68656C
+  rva: '0x0068656C'
+  source_spec: re_db
+  status: verified
+  notes: Tests bit 20 (0x100000ULL) of [fsm + 0xA8] to distinguish grab victim from grabber.
+  evidence:
+  - Nioh3.exe v2.02.0 disassembly VA=0x14068656C (bt [fsm+0xA8], 0x14 at RVA 0x00686579)
+- name: SummonMgr_Tick_3FE73C
+  rva: '0x003FE73C'
+  source_spec: re_db
+  status: verified
+  notes: Ticks vanilla SummonMgr (player + 0xA9A0); deadlocks in state == 2 or state == 3 (with no active vanilla child slots
+    0x18..0x1B) if orphaned +0x120[0..3] != 0 remains set without SummonMgr_TriggerSpawn_204F3A4 setting +0x124[slot] = 1.
+  evidence:
+  - Nioh3.exe v2.02.0 disassembly VA=0x1403FE73C

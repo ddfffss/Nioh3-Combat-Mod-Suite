@@ -1,0 +1,4 @@
+interface:
+  display_name: "仁王 3 武技设计与验收"
+  short_description: "对照原作与三代武技，核查动作资源、取消、判定和实机体验"
+  default_prompt: "用 $nioh3-martial-arts 对照三代同类武技，设计或复核这招的输入、动作、取消、战斗定位和验收。"

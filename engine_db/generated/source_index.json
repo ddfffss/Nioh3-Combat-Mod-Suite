@@ -1,0 +1,2553 @@
+{
+ "hooks": [
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/dx12_overlay_hook.cpp",
+   "line": 1676,
+   "kind": "inline_hook",
+   "optional": false,
+   "handle": "",
+   "target": "fn_present",
+   "symbol": "DetourPresent",
+   "owner": "yokai.ui"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/dx12_overlay_hook.cpp",
+   "line": 1677,
+   "kind": "inline_hook",
+   "optional": false,
+   "handle": "",
+   "target": "fn_resize",
+   "symbol": "DetourResizeBuffers",
+   "owner": "yokai.ui"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/dx12_overlay_hook.cpp",
+   "line": 1678,
+   "kind": "inline_hook",
+   "optional": false,
+   "handle": "",
+   "target": "fn_exec",
+   "symbol": "DetourExecuteCommandLists",
+   "owner": "yokai.ui"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/dx12_overlay_hook.cpp",
+   "line": 1472,
+   "kind": "wndproc_subclass",
+   "optional": false,
+   "handle": "",
+   "target": "GWLP_WNDPROC",
+   "symbol": "OverlayWndProc",
+   "owner": "yokai.ui"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/plugin_main.cpp",
+   "line": 831,
+   "kind": "mid_hook",
+   "optional": false,
+   "handle": "g_hook_input_gateway",
+   "target": "PlayerInputCtrl_MidHook_AimGateway",
+   "symbol": "OnInputGatewayMidHook",
+   "owner": "yokai.core"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/plugin_main.cpp",
+   "line": 836,
+   "kind": "mid_hook",
+   "optional": false,
+   "handle": "g_hook_ui_input_poll",
+   "target": "UI_InputMgr_AfterPoll_4354AF",
+   "symbol": "OnUiInputAfterPollMidHook",
+   "owner": "yokai.core"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/plugin_main.cpp",
+   "line": 841,
+   "kind": "mid_hook",
+   "optional": false,
+   "handle": "g_hook_gamemain_tick",
+   "target": "GameMain_Tick_PostPlayer_39e5ab",
+   "symbol": "OnGameMainTickMidHook",
+   "owner": "yokai.core"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/plugin_main.cpp",
+   "line": 846,
+   "kind": "mid_hook",
+   "optional": false,
+   "handle": "g_hook_render_hide",
+   "target": "Char_SubmitRender_PostHide_404d7c",
+   "symbol": "OnCharSubmitRenderPostHideMidHook",
+   "owner": "yokai.core"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/plugin_main.cpp",
+   "line": 851,
+   "kind": "mid_hook",
+   "optional": false,
+   "handle": "g_hook_stat_scaler",
+   "target": "MasterDamage_ScaleOutgoingAndDR_7960B5",
+   "symbol": "OnMasterDamageStatScaleMidHook",
+   "owner": "yokai.core"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/plugin_main.cpp",
+   "line": 856,
+   "kind": "mid_hook",
+   "optional": false,
+   "handle": "g_hook_master_dr",
+   "target": "MasterDamage_ScaleDR_7962bb",
+   "symbol": "OnMasterDamageScaleDRMidHook",
+   "owner": "yokai.core"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/plugin_main.cpp",
+   "line": 861,
+   "kind": "mid_hook",
+   "optional": false,
+   "handle": "g_hook_apply_hp_dr",
+   "target": "ApplyHpDamage",
+   "symbol": "OnApplyHpDamageMidHook",
+   "owner": "yokai.core"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/plugin_main.cpp",
+   "line": 866,
+   "kind": "mid_hook",
+   "optional": false,
+   "handle": "g_hook_super_armor",
+   "target": "ProcessHitResult_SuperArmor_327c9f",
+   "symbol": "OnProcessHitResultSuperArmorMidHook",
+   "owner": "yokai.core"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/plugin_main.cpp",
+   "line": 871,
+   "kind": "mid_hook",
+   "optional": false,
+   "handle": "g_hook_grab_block",
+   "target": "HitAccept_GrabBlock_117a99f",
+   "symbol": "OnHitAcceptGrabBlockMidHook",
+   "owner": "yokai.core"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/plugin_main.cpp",
+   "line": 876,
+   "kind": "mid_hook",
+   "optional": false,
+   "handle": "g_hook_burst_check_327432",
+   "target": "ProcessHitResult_AfterBurstBreakCheck_327432",
+   "symbol": "OnBurstBreakCheck327432MidHook",
+   "owner": "yokai.core"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/plugin_main.cpp",
+   "line": 881,
+   "kind": "mid_hook",
+   "optional": false,
+   "handle": "g_hook_burst_react_327D0A",
+   "target": "ProcessHitResult_BurstBreakReact_327D0A",
+   "symbol": "OnBurstBreakReact327D0AMidHook",
+   "owner": "yokai.core"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/plugin_main.cpp",
+   "line": 886,
+   "kind": "mid_hook",
+   "optional": false,
+   "handle": "g_hook_burst_dmg_795CA4",
+   "target": "MasterDamage_AfterBurstBreakCheck_795CA4",
+   "symbol": "OnBurstBreakDmg795CA4MidHook",
+   "owner": "yokai.core"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/plugin_main.cpp",
+   "line": 910,
+   "kind": "mid_hook",
+   "optional": true,
+   "handle": "g_hook_slot0_isolation",
+   "target": "OnmyoBox_CalcStat_AfterSlot0_1AB3C44",
+   "symbol": "OnOnmyoBoxCalcStatAfterSlot0MidHook",
+   "owner": "yokai.core"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/plugin_main.cpp",
+   "line": 915,
+   "kind": "mid_hook",
+   "optional": true,
+   "handle": "g_hook_can_hit_gate",
+   "target": "HitResult_CanHit_Gate_78A7FE",
+   "symbol": "OnHitResultCanHitGateMidHook",
+   "owner": "yokai.core"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/plugin_main.cpp",
+   "line": 920,
+   "kind": "mid_hook",
+   "optional": true,
+   "handle": "g_hook_spawn_actor_hitbox",
+   "target": "SpawnActorHitbox_2B7F30",
+   "symbol": "OnSpawnActorHitboxMidHook",
+   "owner": "yokai.core"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/plugin_main.cpp",
+   "line": 925,
+   "kind": "mid_hook",
+   "optional": true,
+   "handle": "g_hook_shape_hitbox_create",
+   "target": "ShapeHitboxCreate_5CA5D8",
+   "symbol": "OnShapeHitboxCreateMidHook",
+   "owner": "yokai.core"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/plugin_main.cpp",
+   "line": 932,
+   "kind": "mid_hook",
+   "optional": false,
+   "handle": "g_hook_reiryoku_gain",
+   "target": "ReiryokuMgr_AddReiryoku",
+   "symbol": "OnReiryokuAddMidHook",
+   "owner": "yokai.core"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/plugin_main.cpp",
+   "line": 896,
+   "kind": "inline_hook",
+   "optional": false,
+   "handle": "",
+   "target": "grab_start_addr",
+   "symbol": "OnGrabStartDetour",
+   "owner": "yokai.core"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/plugin_main.cpp",
+   "line": 382,
+   "kind": "mid_hook",
+   "optional": false,
+   "handle": "",
+   "target": "site1_addr",
+   "symbol": "Site1MidHookCallback",
+   "owner": "yokai.core"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/plugin_main.cpp",
+   "line": 389,
+   "kind": "mid_hook",
+   "optional": false,
+   "handle": "",
+   "target": "site2_addr",
+   "symbol": "Site2MidHookCallback",
+   "owner": "yokai.core"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/skill_menu.cpp",
+   "line": 284,
+   "kind": "mid_hook",
+   "optional": false,
+   "handle": "",
+   "target": "site0",
+   "symbol": "SamuraiDirectory",
+   "owner": "uss.skill_menu"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/skill_menu.cpp",
+   "line": 287,
+   "kind": "mid_hook",
+   "optional": false,
+   "handle": "",
+   "target": "site1",
+   "symbol": "NinjaDirectory",
+   "owner": "uss.skill_menu"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/skill_menu.cpp",
+   "line": 290,
+   "kind": "mid_hook",
+   "optional": false,
+   "handle": "",
+   "target": "site2",
+   "symbol": "SlotAvailability",
+   "owner": "uss.skill_menu"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/skill_menu.cpp",
+   "line": 293,
+   "kind": "mid_hook",
+   "optional": false,
+   "handle": "",
+   "target": "site3",
+   "symbol": "SlotCandidates",
+   "owner": "uss.skill_menu"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/skill_menu.cpp",
+   "line": 296,
+   "kind": "mid_hook",
+   "optional": false,
+   "handle": "",
+   "target": "site4",
+   "symbol": "LoadoutCandidates",
+   "owner": "uss.skill_menu"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/skill_menu.cpp",
+   "line": 299,
+   "kind": "mid_hook",
+   "optional": false,
+   "handle": "",
+   "target": "site5",
+   "symbol": "DirectoryLayout",
+   "owner": "uss.skill_menu"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/skill_menu.cpp",
+   "line": 302,
+   "kind": "mid_hook",
+   "optional": false,
+   "handle": "",
+   "target": "site6",
+   "symbol": "DirectoryScroll",
+   "owner": "uss.skill_menu"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/skill_menu.cpp",
+   "line": 305,
+   "kind": "mid_hook",
+   "optional": false,
+   "handle": "",
+   "target": "site7",
+   "symbol": "DirectoryMouse",
+   "owner": "uss.skill_menu"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/skill_scroll.cpp",
+   "line": 172,
+   "kind": "mid_hook",
+   "optional": false,
+   "handle": "",
+   "target": "render",
+   "symbol": "ScrollRender",
+   "owner": "uss.skill_scroll"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/skill_scroll.cpp",
+   "line": 174,
+   "kind": "mid_hook",
+   "optional": false,
+   "handle": "",
+   "target": "cursor",
+   "symbol": "ScrollPreserveCursor",
+   "owner": "uss.skill_scroll"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/skill_scroll.cpp",
+   "line": 176,
+   "kind": "mid_hook",
+   "optional": false,
+   "handle": "",
+   "target": "alternate",
+   "symbol": "ScrollAlternateLimit",
+   "owner": "uss.skill_scroll"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/skill_scroll.cpp",
+   "line": 178,
+   "kind": "mid_hook",
+   "optional": false,
+   "handle": "",
+   "target": "mouse",
+   "symbol": "ScrollMouse",
+   "owner": "uss.skill_scroll"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/skill_scroll.cpp",
+   "line": 180,
+   "kind": "mid_hook",
+   "optional": false,
+   "handle": "",
+   "target": "highlight",
+   "symbol": "ScrollHighlight",
+   "owner": "uss.skill_scroll"
+  }
+ ],
+ "ctx_mutations": [
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 1211,
+   "function": "BurstCounterController::HandleHitResultCanHitGate_78A7FE",
+   "register": "rax",
+   "code": "ctx.rax = 0ULL;",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 1244,
+   "function": "BurstCounterController::HandleAfterBurstBreakCheck_327432",
+   "register": "rax",
+   "code": "ctx.rax = (ctx.rax & ~0xFFULL) | 1ULL;",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 1296,
+   "function": "BurstCounterController::HandleBurstBreakReact_327D0A",
+   "register": "rax",
+   "code": "ctx.rax = static_cast<uintptr_t>(kBurstBreakHitReactionGround);",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 1319,
+   "function": "BurstCounterController::HandleMasterDamageBurstBreak_795CA4",
+   "register": "rax",
+   "code": "ctx.rax = (ctx.rax & ~0xFFULL) | 1ULL;",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 1265,
+   "function": "ProxyMorphController::HandleHitboxCreateMidHook",
+   "register": "r8",
+   "code": "ctx.r8 = 0u;",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 1282,
+   "function": "ProxyMorphController::HandleHitResultCanHitGateDissolve_78A7FE",
+   "register": "rax",
+   "code": "ctx.rax = 0ULL;",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 2639,
+   "function": "ProxyMorphController::HandleApplyHpDamageDR",
+   "register": "rdx",
+   "code": "ctx.rdx = static_cast<uintptr_t>(static_cast<uint32_t>(scaled));",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 2662,
+   "function": "ProxyMorphController::HandleProcessHitResultSuperArmor",
+   "register": "rsi",
+   "code": "ctx.rsi &= ~0xFFULL;",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 2680,
+   "function": "ProxyMorphController::HandleHitAcceptGrabBlock",
+   "register": "rip",
+   "code": "ctx.rip = api.addr_hit_accept_reject_epilogue;",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/soul_core_stat_scaler.cpp",
+   "line": 341,
+   "function": "SoulCoreStatScaler::HandleOnmyoBoxCalcStatAfterSlot0_1AB3C44",
+   "register": "rax",
+   "code": "ctx.rax = reinterpret_cast<uintptr_t>(inst);",
+   "owner": "yokai.stat"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/skill_menu.cpp",
+   "line": 188,
+   "function": "DirectoryScroll",
+   "register": "xmm1",
+   "code": "ctx.xmm1 = delta;",
+   "owner": "uss.skill_menu"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/skill_menu.cpp",
+   "line": 196,
+   "function": "DirectoryMouse",
+   "register": "rip",
+   "code": "ctx.rip = g_menu_base + kDirectoryMouseMiss.rva;",
+   "owner": "uss.skill_menu"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/skill_menu.cpp",
+   "line": 200,
+   "function": "DirectoryMouse",
+   "register": "rdi",
+   "code": "ctx.rdi = directory.first + (ctx.rdi + kWindow - directory.first % kWindow) % kWindow;",
+   "owner": "uss.skill_menu"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/skill_menu.cpp",
+   "line": 240,
+   "function": "SamuraiDirectory",
+   "register": "rip",
+   "code": "if (ExtraMatch(ctx.rdi, ctx.r13, ctx.r12)) ctx.rip = g_menu_base + kSamuraiDirectory.match;",
+   "owner": "uss.skill_menu"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/skill_menu.cpp",
+   "line": 244,
+   "function": "NinjaDirectory",
+   "register": "rip",
+   "code": "if (ExtraMatch(ctx.rdi, ctx.r13, ctx.r12)) ctx.rip = g_menu_base + kNinjaDirectory.match;",
+   "owner": "uss.skill_menu"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/skill_menu.cpp",
+   "line": 248,
+   "function": "SlotAvailability",
+   "register": "rip",
+   "code": "if (ExtraMatch(ctx.rdi, ctx.r14, ctx.r15)) ctx.rip = g_menu_base + kSlotAvailability.match;",
+   "owner": "uss.skill_menu"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/skill_menu.cpp",
+   "line": 252,
+   "function": "SlotCandidates",
+   "register": "rip",
+   "code": "if (ExtraMatch(ctx.rdi, ctx.r13, ctx.rax)) ctx.rip = g_menu_base + kSlotCandidates.match;",
+   "owner": "uss.skill_menu"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/skill_menu.cpp",
+   "line": 256,
+   "function": "LoadoutCandidates",
+   "register": "rip",
+   "code": "if (ExtraMatch(ctx.rdi, ctx.r15, ctx.r12)) ctx.rip = g_menu_base + kLoadoutCandidates.match;",
+   "owner": "uss.skill_menu"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/skill_scroll.cpp",
+   "line": 73,
+   "function": "ScrollRender",
+   "register": "r13",
+   "code": "ctx.r13 = reinterpret_cast<uintptr_t>(&state.view.begin);",
+   "owner": "uss.skill_scroll"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/skill_scroll.cpp",
+   "line": 74,
+   "function": "ScrollRender",
+   "register": "rip",
+   "code": "ctx.rip = g_base + kDrawRows.rva;",
+   "owner": "uss.skill_scroll"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/skill_scroll.cpp",
+   "line": 84,
+   "function": "ScrollPreserveCursor",
+   "register": "rdx",
+   "code": "ctx.rdx = ctx.rcx;",
+   "owner": "uss.skill_scroll"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/skill_scroll.cpp",
+   "line": 92,
+   "function": "ScrollPreserveCursor",
+   "register": "rax",
+   "code": "ctx.rax = kRows;",
+   "owner": "uss.skill_scroll"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/skill_scroll.cpp",
+   "line": 101,
+   "function": "ScrollAlternateLimit",
+   "register": "rax",
+   "code": "ctx.rax = kRows;",
+   "owner": "uss.skill_scroll"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/skill_scroll.cpp",
+   "line": 134,
+   "function": "ScrollHighlight",
+   "register": "rbx",
+   "code": "ctx.rbx = reinterpret_cast<uintptr_t>(&state.view);",
+   "owner": "uss.skill_scroll"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/skill_scroll.cpp",
+   "line": 145,
+   "function": "ScrollMouse",
+   "register": "rdi",
+   "code": "ctx.rdi = state.window.MouseIndex(ctx.rbx, begin, state.window.count,",
+   "owner": "uss.skill_scroll"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/slot_filter.cpp",
+   "line": 312,
+   "function": "HandleSite1MidHook",
+   "register": "rax",
+   "code": "ctx.rax &= ~0xFFULL;",
+   "owner": "uss.slot_filter"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/slot_filter.cpp",
+   "line": 342,
+   "function": "HandleSite2MidHook",
+   "register": "rax",
+   "code": "ctx.rax &= ~0xFFULL;",
+   "owner": "uss.slot_filter"
+  }
+ ],
+ "mem_writes": [
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/aob_resolver.cpp",
+   "line": 289,
+   "function": "ResolveAllAobs",
+   "base": "&disp",
+   "offset": "memcpy",
+   "type": "bulk",
+   "code": "std::memcpy(&disp, text_span.data() + off + disp_off, sizeof(disp));",
+   "owner": "yokai.core"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/aob_resolver.cpp",
+   "line": 314,
+   "function": "ResolveAllAobs",
+   "base": "&rel",
+   "offset": "memcpy",
+   "type": "bulk",
+   "code": "std::memcpy(&rel, text_span.data() + call_off + 1u, sizeof(rel));",
+   "owner": "yokai.core"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 68,
+   "function": "SehInitPersistentBurstAttackData",
+   "base": "tmp",
+   "offset": "memcpy",
+   "type": "bulk",
+   "code": "std::memcpy(tmp, src, sizeof(tmp));",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 73,
+   "function": "SehInitPersistentBurstAttackData",
+   "base": "tmp",
+   "offset": "0x00",
+   "type": "uint64_t",
+   "code": "*reinterpret_cast<uint64_t*>(tmp + 0x00u) &= ~0x80000ULL;",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 74,
+   "function": "SehInitPersistentBurstAttackData",
+   "base": "tmp",
+   "offset": "0x10",
+   "type": "uint16_t",
+   "code": "*reinterpret_cast<uint16_t*>(tmp + 0x10u)  = 80u;",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 75,
+   "function": "SehInitPersistentBurstAttackData",
+   "base": "tmp",
+   "offset": "0x12",
+   "type": "uint16_t",
+   "code": "*reinterpret_cast<uint16_t*>(tmp + 0x12u)  = 55u;",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 76,
+   "function": "SehInitPersistentBurstAttackData",
+   "base": "tmp",
+   "offset": "0x14",
+   "type": "uint16_t",
+   "code": "*reinterpret_cast<uint16_t*>(tmp + 0x14u)  = static_cast<uint16_t>(kBurstBreakHitReactionGround);",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 77,
+   "function": "SehInitPersistentBurstAttackData",
+   "base": "tmp",
+   "offset": "0x18",
+   "type": "uint16_t",
+   "code": "*reinterpret_cast<uint16_t*>(tmp + 0x18u)  = static_cast<uint16_t>(kBurstBreakHitReactionGround);",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 78,
+   "function": "SehInitPersistentBurstAttackData",
+   "base": "tmp",
+   "offset": "0x1E",
+   "type": "uint16_t",
+   "code": "*reinterpret_cast<uint16_t*>(tmp + 0x1Eu)  = 230u;",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 79,
+   "function": "SehInitPersistentBurstAttackData",
+   "base": "tmp",
+   "offset": "0x4C",
+   "type": "uint16_t",
+   "code": "*reinterpret_cast<uint16_t*>(tmp + 0x4Cu)  = 0u;",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 80,
+   "function": "SehInitPersistentBurstAttackData",
+   "base": "tmp",
+   "offset": "0x52",
+   "type": "uint16_t",
+   "code": "*reinterpret_cast<uint16_t*>(tmp + 0x52u)  = 0u;",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 81,
+   "function": "SehInitPersistentBurstAttackData",
+   "base": "tmp",
+   "offset": "0x5C",
+   "type": "uint16_t",
+   "code": "*reinterpret_cast<uint16_t*>(tmp + 0x5Cu)  = static_cast<uint16_t>(kBurstBreakHitReactionGround);",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 82,
+   "function": "SehInitPersistentBurstAttackData",
+   "base": "tmp",
+   "offset": "0x5E",
+   "type": "uint16_t",
+   "code": "*reinterpret_cast<uint16_t*>(tmp + 0x5Eu)  = static_cast<uint16_t>(kBurstBreakHitReactionGround);",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 83,
+   "function": "SehInitPersistentBurstAttackData",
+   "base": "tmp",
+   "offset": "0x74",
+   "type": "int16_t",
+   "code": "*reinterpret_cast<int16_t*>(tmp + 0x74u)   = 6;",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 84,
+   "function": "SehInitPersistentBurstAttackData",
+   "base": "tmp",
+   "offset": "0x8A",
+   "type": "int16_t",
+   "code": "*reinterpret_cast<int16_t*>(tmp + 0x8Au)   = -1;",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 85,
+   "function": "SehInitPersistentBurstAttackData",
+   "base": "tmp",
+   "offset": "0xA6",
+   "type": "int16_t",
+   "code": "*reinterpret_cast<int16_t*>(tmp + 0xA6u)   = -1;",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 86,
+   "function": "SehInitPersistentBurstAttackData",
+   "base": "tmp",
+   "offset": "0xA8",
+   "type": "int16_t",
+   "code": "*reinterpret_cast<int16_t*>(tmp + 0xA8u)   = -1;",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 87,
+   "function": "SehInitPersistentBurstAttackData",
+   "base": "tmp",
+   "offset": "0xAA",
+   "type": "int16_t",
+   "code": "*reinterpret_cast<int16_t*>(tmp + 0xAAu)   = -1;",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 88,
+   "function": "SehInitPersistentBurstAttackData",
+   "base": "g_burst_retal_attack_data",
+   "offset": "memcpy",
+   "type": "bulk",
+   "code": "std::memcpy(g_burst_retal_attack_data, tmp, sizeof(tmp));",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 182,
+   "function": "SehReadPos",
+   "base": "out",
+   "offset": "memcpy",
+   "type": "bulk",
+   "code": "std::memcpy(out, static_cast<const uint8_t*>(character) + 0x110u, sizeof(Vec4));",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 478,
+   "function": "SehSubmitSyntheticRetaliation",
+   "base": "hit_info",
+   "offset": "0x13C",
+   "type": "uint32_t",
+   "code": "*reinterpret_cast<uint32_t*>(hit_info + 0x13Cu) |= kHitInfoUnparryableCounterBitMask;",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 479,
+   "function": "SehSubmitSyntheticRetaliation",
+   "base": "hit_info + 0xA0u",
+   "offset": "memcpy",
+   "type": "bulk",
+   "code": "std::memcpy(hit_info + 0xA0u, static_cast<const uint8_t*>(target_actor) + 0x110u, 16u);",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/dx12_overlay_hook.cpp",
+   "line": 777,
+   "function": "DecodeNextUtf8",
+   "base": "scratch_bits_",
+   "offset": "memset",
+   "type": "bulk",
+   "code": "std::memset(scratch_bits_, 0, static_cast<std::size_t>(kScratchSize) * kScratchSize * 4u);",
+   "owner": "yokai.ui"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/dx12_overlay_hook.cpp",
+   "line": 2950,
+   "function": "DecodePngFileRgba",
+   "base": "fc.vb_mapped",
+   "offset": "memcpy",
+   "type": "bulk",
+   "code": "std::memcpy(fc.vb_mapped, cpu_verts.data(), cpu_verts.size() * sizeof(OverlayVertex));",
+   "owner": "yokai.ui"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/dx12_overlay_hook.cpp",
+   "line": 2951,
+   "function": "DecodePngFileRgba",
+   "base": "fc.ib_mapped",
+   "offset": "memcpy",
+   "type": "bulk",
+   "code": "std::memcpy(fc.ib_mapped, cpu_indices.data(), cpu_indices.size() * sizeof(uint32_t));",
+   "owner": "yokai.ui"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/gs_skill_revival.cpp",
+   "line": 249,
+   "function": "SehReadPlayerPosAndYaw",
+   "base": "out_pos",
+   "offset": "memcpy",
+   "type": "bulk",
+   "code": "std::memcpy(out_pos, static_cast<const uint8_t*>(player_actor) + 0x110u, sizeof(Vec4));",
+   "owner": "yokai.gs"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/input_lt_remap.cpp",
+   "line": 82,
+   "function": "ClearRingBufSlotsNoSeh",
+   "base": "entry",
+   "offset": "memset",
+   "type": "bulk",
+   "code": "std::memset(entry, 0, 0x40u);",
+   "owner": "yokai.input"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/input_lt_remap.cpp",
+   "line": 84,
+   "function": "ClearRingBufSlotsNoSeh",
+   "base": "entry",
+   "offset": "0x00",
+   "type": "uint64_t",
+   "code": "*reinterpret_cast<uint64_t*>(entry + 0x00u) |= keep_held0;",
+   "owner": "yokai.input"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/input_lt_remap.cpp",
+   "line": 85,
+   "function": "ClearRingBufSlotsNoSeh",
+   "base": "entry",
+   "offset": "0x20",
+   "type": "uint64_t",
+   "code": "*reinterpret_cast<uint64_t*>(entry + 0x20u) |= keep_pres0;",
+   "owner": "yokai.input"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/input_lt_remap.cpp",
+   "line": 690,
+   "function": "InputAimGateway::Reset",
+   "base": "prev_raw_held_",
+   "offset": "memset",
+   "type": "bulk",
+   "code": "std::memset(prev_raw_held_, 0, sizeof(prev_raw_held_));",
+   "owner": "yokai.input"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/input_lt_remap.cpp",
+   "line": 906,
+   "function": "InputAimGateway::ProcessPlayerInputFrame",
+   "base": "raw_held",
+   "offset": "memcpy",
+   "type": "bulk",
+   "code": "std::memcpy(raw_held, held, sizeof(raw_held));",
+   "owner": "yokai.input"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/input_lt_remap.cpp",
+   "line": 907,
+   "function": "InputAimGateway::ProcessPlayerInputFrame",
+   "base": "raw_pressed",
+   "offset": "memcpy",
+   "type": "bulk",
+   "code": "std::memcpy(raw_pressed, pressed, sizeof(raw_pressed));",
+   "owner": "yokai.input"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/input_lt_remap.cpp",
+   "line": 1136,
+   "function": "InputAimGateway::ProcessPlayerInputFrame",
+   "base": "held",
+   "offset": "memset",
+   "type": "bulk",
+   "code": "std::memset(held, 0, sizeof(uint64_t) * 4u);",
+   "owner": "yokai.input"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/input_lt_remap.cpp",
+   "line": 1137,
+   "function": "InputAimGateway::ProcessPlayerInputFrame",
+   "base": "pressed",
+   "offset": "memset",
+   "type": "bulk",
+   "code": "std::memset(pressed, 0, sizeof(uint64_t) * 4u);",
+   "owner": "yokai.input"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/input_lt_remap.cpp",
+   "line": 1189,
+   "function": "InputAimGateway::ProcessPlayerInputFrame",
+   "base": "held",
+   "offset": "memset",
+   "type": "bulk",
+   "code": "std::memset(held, 0, sizeof(uint64_t) * 4u);",
+   "owner": "yokai.input"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/input_lt_remap.cpp",
+   "line": 1190,
+   "function": "InputAimGateway::ProcessPlayerInputFrame",
+   "base": "pressed",
+   "offset": "memset",
+   "type": "bulk",
+   "code": "std::memset(pressed, 0, sizeof(uint64_t) * 4u);",
+   "owner": "yokai.input"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/input_lt_remap.cpp",
+   "line": 1697,
+   "function": "SehClearRawDevMapBool",
+   "base": "cur",
+   "offset": "0x14",
+   "type": "uint8_t",
+   "code": "*reinterpret_cast<uint8_t*>(cur + 0x14u) = 0u;",
+   "owner": "yokai.input"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/owned_soul_core_inventory.cpp",
+   "line": 363,
+   "function": "SehReadSingleBagSlot",
+   "base": "out->raw_bytes",
+   "offset": "memcpy",
+   "type": "bulk",
+   "code": "std::memcpy(out->raw_bytes, slot, kMainBagSlotStride);",
+   "owner": "yokai.inventory"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/owned_soul_core_inventory.cpp",
+   "line": 476,
+   "function": "OwnedSoulCoreInventory::RefreshFromGame",
+   "base": "item.raw_item_bytes.data()",
+   "offset": "memcpy",
+   "type": "bulk",
+   "code": "std::memcpy(item.raw_item_bytes.data(), raw.raw_bytes, kMainBagSlotStride);",
+   "owner": "yokai.inventory"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 168,
+   "function": "SehReadVec4",
+   "base": "out",
+   "offset": "memcpy",
+   "type": "bulk",
+   "code": "std::memcpy(out, static_cast<const uint8_t*>(base) + offset, sizeof(Vec4));",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 221,
+   "function": "ClearSummonMgrPending120Bytes",
+   "base": "mgr",
+   "offset": "0x120",
+   "type": "uint8_t",
+   "code": "*reinterpret_cast<uint8_t*>(mgr + 0x120 + i) = 0u;",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 410,
+   "function": "SehCancelActionWithKiPulse",
+   "base": "fsm",
+   "offset": "0x911",
+   "type": "uint8_t",
+   "code": "*reinterpret_cast<uint8_t*>(fsm + 0x911) = 1u;",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 559,
+   "function": "ApplyModelHideFlags",
+   "base": "model",
+   "offset": "0x3B1",
+   "type": "uint8_t",
+   "code": "*reinterpret_cast<uint8_t*>(model + 0x3B1) = hide ? 1u : 0u;",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 560,
+   "function": "ApplyModelHideFlags",
+   "base": "model",
+   "offset": "0x78",
+   "type": "uint8_t",
+   "code": "*reinterpret_cast<uint8_t*>(model + 0x78)  = hide ? 1u : 0u;",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 561,
+   "function": "ApplyModelHideFlags",
+   "base": "model",
+   "offset": "0x3B2",
+   "type": "uint8_t",
+   "code": "*reinterpret_cast<uint8_t*>(model + 0x3B2) = hide ? 0u : 1u;",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 562,
+   "function": "ApplyModelHideFlags",
+   "base": "model",
+   "offset": "0x0C",
+   "type": "float",
+   "code": "*reinterpret_cast<float*>(model + 0x0C)    = hide ? 0.0f : 1.0f;",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 769,
+   "function": "SehQueryLockOnTarget",
+   "base": "&tpos",
+   "offset": "memcpy",
+   "type": "bulk",
+   "code": "std::memcpy(&tpos, static_cast<const uint8_t*>(target) + 0x110, sizeof(Vec4));",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 807,
+   "function": "SehReadLiveTargetPos",
+   "base": "&p",
+   "offset": "memcpy",
+   "type": "bulk",
+   "code": "std::memcpy(&p, static_cast<const uint8_t*>(target) + 0x110, sizeof(Vec4));",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/soul_core_stat_scaler.cpp",
+   "line": 104,
+   "function": "SehHealPlayerClamped",
+   "base": "pd",
+   "offset": "0x58",
+   "type": "uint64_t",
+   "code": "*reinterpret_cast<uint64_t*>(pd + 0x58u) = cur_hp + actual;",
+   "owner": "yokai.stat"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/soul_core_stat_scaler.cpp",
+   "line": 302,
+   "function": "SoulCoreStatScaler::ArmActiveCastItemInstance",
+   "base": "active_cast_item_storage_",
+   "offset": "memcpy",
+   "type": "bulk",
+   "code": "std::memcpy(active_cast_item_storage_, raw_item_bytes_f0, sizeof(active_cast_item_storage_));",
+   "owner": "yokai.stat"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/summon_and_reiryoku.cpp",
+   "line": 310,
+   "function": "SehBuildSpawnMatAndSpawn",
+   "base": "&pos",
+   "offset": "memcpy",
+   "type": "bulk",
+   "code": "std::memcpy(&pos, p + 0x110, sizeof(Vec4));",
+   "owner": "yokai.summon"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/summon_and_reiryoku.cpp",
+   "line": 316,
+   "function": "SehBuildSpawnMatAndSpawn",
+   "base": "spawn_mat",
+   "offset": "memcpy",
+   "type": "bulk",
+   "code": "std::memcpy(spawn_mat, p + 0x120, 64u);",
+   "owner": "yokai.summon"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/summon_and_reiryoku.cpp",
+   "line": 503,
+   "function": "SummonReiryokuManager::ResolveSlotCore",
+   "base": "result.raw_item_bytes",
+   "offset": "memcpy",
+   "type": "bulk",
+   "code": "std::memcpy(result.raw_item_bytes, item->raw_item_bytes.data(), sizeof(result.raw_item_bytes));",
+   "owner": "yokai.summon"
+  }
+ ],
+ "native_calls": [
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/action_arbiter.cpp",
+   "line": 110,
+   "function": "SehCallSetPosAndYaw",
+   "symbol": "fn_char_set_pos_full",
+   "owner": "yokai.arbiter"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/action_arbiter.cpp",
+   "line": 114,
+   "function": "SehCallSetPosAndYaw",
+   "symbol": "fn_char_set_yaw_deg",
+   "owner": "yokai.arbiter"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 66,
+   "function": "SehInitPersistentBurstAttackData",
+   "symbol": "fn_get_common_attack_data",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 159,
+   "function": "SehIsActorInRedBurst",
+   "symbol": "fn_action_fsm_has_flag",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 164,
+   "function": "SehIsActorInRedBurst",
+   "symbol": "fn_test_action_state",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 194,
+   "function": "SehGetYawRad",
+   "symbol": "fn_char_get_yaw_rad",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 220,
+   "function": "SehPlayBurstVfx",
+   "symbol": "fn_effect_play_on_char",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 233,
+   "function": "SehPlayBurstQuake",
+   "symbol": "fn_camera_quake",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 243,
+   "function": "SehPlayBurstSe",
+   "symbol": "fn_sound_play_se2d",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 275,
+   "function": "SehExtractHitResultActors",
+   "symbol": "fn_hit_result_resolve_owner",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 332,
+   "function": "SehScanRedBurstEnemy",
+   "symbol": "fn_get_enemy_list",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 335,
+   "function": "SehScanRedBurstEnemy",
+   "symbol": "fn_enemy_iter_begin",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 365,
+   "function": "SehScanRedBurstEnemy",
+   "symbol": "fn_enemy_iter_next",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 386,
+   "function": "SehIsEnemyActorStillLive",
+   "symbol": "fn_char_is_die_or_dying",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 395,
+   "function": "SehIsEnemyActorStillLive",
+   "symbol": "fn_get_enemy_list",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 398,
+   "function": "SehIsEnemyActorStillLive",
+   "symbol": "fn_enemy_iter_begin",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 410,
+   "function": "SehIsEnemyActorStillLive",
+   "symbol": "fn_enemy_iter_next",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 435,
+   "function": "SehInvokeNativeBurstBreak",
+   "symbol": "fn_burst_break_on_defender",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 438,
+   "function": "SehInvokeNativeBurstBreak",
+   "symbol": "fn_burst_break_on_attacker",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 475,
+   "function": "SehSubmitSyntheticRetaliation",
+   "symbol": "fn_hit_info_ctor",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 476,
+   "function": "SehSubmitSyntheticRetaliation",
+   "symbol": "fn_build_hit_result",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 480,
+   "function": "SehSubmitSyntheticRetaliation",
+   "symbol": "fn_submit_hit",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 481,
+   "function": "SehSubmitSyntheticRetaliation",
+   "symbol": "fn_hit_info_dtor",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp",
+   "line": 528,
+   "function": "SehReadPlayerAnimFrameForBurst",
+   "symbol": "fn_motion_get_frame",
+   "owner": "yokai.burst"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/dx12_overlay_hook.cpp",
+   "line": 1377,
+   "function": "DecodePngFileRgba",
+   "symbol": "fn_call",
+   "owner": "yokai.ui"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/dx12_overlay_hook.cpp",
+   "line": 1437,
+   "function": "DecodePngFileRgba",
+   "symbol": "fn_call",
+   "owner": "yokai.ui"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/gs_skill_revival.cpp",
+   "line": 123,
+   "function": "SehPreloadGs",
+   "symbol": "fn_request_preload",
+   "owner": "yokai.gs"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/gs_skill_revival.cpp",
+   "line": 132,
+   "function": "SehUnloadGs",
+   "symbol": "fn_unload_asset",
+   "owner": "yokai.gs"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/gs_skill_revival.cpp",
+   "line": 143,
+   "function": "SehIsGsLoaded",
+   "symbol": "fn_is_loaded",
+   "owner": "yokai.gs"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/gs_skill_revival.cpp",
+   "line": 186,
+   "function": "SehReadPlayerAnimFrame",
+   "symbol": "fn_motion_get_frame",
+   "owner": "yokai.gs"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/gs_skill_revival.cpp",
+   "line": 238,
+   "function": "SehDespawnGsSlot",
+   "symbol": "fn_despawn_slot",
+   "owner": "yokai.gs"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/gs_skill_revival.cpp",
+   "line": 255,
+   "function": "SehReadPlayerPosAndYaw",
+   "symbol": "fn_char_get_yaw_rad",
+   "owner": "yokai.gs"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/gs_skill_revival.cpp",
+   "line": 292,
+   "function": "SehSpawnClassicGsObject",
+   "symbol": "fn_spawn_child_obj",
+   "owner": "yokai.gs"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/gs_skill_revival.cpp",
+   "line": 327,
+   "function": "SehInspectGsSlot",
+   "symbol": "fn_get_child_entry",
+   "owner": "yokai.gs"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/gs_skill_revival.cpp",
+   "line": 331,
+   "function": "SehInspectGsSlot",
+   "symbol": "fn_get_child_char",
+   "owner": "yokai.gs"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/gs_skill_revival.cpp",
+   "line": 366,
+   "function": "SehPlayGsVfxPreset",
+   "symbol": "fn_effect_play_on_char",
+   "owner": "yokai.gs"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/gs_skill_revival.cpp",
+   "line": 392,
+   "function": "SehPlayGsCastFeedback",
+   "symbol": "fn_sound_play_se2d",
+   "owner": "yokai.gs"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/gs_skill_revival.cpp",
+   "line": 399,
+   "function": "SehPlayGsCastFeedback",
+   "symbol": "fn_camera_quake",
+   "owner": "yokai.gs"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/input_lt_remap.cpp",
+   "line": 336,
+   "function": "EvalKeyPair",
+   "symbol": "fn_held",
+   "owner": "yokai.input"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/input_lt_remap.cpp",
+   "line": 339,
+   "function": "EvalKeyPair",
+   "symbol": "fn_pressed",
+   "owner": "yokai.input"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/input_lt_remap.cpp",
+   "line": 343,
+   "function": "EvalKeyPair",
+   "symbol": "fn_held",
+   "owner": "yokai.input"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/input_lt_remap.cpp",
+   "line": 346,
+   "function": "EvalKeyPair",
+   "symbol": "fn_pressed",
+   "owner": "yokai.input"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/input_lt_remap.cpp",
+   "line": 350,
+   "function": "EvalKeyPair",
+   "symbol": "fn_held",
+   "owner": "yokai.input"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/input_lt_remap.cpp",
+   "line": 351,
+   "function": "EvalKeyPair",
+   "symbol": "fn_held",
+   "owner": "yokai.input"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/input_lt_remap.cpp",
+   "line": 355,
+   "function": "EvalKeyPair",
+   "symbol": "fn_pressed",
+   "owner": "yokai.input"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/input_lt_remap.cpp",
+   "line": 355,
+   "function": "EvalKeyPair",
+   "symbol": "fn_pressed",
+   "owner": "yokai.input"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/owned_soul_core_inventory.cpp",
+   "line": 236,
+   "function": "SehReadSingleBagSlot",
+   "symbol": "fn_get_item_data",
+   "owner": "yokai.inventory"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/owned_soul_core_inventory.cpp",
+   "line": 244,
+   "function": "SehReadSingleBagSlot",
+   "symbol": "fn_get_sc0186_by_item_id",
+   "owner": "yokai.inventory"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/owned_soul_core_inventory.cpp",
+   "line": 258,
+   "function": "SehReadSingleBagSlot",
+   "symbol": "fn_get_item_data",
+   "owner": "yokai.inventory"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/owned_soul_core_inventory.cpp",
+   "line": 265,
+   "function": "SehReadSingleBagSlot",
+   "symbol": "fn_item_get_level",
+   "owner": "yokai.inventory"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/owned_soul_core_inventory.cpp",
+   "line": 292,
+   "function": "SehReadSingleBagSlot",
+   "symbol": "fn_get_fam_tier",
+   "owner": "yokai.inventory"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/owned_soul_core_inventory.cpp",
+   "line": 302,
+   "function": "SehReadSingleBagSlot",
+   "symbol": "fn_calc_attack",
+   "owner": "yokai.inventory"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/owned_soul_core_inventory.cpp",
+   "line": 305,
+   "function": "SehReadSingleBagSlot",
+   "symbol": "fn_calc_defense",
+   "owner": "yokai.inventory"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/owned_soul_core_inventory.cpp",
+   "line": 337,
+   "function": "SehReadSingleBagSlot",
+   "symbol": "fn_se_get_type_id",
+   "owner": "yokai.inventory"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/owned_soul_core_inventory.cpp",
+   "line": 341,
+   "function": "SehReadSingleBagSlot",
+   "symbol": "fn_se_get_type_row",
+   "owner": "yokai.inventory"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/owned_soul_core_inventory.cpp",
+   "line": 345,
+   "function": "SehReadSingleBagSlot",
+   "symbol": "fn_se_format_name_w",
+   "owner": "yokai.inventory"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/owned_soul_core_inventory.cpp",
+   "line": 346,
+   "function": "SehReadSingleBagSlot",
+   "symbol": "fn_se_format_value_w",
+   "owner": "yokai.inventory"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/plugin_main.cpp",
+   "line": 204,
+   "function": "SafeGetLocalPlayer",
+   "symbol": "fn_get_local_player",
+   "owner": "yokai.core"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 145,
+   "function": "SehGetLocalPlayer",
+   "symbol": "fn_get_local_player",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 279,
+   "function": "SehRecoverOrphanSummonMgrDeadlock",
+   "symbol": "fn_summon_mgr_cancel_if_unused",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 300,
+   "function": "SehClearPendingVanillaItemAndSummon",
+   "symbol": "fn_item_use_clear_pending",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 314,
+   "function": "SehClearPendingVanillaItemAndSummon",
+   "symbol": "fn_summon_mgr_cancel_if_unused",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 371,
+   "function": "SehEraseLingeringModVfx",
+   "symbol": "fn_effect_comp_erase_by_id",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 400,
+   "function": "SehCancelActionWithKiPulse",
+   "symbol": "fn_kimgr_can_ki_pulse",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 402,
+   "function": "SehCancelActionWithKiPulse",
+   "symbol": "fn_kimgr_is_perfect_pulse",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 404,
+   "function": "SehCancelActionWithKiPulse",
+   "symbol": "fn_fsm_set_flag_bit",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 406,
+   "function": "SehCancelActionWithKiPulse",
+   "symbol": "fn_fsm_set_flag_bit",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 408,
+   "function": "SehCancelActionWithKiPulse",
+   "symbol": "fn_fsm_set_flag_bit",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 413,
+   "function": "SehCancelActionWithKiPulse",
+   "symbol": "fn_fsm_ki_pulse_vfxsfx",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 416,
+   "function": "SehCancelActionWithKiPulse",
+   "symbol": "fn_kimgr_apply_ki_pulse",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 419,
+   "function": "SehCancelActionWithKiPulse",
+   "symbol": "fn_fsm_post_ki_pulse",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 428,
+   "function": "SehCancelActionWithKiPulse",
+   "symbol": "fn_kimgr_set_current_ki",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 453,
+   "function": "SehPlayCharPresetVfx",
+   "symbol": "fn_effect_play_on_char",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 468,
+   "function": "SehPlayRawKiPulseVfx",
+   "symbol": "fn_effect_spawn_param_init",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 471,
+   "function": "SehPlayRawKiPulseVfx",
+   "symbol": "fn_effect_mgr_spawn_on_char",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 479,
+   "function": "SehPlayRawKiPulseVfx",
+   "symbol": "fn_fsm_ki_pulse_vfxsfx",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 498,
+   "function": "SehDisarmChildHitboxes",
+   "symbol": "fn_attack_coll_delete_all",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 534,
+   "function": "SehExtractHitResultAttackers",
+   "symbol": "fn_hit_result_resolve_owner",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 580,
+   "function": "SehApplyPlayerVisualHide",
+   "symbol": "fn_equip_get_slots_base",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 602,
+   "function": "SehSetEquipAllDisp",
+   "symbol": "fn_equip_set_all_disp",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 615,
+   "function": "SehPlayMorphEnterVfx",
+   "symbol": "fn_effect_play_on_char",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 616,
+   "function": "SehPlayMorphEnterVfx",
+   "symbol": "fn_effect_play_on_char",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 630,
+   "function": "SehPlayMorphExitVfx",
+   "symbol": "fn_effect_play_on_char",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 650,
+   "function": "SehStartPlayerDissolve",
+   "symbol": "fn_model_start_dissolve_fade",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 657,
+   "function": "SehStartPlayerDissolve",
+   "symbol": "fn_equip_get_slots_base",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 669,
+   "function": "SehStartPlayerDissolve",
+   "symbol": "fn_model_start_dissolve_fade",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 692,
+   "function": "SehStartChildDissolveIn",
+   "symbol": "fn_model_start_dissolve_fade",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 694,
+   "function": "SehStartChildDissolveIn",
+   "symbol": "fn_model_start_dissolve_fade",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 711,
+   "function": "SehStartChildDissolveOut",
+   "symbol": "fn_model_start_dissolve_fade",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 731,
+   "function": "SehPlayCameraQuake",
+   "symbol": "fn_camera_quake",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 741,
+   "function": "SehPlaySe2D",
+   "symbol": "fn_sound_play_se2d",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 757,
+   "function": "SehQueryLockOnTarget",
+   "symbol": "fn_get_lock_on_target",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 765,
+   "function": "SehQueryLockOnTarget",
+   "symbol": "fn_char_is_die_or_dying",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 803,
+   "function": "SehReadLiveTargetPos",
+   "symbol": "fn_char_is_die_or_dying",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 899,
+   "function": "SehIsInDeadArea",
+   "symbol": "fn_stage_dead_area_check",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 910,
+   "function": "SehGetLastLandPos",
+   "symbol": "fn_char_get_last_land_pos",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 939,
+   "function": "SehGetCharYawRad",
+   "symbol": "fn_char_get_yaw_rad",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 954,
+   "function": "SehAddChildYawDelta",
+   "symbol": "fn_movecomp_add_yaw_delta",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 1044,
+   "function": "SehInspectMorphChild",
+   "symbol": "fn_get_child_slot_entry",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 1049,
+   "function": "SehInspectMorphChild",
+   "symbol": "fn_get_child_character",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 1099,
+   "function": "SehEvaluateGuards",
+   "symbol": "fn_load_is_load_end",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 1114,
+   "function": "SehEvaluateGuards",
+   "symbol": "fn_char_is_die_or_dying",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 1120,
+   "function": "SehEvaluateGuards",
+   "symbol": "fn_ui_is_open_main_menu",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 1125,
+   "function": "SehEvaluateGuards",
+   "symbol": "fn_yashiro_is_open_menu",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 1130,
+   "function": "SehEvaluateGuards",
+   "symbol": "fn_rtm_is_playing",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 1131,
+   "function": "SehEvaluateGuards",
+   "symbol": "fn_rtm_is_rtm_mode",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 1132,
+   "function": "SehEvaluateGuards",
+   "symbol": "fn_movie_is_end_of_play",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 1141,
+   "function": "SehEvaluateGuards",
+   "symbol": "fn_save_is_busy",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp",
+   "line": 1428,
+   "function": "ProxyMorphController::IsPlayerBeingGrabbed",
+   "symbol": "fn_is_player_grabbed_override",
+   "owner": "yokai.morph"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/soul_core_stat_scaler.cpp",
+   "line": 49,
+   "function": "SehReadActiveMeleeWeapon",
+   "symbol": "fn_item_get_level",
+   "owner": "yokai.stat"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/soul_core_stat_scaler.cpp",
+   "line": 192,
+   "function": "SehInspectLocalChildAttacker",
+   "symbol": "fn_get_child_slot_entry",
+   "owner": "yokai.stat"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/soul_core_stat_scaler.cpp",
+   "line": 193,
+   "function": "SehInspectLocalChildAttacker",
+   "symbol": "fn_get_child_character",
+   "owner": "yokai.stat"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/soul_core_stat_scaler.cpp",
+   "line": 199,
+   "function": "SehInspectLocalChildAttacker",
+   "symbol": "fn_get_child_slot_entry",
+   "owner": "yokai.stat"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/soul_core_stat_scaler.cpp",
+   "line": 200,
+   "function": "SehInspectLocalChildAttacker",
+   "symbol": "fn_get_child_character",
+   "owner": "yokai.stat"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/summon_and_reiryoku.cpp",
+   "line": 77,
+   "function": "SehReadOnmyoSlot",
+   "symbol": "fn_get_equip_data",
+   "owner": "yokai.summon"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/summon_and_reiryoku.cpp",
+   "line": 81,
+   "function": "SehReadOnmyoSlot",
+   "symbol": "fn_get_onmyo_box_slot",
+   "owner": "yokai.summon"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/summon_and_reiryoku.cpp",
+   "line": 94,
+   "function": "SehReadOnmyoSlot",
+   "symbol": "fn_get_onmyo_slot_save",
+   "owner": "yokai.summon"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/summon_and_reiryoku.cpp",
+   "line": 105,
+   "function": "SehReadOnmyoSlot",
+   "symbol": "fn_get_sc0186_by_item_id",
+   "owner": "yokai.summon"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/summon_and_reiryoku.cpp",
+   "line": 124,
+   "function": "SehReadOnmyoSlot",
+   "symbol": "fn_get_item_data",
+   "owner": "yokai.summon"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/summon_and_reiryoku.cpp",
+   "line": 151,
+   "function": "SehReadReiryoku",
+   "symbol": "fn_get_active_gauge",
+   "owner": "yokai.summon"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/summon_and_reiryoku.cpp",
+   "line": 172,
+   "function": "SehSubReiryoku",
+   "symbol": "fn_sub_reiryoku",
+   "owner": "yokai.summon"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/summon_and_reiryoku.cpp",
+   "line": 182,
+   "function": "SehRequestLoadAsset",
+   "symbol": "fn_request_load_asset",
+   "owner": "yokai.summon"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/summon_and_reiryoku.cpp",
+   "line": 191,
+   "function": "SehUnloadAsset",
+   "symbol": "fn_unload_asset",
+   "owner": "yokai.summon"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/summon_and_reiryoku.cpp",
+   "line": 202,
+   "function": "SehIsAssetLoaded",
+   "symbol": "fn_is_asset_loaded",
+   "owner": "yokai.summon"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/summon_and_reiryoku.cpp",
+   "line": 248,
+   "function": "SehInspectHardwareChildSlot",
+   "symbol": "fn_get_child_slot_entry",
+   "owner": "yokai.summon"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/summon_and_reiryoku.cpp",
+   "line": 253,
+   "function": "SehInspectHardwareChildSlot",
+   "symbol": "fn_get_child_character",
+   "owner": "yokai.summon"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/summon_and_reiryoku.cpp",
+   "line": 287,
+   "function": "SehDespawnChildSlot",
+   "symbol": "fn_despawn_child_slot",
+   "owner": "yokai.summon"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/summon_and_reiryoku.cpp",
+   "line": 330,
+   "function": "SehBuildSpawnMatAndSpawn",
+   "symbol": "fn_spawn_child_object",
+   "owner": "yokai.summon"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/summon_and_reiryoku.cpp",
+   "line": 343,
+   "function": "SehBuildSpawnMatAndSpawn",
+   "symbol": "fn_spawn_child_summon",
+   "owner": "yokai.summon"
+  },
+  {
+   "project": "yokai",
+   "file": "仁王3妖怪技变身复活/build_plugin/src/summon_and_reiryoku.cpp",
+   "line": 356,
+   "function": "SehGetLocalReiryokuMgr",
+   "symbol": "fn_get_local_player",
+   "owner": "yokai.summon"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/skill_menu.cpp",
+   "line": 184,
+   "function": "DirectoryScroll",
+   "symbol": "fn_render_directory",
+   "owner": "uss.skill_menu"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/skill_scroll.cpp",
+   "line": 125,
+   "function": "ScrollHighlight",
+   "symbol": "fn_render_skill_rows",
+   "owner": "uss.skill_scroll"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/slot_filter.cpp",
+   "line": 85,
+   "function": "SetReason",
+   "symbol": "fn_get_parent_actor",
+   "owner": "uss.slot_filter"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/slot_filter.cpp",
+   "line": 113,
+   "function": "SetReason",
+   "symbol": "fn_get_skill_data_294",
+   "owner": "uss.slot_filter"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/slot_filter.cpp",
+   "line": 134,
+   "function": "SetReason",
+   "symbol": "fn_wep_type_to_skill_wep_id",
+   "owner": "uss.slot_filter"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/slot_filter.cpp",
+   "line": 154,
+   "function": "SetReason",
+   "symbol": "fn_stance_to_idx",
+   "owner": "uss.slot_filter"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/slot_filter.cpp",
+   "line": 170,
+   "function": "SetReason",
+   "symbol": "fn_get_actor_skill_comp",
+   "owner": "uss.slot_filter"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/slot_filter.cpp",
+   "line": 202,
+   "function": "SetReason",
+   "symbol": "fn_get_equipped_skill_from_buf",
+   "owner": "uss.slot_filter"
+  },
+  {
+   "project": "uss",
+   "file": "仁王3武技槽位魔改/build_plugin/src/slot_filter.cpp",
+   "line": 239,
+   "function": "SetReason",
+   "symbol": "fn_get_equipped_skill_from_buf",
+   "owner": "uss.slot_filter"
+  }
+ ],
+ "native_calls_shared_by_subsystems": {
+  "fn_char_get_yaw_rad": [
+   "yokai.burst",
+   "yokai.gs",
+   "yokai.morph"
+  ],
+  "fn_effect_play_on_char": [
+   "yokai.burst",
+   "yokai.gs",
+   "yokai.morph"
+  ],
+  "fn_camera_quake": [
+   "yokai.burst",
+   "yokai.gs",
+   "yokai.morph"
+  ],
+  "fn_sound_play_se2d": [
+   "yokai.burst",
+   "yokai.gs",
+   "yokai.morph"
+  ],
+  "fn_hit_result_resolve_owner": [
+   "yokai.burst",
+   "yokai.morph"
+  ],
+  "fn_char_is_die_or_dying": [
+   "yokai.burst",
+   "yokai.morph"
+  ],
+  "fn_motion_get_frame": [
+   "yokai.burst",
+   "yokai.gs"
+  ],
+  "fn_unload_asset": [
+   "yokai.gs",
+   "yokai.summon"
+  ],
+  "fn_get_item_data": [
+   "yokai.inventory",
+   "yokai.summon"
+  ],
+  "fn_get_sc0186_by_item_id": [
+   "yokai.inventory",
+   "yokai.summon"
+  ],
+  "fn_item_get_level": [
+   "yokai.inventory",
+   "yokai.stat"
+  ],
+  "fn_get_local_player": [
+   "yokai.core",
+   "yokai.morph",
+   "yokai.summon"
+  ],
+  "fn_get_child_slot_entry": [
+   "yokai.morph",
+   "yokai.stat",
+   "yokai.summon"
+  ],
+  "fn_get_child_character": [
+   "yokai.morph",
+   "yokai.stat",
+   "yokai.summon"
+  ]
+ },
+ "hex_census": {
+  "仁王3妖怪技变身复活/build_plugin/src/aob_resolver.cpp": {
+   "0x100000": 1
+  },
+  "仁王3妖怪技变身复活/build_plugin/src/burst_counter_controller.cpp": {
+   "0x190": 1,
+   "0x2980": 1
+  },
+  "仁王3妖怪技变身复活/build_plugin/src/gs_skill_revival.cpp": {
+   "0x2983": 1
+  },
+  "仁王3妖怪技变身复活/build_plugin/src/input_lt_remap.cpp": {
+   "0x998": 1,
+   "0xAB84": 1,
+   "0x3B0": 1,
+   "0x99C": 1,
+   "0x99E": 1,
+   "0x9A0": 1,
+   "0x9A2": 1,
+   "0x9A8": 1,
+   "0x018": 1
+  },
+  "仁王3妖怪技变身复活/build_plugin/src/proxy_morph_controller.cpp": {
+   "0x3B0": 6,
+   "0x110": 6,
+   "0x240": 5,
+   "0x1060": 3,
+   "0x9F0": 3,
+   "0x120": 2,
+   "0x3A0": 2,
+   "0x9F60": 2,
+   "0x9F6C": 2,
+   "0x0000": 2,
+   "0x911": 1,
+   "0x3B1": 1,
+   "0x3B2": 1,
+   "0x540": 1,
+   "0xAE14": 1,
+   "0x244": 1,
+   "0x250": 1,
+   "0x8A4": 1,
+   "0x760": 1,
+   "0x1C8": 1,
+   "0x1E0": 1,
+   "0x0C52": 1
+  },
+  "仁王3妖怪技变身复活/build_plugin/src/summon_and_reiryoku.cpp": {
+   "0x3A0": 4,
+   "0x1D8": 3,
+   "0x7D8": 1,
+   "0x3B0": 1,
+   "0x110": 1,
+   "0x120": 1
+  },
+  "仁王3武技槽位魔改/build_plugin/src/aob_scanner.hpp": {
+   "0x100000": 1
+  },
+  "仁王3武技槽位魔改/build_plugin/src/plugin_main.cpp": {
+   "0x128": 2
+  },
+  "仁王3武技槽位魔改/build_plugin/src/skill_menu.cpp": {
+   "0x01F03450": 1,
+   "0x01F03476": 1,
+   "0x01F02914": 1,
+   "0x01F0293A": 1,
+   "0x01EA2B0E": 1,
+   "0x01EA2B15": 1,
+   "0x01EB2998": 1,
+   "0x01EB299E": 1,
+   "0x01F2A786": 1,
+   "0x01F2A78D": 1,
+   "0x01EFAD60": 1,
+   "0x01EFAD86": 1,
+   "0x01F6DB91": 1,
+   "0x01F60AC9": 1,
+   "0x01F609B2": 1,
+   "0x1810": 1,
+   "0x2F90": 1,
+   "0x2F98": 1,
+   "0x2FA8": 1,
+   "0x2FB0": 1,
+   "0x2F18": 1,
+   "0xFFFF": 1,
+   "0x877D": 1,
+   "0x59BF": 1,
+   "0x2A40": 1,
+   "0xCA39": 1,
+   "0xA78C": 1,
+   "0x1C9C": 1,
+   "0x8490": 1,
+   "0xAF4A": 1,
+   "0xB5C1": 1
+  },
+  "仁王3武技槽位魔改/build_plugin/src/skill_scroll.cpp": {
+   "0x01F726C7": 1,
+   "0x01F2A5B2": 1,
+   "0x01F2B4D0": 1,
+   "0x01EB35F5": 1,
+   "0x01F60B28": 1,
+   "0x01F2A564": 1,
+   "0x01F2A7E0": 1
+  },
+  "仁王3武技槽位魔改/build_plugin/src/skill_scroll.hpp": {
+   "0x2F28": 2,
+   "0x2FC0": 2,
+   "0x2F2C": 1,
+   "0x2FC8": 1
+  },
+  "仁王3武技槽位魔改/build_plugin/src/slot_filter.cpp": {
+   "0xFFFF": 1,
+   "0x6607": 1,
+   "0x6507": 1,
+   "0x650E": 1,
+   "0x6511": 1,
+   "0x6515": 1,
+   "0x6518": 1,
+   "0x651A": 1,
+   "0x651B": 1,
+   "0x6523": 1,
+   "0x6524": 1,
+   "0x652C": 1,
+   "0x6534": 1,
+   "0x6535": 1,
+   "0x6536": 1
+  }
+ },
+ "counts": {
+  "hooks": 37,
+  "ctx_mutations": 27,
+  "mem_writes": 53,
+  "native_calls": 139,
+  "native_symbols": 90
+ }
+}

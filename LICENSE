@@ -1,0 +1,30 @@
+# License — Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+
+Copyright (c) 2026 只知道玩大蛇的废柴 (ddfffss)
+
+Except where explicitly attributed to **Koei Tecmo Games Co., Ltd. / Team NINJA** or third-party open-source authors in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md), all original source code, build scripts, native patch-composer code (`composer/`), bilingual WPF manager (`manager/`), reverse-engineering tools (`tools/`), structured knowledge bases (`engine_db/`), AI skills (`.agents/skills/`), and documentation (`docs/`) in this repository are licensed under:
+
+**Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)**
+
+- Full Legal Code: <https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode>
+- Human-Readable Summary (EN): <https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en>
+- 简体中文摘要 (ZH-CN): <https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans>
+
+## Key Terms / 核心条款
+
+1. **Attribution (BY / 署名)**: You must give appropriate credit to **只知道玩大蛇的废柴 (ddfffss)**, provide a link to this license, and indicate if changes were made.
+2. **NonCommercial (NC / 非商业性使用)**: You may **not** use the material for commercial purposes, paid downloads, paid bundles, paywalls, or commercial redistribution.
+3. **ShareAlike (SA / 相同方式共享)**: If you remix, transform, adapt, or build upon the material and distribute your contributions, you must distribute them under the same **CC BY-NC-SA 4.0** (or compatible) license.
+4. **No Additional Restrictions (无附加限制)**: You may not apply legal terms or technological measures (such as DRM, paid wrappers, or license keys) that legally restrict others from doing anything the license permits.
+
+## Third-Party License Preservation / 第三方协议保留
+
+Third-party components retain their own licenses (MIT, BSL-1.0, zlib) as detailed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md), including:
+- **AhmxdNYC** — Style Meter (`plugins/YokaiMorphRevival/src/style99/`, MIT License)
+- **kassent** — `NIOH3-Plugin-Loader` (`PluginAPI.h`, MIT License) and `LooseFileLoader` (NexusMods-only, never redistributed here)
+- **SafetyHook** (BSL-1.0), **Zydis** (MIT), **zlib** (zlib License), **nlohmann/json** (MIT)
+- **暮色何其深** — Authorized martial-arts base mod
+
+## Disclaimer (AS IS) / 免责声明
+
+This repository is provided **"AS IS"**, without warranty of any kind, express or implied. Designed strictly for **single-player offline** research and gameplay. Always back up your saves before testing mods, and restore vanilla files before online play.

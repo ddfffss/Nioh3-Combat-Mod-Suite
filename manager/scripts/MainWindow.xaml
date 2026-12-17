@@ -1,0 +1,1342 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Name="MainWindow"
+        Title="Nioh 3 Mod Manager v2.0.0-beta1"
+        Width="1200" Height="840"
+        MinWidth="1000" MinHeight="700"
+        WindowStartupLocation="CenterScreen"
+        Background="#16181D"
+        Foreground="#EEF1F6"
+        FontFamily="Segoe UI, Microsoft YaHei UI, Microsoft YaHei"
+        FontSize="13"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <!-- Palette Brushes -->
+    <SolidColorBrush x:Key="BgDeep" Color="#16181D"/>
+    <SolidColorBrush x:Key="BgCard" Color="#1F232B"/>
+    <SolidColorBrush x:Key="BgCardInner" Color="#191C23"/>
+    <SolidColorBrush x:Key="BgHover" Color="#282E3A"/>
+    <SolidColorBrush x:Key="BgInput" Color="#14171D"/>
+    <SolidColorBrush x:Key="BorderSubtle" Color="#2E3545"/>
+    <SolidColorBrush x:Key="BorderAccent" Color="#D4AF37"/>
+    <SolidColorBrush x:Key="GoldBrush" Color="#D4AF37"/>
+    <SolidColorBrush x:Key="GoldHoverBrush" Color="#E5C453"/>
+    <SolidColorBrush x:Key="GoldPressedBrush" Color="#B89328"/>
+    <SolidColorBrush x:Key="GoldSubtleBg" Color="#292417"/>
+    <SolidColorBrush x:Key="TextPrimary" Color="#EEF1F6"/>
+    <SolidColorBrush x:Key="TextSecondary" Color="#A8B1C2"/>
+    <SolidColorBrush x:Key="TextMuted" Color="#7C869B"/>
+    <SolidColorBrush x:Key="GreenText" Color="#3DDC84"/>
+    <SolidColorBrush x:Key="GreenBg" Color="#153224"/>
+    <SolidColorBrush x:Key="GreenBorder" Color="#246945"/>
+    <SolidColorBrush x:Key="AmberText" Color="#F5B041"/>
+    <SolidColorBrush x:Key="AmberBg" Color="#332613"/>
+    <SolidColorBrush x:Key="AmberBorder" Color="#7D5A1B"/>
+    <SolidColorBrush x:Key="RedText" Color="#F26D63"/>
+    <SolidColorBrush x:Key="RedBg" Color="#381A1A"/>
+    <SolidColorBrush x:Key="RedBorder" Color="#7D2F2F"/>
+    <SolidColorBrush x:Key="BlueText" Color="#5DB8F2"/>
+    <SolidColorBrush x:Key="BlueBg" Color="#15293A"/>
+    <SolidColorBrush x:Key="BlueBorder" Color="#265A80"/>
+
+    <!-- ScrollBar Dark Style -->
+    <Style TargetType="ScrollBar">
+      <Setter Property="Background" Value="#16181D"/>
+      <Setter Property="Width" Value="10"/>
+      <Setter Property="MinWidth" Value="10"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ScrollBar">
+            <Grid Background="{TemplateBinding Background}">
+              <Track x:Name="PART_Track" IsDirectionReversed="True">
+                <Track.Thumb>
+                  <Thumb>
+                    <Thumb.Template>
+                      <ControlTemplate TargetType="Thumb">
+                        <Border x:Name="thumbBd" Background="#363E4F" CornerRadius="4" Margin="2"/>
+                        <ControlTemplate.Triggers>
+                          <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="thumbBd" Property="Background" Value="#54607A"/>
+                          </Trigger>
+                          <Trigger Property="IsDragging" Value="True">
+                            <Setter TargetName="thumbBd" Property="Background" Value="#D4AF37"/>
+                          </Trigger>
+                        </ControlTemplate.Triggers>
+                      </ControlTemplate>
+                    </Thumb.Template>
+                  </Thumb>
+                </Track.Thumb>
+              </Track>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Primary Gold Button -->
+    <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+      <Setter Property="Background" Value="{StaticResource GoldBrush}"/>
+      <Setter Property="Foreground" Value="#121418"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Padding" Value="18,8"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="bd" Property="Background" Value="{StaticResource GoldHoverBrush}"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="bd" Property="Background" Value="{StaticResource GoldPressedBrush}"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="bd" Property="Background" Value="#3E3A2A"/>
+                <Setter Property="Foreground" Value="#888270"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Secondary Slate Button -->
+    <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+      <Setter Property="Background" Value="#252B36"/>
+      <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource BorderSubtle}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="14,7"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="bd" Property="Background" Value="#303847"/>
+                <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource GoldBrush}"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="bd" Property="Background" Value="#1E232C"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.5"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Danger Outline Button -->
+    <Style x:Key="DangerButtonStyle" TargetType="Button">
+      <Setter Property="Background" Value="{StaticResource RedBg}"/>
+      <Setter Property="Foreground" Value="{StaticResource RedText}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource RedBorder}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="14,7"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="bd" Property="Background" Value="#4D2121"/>
+                <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource RedText}"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.45"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Link Button -->
+    <Style x:Key="LinkButtonStyle" TargetType="Button">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="{StaticResource GoldBrush}"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="2,2"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="HorizontalContentAlignment" Value="Left"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <TextBlock x:Name="tb" Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" TextDecorations="Underline" TextWrapping="Wrap"/>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="tb" Property="Foreground" Value="{StaticResource GoldHoverBrush}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Language Toggle Pill Button -->
+    <Style x:Key="LangPillButtonStyle" TargetType="Button">
+      <Setter Property="Background" Value="{StaticResource GoldSubtleBg}"/>
+      <Setter Property="Foreground" Value="{StaticResource GoldBrush}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Padding" Value="12,5"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="14" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="bd" Property="Background" Value="{StaticResource GoldBrush}"/>
+                <Setter Property="Foreground" Value="#14171D"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Preset Card Button -->
+    <Style x:Key="PresetButtonStyle" TargetType="Button">
+      <Setter Property="Background" Value="{StaticResource BgCard}"/>
+      <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource BorderSubtle}"/>
+      <Setter Property="BorderThickness" Value="1.5"/>
+      <Setter Property="Padding" Value="10,8"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+              <ContentPresenter/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="bd" Property="Background" Value="{StaticResource BgHover}"/>
+                <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource GoldBrush}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Dark TextBox -->
+    <Style x:Key="DarkTextBoxStyle" TargetType="TextBox">
+      <Setter Property="Background" Value="{StaticResource BgInput}"/>
+      <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+      <Setter Property="CaretBrush" Value="{StaticResource GoldBrush}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource BorderSubtle}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="8,5"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TextBox">
+            <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="5">
+              <ScrollViewer x:Name="PART_ContentHost" Margin="2"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource GoldBrush}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Dark CheckBox (supports 3-state) -->
+    <Style x:Key="DarkCheckBoxStyle" TargetType="CheckBox">
+      <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <Border x:Name="box" Width="18" Height="18" CornerRadius="4" Background="{StaticResource BgInput}" BorderBrush="#4C566A" BorderThickness="1.5" Margin="0,0,8,0" VerticalAlignment="Center">
+                <Grid>
+                  <Path x:Name="checkMark" Data="M 3,9 L 7,13 L 14,4" Stroke="#14171D" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed"/>
+                  <Rectangle x:Name="indetMark" Width="10" Height="2.5" Fill="#14171D" RadiusX="1" RadiusY="1" Visibility="Collapsed"/>
+                </Grid>
+              </Border>
+              <ContentPresenter VerticalAlignment="Center" RecognizesAccessKey="True"/>
+            </StackPanel>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="box" Property="Background" Value="{StaticResource GoldBrush}"/>
+                <Setter TargetName="box" Property="BorderBrush" Value="{StaticResource GoldBrush}"/>
+                <Setter TargetName="checkMark" Property="Visibility" Value="Visible"/>
+              </Trigger>
+              <Trigger Property="IsChecked" Value="{x:Null}">
+                <Setter TargetName="box" Property="Background" Value="{StaticResource GoldBrush}"/>
+                <Setter TargetName="box" Property="BorderBrush" Value="{StaticResource GoldBrush}"/>
+                <Setter TargetName="indetMark" Property="Visibility" Value="Visible"/>
+              </Trigger>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="box" Property="BorderBrush" Value="{StaticResource GoldHoverBrush}"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.6"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Dark ComboBoxItem -->
+    <Style TargetType="ComboBoxItem">
+      <Setter Property="Background" Value="#212630"/>
+      <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+      <Setter Property="Padding" Value="10,6"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ComboBoxItem">
+            <Border x:Name="bd" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+              <ContentPresenter/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsHighlighted" Value="True">
+                <Setter TargetName="bd" Property="Background" Value="#323A4B"/>
+                <Setter Property="Foreground" Value="{StaticResource GoldHoverBrush}"/>
+              </Trigger>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="bd" Property="Background" Value="{StaticResource GoldSubtleBg}"/>
+                <Setter Property="Foreground" Value="{StaticResource GoldBrush}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Dark ComboBox -->
+    <Style x:Key="DarkComboBoxStyle" TargetType="ComboBox">
+      <Setter Property="Background" Value="{StaticResource BgInput}"/>
+      <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource BorderSubtle}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="10,5"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ComboBox">
+            <Grid>
+              <ToggleButton x:Name="ToggleButton"
+                            Focusable="False"
+                            IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                            ClickMode="Press">
+                <ToggleButton.Template>
+                  <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="bd" Background="{StaticResource BgInput}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="5">
+                      <Grid>
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="*"/>
+                          <ColumnDefinition Width="26"/>
+                        </Grid.ColumnDefinitions>
+                        <Path Grid.Column="1" Data="M 0,0 L 4,4 L 8,0" Stroke="{StaticResource GoldBrush}" StrokeThickness="1.6" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                      </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                      <Trigger Property="IsMouseOver" Value="True">
+                        <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource GoldBrush}"/>
+                      </Trigger>
+                    </ControlTemplate.Triggers>
+                  </ControlTemplate>
+                </ToggleButton.Template>
+              </ToggleButton>
+              <ContentPresenter x:Name="ContentSite"
+                                IsHitTestVisible="False"
+                                Content="{TemplateBinding SelectionBoxItem}"
+                                ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                Margin="10,5,28,5"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Left"/>
+              <Popup x:Name="Popup"
+                     Placement="Bottom"
+                     IsOpen="{TemplateBinding IsDropDownOpen}"
+                     AllowsTransparency="True"
+                     Focusable="False"
+                     PopupAnimation="Slide">
+                <Border x:Name="DropDownBorder"
+                        MinWidth="{TemplateBinding ActualWidth}"
+                        MaxHeight="280"
+                        Background="#212630"
+                        BorderBrush="{StaticResource GoldBrush}"
+                        BorderThickness="1"
+                        CornerRadius="5"
+                        Margin="0,2,0,0">
+                  <ScrollViewer Margin="2" SnapsToDevicePixels="True">
+                    <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained"/>
+                  </ScrollViewer>
+                </Border>
+              </Popup>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- TabItem Dark Style -->
+    <Style TargetType="TabItem">
+      <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
+      <Setter Property="FontSize" Value="13.5"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Padding" Value="18,9"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TabItem">
+            <Border x:Name="bd" Background="Transparent" BorderBrush="Transparent" BorderThickness="0,0,0,2.5" Padding="{TemplateBinding Padding}" Margin="0,0,4,0">
+              <ContentPresenter ContentSource="Header" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+              </Trigger>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Foreground" Value="{StaticResource GoldBrush}"/>
+                <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource GoldBrush}"/>
+                <Setter TargetName="bd" Property="Background" Value="#1C2029"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Feature Row Container Style -->
+    <Style x:Key="FeatureRowBorderStyle" TargetType="Border">
+      <Setter Property="Background" Value="{StaticResource BgCardInner}"/>
+      <Setter Property="BorderBrush" Value="#272D3B"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="6"/>
+      <Setter Property="Padding" Value="12,9"/>
+      <Setter Property="Margin" Value="0,0,0,7"/>
+      <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True">
+          <Setter Property="Background" Value="#232834"/>
+          <Setter Property="BorderBrush" Value="#5C5029"/>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+  </Window.Resources>
+
+  <Grid Margin="14,12,14,12">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <!-- ==================== HEADER STATUS BAR ==================== -->
+    <Border Grid.Row="0" Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="10" Padding="14,11" Margin="0,0,0,10">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Row 0: Brand & Language Toggle -->
+        <DockPanel Grid.Row="0" Margin="0,0,0,9">
+          <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+            <Border Background="{StaticResource GoldSubtleBg}" BorderBrush="#594A1E" BorderThickness="1" CornerRadius="11" Padding="9,3" Margin="0,0,10,0" VerticalAlignment="Center">
+              <TextBlock x:Name="txtVersionPill" Tag="i18n:app.version_pill" Text="v2.0.0-beta1" Foreground="{StaticResource GoldBrush}" FontSize="11.5" FontWeight="SemiBold"/>
+            </Border>
+            <Button x:Name="btnLangToggle" Tag="i18n:app.lang_toggle" Style="{StaticResource LangPillButtonStyle}" Content="EN / English"/>
+          </StackPanel>
+          <StackPanel Orientation="Vertical">
+            <TextBlock x:Name="txtHeaderTitle" Tag="i18n:app.header_title" Text="Nioh 3 Mod Manager" FontSize="19" FontWeight="Bold" Foreground="{StaticResource GoldBrush}"/>
+            <TextBlock x:Name="txtHeaderSubtitle" Tag="i18n:app.header_subtitle" Text="Steam v3.0.1.0 (DLC2)" FontSize="12" Foreground="{StaticResource TextSecondary}" Margin="0,2,0,0"/>
+          </StackPanel>
+        </DockPanel>
+
+        <!-- Row 1: Game Directory Path & Browse -->
+        <Grid Grid.Row="1" Margin="0,0,0,9">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+          </Grid.ColumnDefinitions>
+          <TextBlock x:Name="lblGameDir" Tag="i18n:header.game_dir_label" Grid.Column="0" Text="Game Folder:" VerticalAlignment="Center" Foreground="{StaticResource TextSecondary}" FontWeight="SemiBold" Margin="0,0,8,0"/>
+          <TextBox x:Name="txtGameDir" Grid.Column="1" Style="{StaticResource DarkTextBoxStyle}" AllowDrop="True" Height="30" Margin="0,0,8,0"/>
+          <Button x:Name="btnBrowseGameDir" Tag="i18n:header.btn_browse" Grid.Column="2" Style="{StaticResource SecondaryButtonStyle}" Content="Browse..." Height="30" Margin="0,0,8,0"/>
+          <Button x:Name="btnRefreshStatus" Tag="i18n:header.btn_refresh" Grid.Column="3" Style="{StaticResource SecondaryButtonStyle}" Content="Refresh" Height="30"/>
+        </Grid>
+
+        <!-- Row 2: Live Status Pills -->
+        <WrapPanel Grid.Row="2" Orientation="Horizontal">
+          <Border x:Name="pillVersion" Background="{StaticResource BlueBg}" BorderBrush="{StaticResource BlueBorder}" BorderThickness="1" CornerRadius="12" Padding="10,4" Margin="0,0,8,2">
+            <TextBlock x:Name="txtPillVersion" Text="Game Folder Not Set" Foreground="{StaticResource BlueText}" FontSize="12" FontWeight="SemiBold"/>
+          </Border>
+          <Border x:Name="pillBackup" Background="{StaticResource AmberBg}" BorderBrush="{StaticResource AmberBorder}" BorderThickness="1" CornerRadius="12" Padding="10,4" Margin="0,0,8,2">
+            <TextBlock x:Name="txtPillBackup" Text="Vanilla Backup" Foreground="{StaticResource AmberText}" FontSize="12" FontWeight="SemiBold"/>
+          </Border>
+          <Border x:Name="pillPrereq" Background="{StaticResource AmberBg}" BorderBrush="{StaticResource AmberBorder}" BorderThickness="1" CornerRadius="12" Padding="10,4" Margin="0,0,8,2">
+            <TextBlock x:Name="txtPillPrereq" Text="Prereqs" Foreground="{StaticResource AmberText}" FontSize="12" FontWeight="SemiBold"/>
+          </Border>
+          <Border x:Name="pillProcess" Background="{StaticResource GreenBg}" BorderBrush="{StaticResource GreenBorder}" BorderThickness="1" CornerRadius="12" Padding="10,4" Margin="0,0,0,2">
+            <TextBlock x:Name="txtPillProcess" Text="Game Process: Closed" Foreground="{StaticResource GreenText}" FontSize="12" FontWeight="SemiBold"/>
+          </Border>
+        </WrapPanel>
+
+        <!-- Row 3: Legacy v1.0.0-rc2 Upgrade Hint Banner (Collapsed unless detected) -->
+        <Border x:Name="borderLegacyRc2Hint" Grid.Row="3" Background="{StaticResource BlueBg}" BorderBrush="{StaticResource BlueBorder}" BorderThickness="1" CornerRadius="6" Padding="10,6" Margin="0,7,0,0" Visibility="Collapsed">
+          <TextBlock x:Name="txtLegacyRc2Hint" Tag="i18n:header.legacy_rc2_hint" Text="" Foreground="{StaticResource BlueText}" FontSize="11.5" TextWrapping="Wrap"/>
+        </Border>
+      </Grid>
+    </Border>
+
+    <!-- ==================== MAIN TAB CONTROL ==================== -->
+    <TabControl x:Name="tabMain" Grid.Row="1" Background="Transparent" BorderThickness="0" Padding="0">
+      <TabControl.Template>
+        <ControlTemplate TargetType="TabControl">
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto"/>
+              <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Border Grid.Row="0" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="0,0,0,1" Margin="0,0,0,10">
+              <TabPanel IsItemsHost="True"/>
+            </Border>
+            <ContentPresenter Grid.Row="1" ContentSource="SelectedContent"/>
+          </Grid>
+        </ControlTemplate>
+      </TabControl.Template>
+
+      <!-- ==================== TAB 1: FEATURES ==================== -->
+      <TabItem x:Name="tabFeatures" Tag="i18n:tabs.features" Header="Features">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+          </Grid.RowDefinitions>
+
+          <!-- 4 One-Click Presets -->
+          <StackPanel Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock x:Name="txtPresetsTitle" Tag="i18n:presets.section_title" Text="One-Click Presets" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="2,0,0,6"/>
+            <UniformGrid Columns="4" Margin="0">
+              <Button x:Name="btnPresetRecommended" Style="{StaticResource PresetButtonStyle}" Margin="0,0,8,0">
+                <StackPanel>
+                  <DockPanel Margin="0,0,0,4">
+                    <Border DockPanel.Dock="Right" Background="{StaticResource GreenBg}" BorderBrush="{StaticResource GreenBorder}" BorderThickness="1" CornerRadius="8" Padding="6,1">
+                      <TextBlock x:Name="txtPresetRecBadge" Tag="i18n:presets.recommended_badge" Text="Safe" Foreground="{StaticResource GreenText}" FontSize="10.5" FontWeight="SemiBold"/>
+                    </Border>
+                    <TextBlock x:Name="txtPresetRecTitle" Tag="i18n:presets.recommended_title" Text="Recommended" FontWeight="Bold" FontSize="13.5" Foreground="{StaticResource GoldBrush}"/>
+                  </DockPanel>
+                  <TextBlock x:Name="txtPresetRecSub" Tag="i18n:presets.recommended_sub" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11.5" TextWrapping="Wrap"/>
+                </StackPanel>
+              </Button>
+
+              <Button x:Name="btnPresetFullSuite" Style="{StaticResource PresetButtonStyle}" Margin="0,0,8,0">
+                <StackPanel>
+                  <DockPanel Margin="0,0,0,4">
+                    <Border DockPanel.Dock="Right" Background="{StaticResource AmberBg}" BorderBrush="{StaticResource AmberBorder}" BorderThickness="1" CornerRadius="8" Padding="6,1">
+                      <TextBlock x:Name="txtPresetFullBadge" Tag="i18n:presets.full_suite_badge" Text="Save" Foreground="{StaticResource AmberText}" FontSize="10.5" FontWeight="SemiBold"/>
+                    </Border>
+                    <TextBlock x:Name="txtPresetFullTitle" Tag="i18n:presets.full_suite_title" Text="Full Suite (Exp.)" FontWeight="Bold" FontSize="13.5" Foreground="{StaticResource TextPrimary}"/>
+                  </DockPanel>
+                  <TextBlock x:Name="txtPresetFullSub" Tag="i18n:presets.full_suite_sub" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11.5" TextWrapping="Wrap"/>
+                </StackPanel>
+              </Button>
+
+              <Button x:Name="btnPresetCombatOnly" Style="{StaticResource PresetButtonStyle}" Margin="0,0,8,0">
+                <StackPanel>
+                  <DockPanel Margin="0,0,0,4">
+                    <Border DockPanel.Dock="Right" Background="{StaticResource BlueBg}" BorderBrush="{StaticResource BlueBorder}" BorderThickness="1" CornerRadius="8" Padding="6,1">
+                      <TextBlock x:Name="txtPresetCombatBadge" Tag="i18n:presets.combat_only_badge" Text="Light" Foreground="{StaticResource BlueText}" FontSize="10.5" FontWeight="SemiBold"/>
+                    </Border>
+                    <TextBlock x:Name="txtPresetCombatTitle" Tag="i18n:presets.combat_only_title" Text="Combat Feel Only" FontWeight="Bold" FontSize="13.5" Foreground="{StaticResource TextPrimary}"/>
+                  </DockPanel>
+                  <TextBlock x:Name="txtPresetCombatSub" Tag="i18n:presets.combat_only_sub" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11.5" TextWrapping="Wrap"/>
+                </StackPanel>
+              </Button>
+
+              <Button x:Name="btnPresetDashOnly" Style="{StaticResource PresetButtonStyle}" Margin="0">
+                <StackPanel>
+                  <DockPanel Margin="0,0,0,4">
+                    <Border DockPanel.Dock="Right" Background="{StaticResource GreenBg}" BorderBrush="{StaticResource GreenBorder}" BorderThickness="1" CornerRadius="8" Padding="6,1">
+                      <TextBlock x:Name="txtPresetDashBadge" Tag="i18n:presets.dash_only_badge" Text="Zero DLL" Foreground="{StaticResource GreenText}" FontSize="10.5" FontWeight="SemiBold"/>
+                    </Border>
+                    <TextBlock x:Name="txtPresetDashTitle" Tag="i18n:presets.dash_only_title" Text="Dash Skates Only" FontWeight="Bold" FontSize="13.5" Foreground="{StaticResource TextPrimary}"/>
+                  </DockPanel>
+                  <TextBlock x:Name="txtPresetDashSub" Tag="i18n:presets.dash_only_sub" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11.5" TextWrapping="Wrap"/>
+                </StackPanel>
+              </Button>
+            </UniformGrid>
+          </StackPanel>
+
+          <!-- Main Split: Left Feature List + Right Inspector -->
+          <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" MinWidth="540"/>
+              <ColumnDefinition Width="12"/>
+              <ColumnDefinition Width="365"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left Scrollable Feature List -->
+            <ScrollViewer x:Name="svFeatures" Grid.Column="0" VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
+              <StackPanel>
+                <!-- GROUP 1: Safe Hot-Toggles -->
+                <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="9" Padding="12,10" Margin="0,0,0,10">
+                  <StackPanel>
+                    <DockPanel Margin="0,0,0,9">
+                      <Border DockPanel.Dock="Right" Background="{StaticResource GreenBg}" BorderBrush="{StaticResource GreenBorder}" BorderThickness="1" CornerRadius="10" Padding="8,2">
+                        <TextBlock x:Name="txtGroupSafeBadge" Tag="i18n:groups.safe_badge" Text="Zero Save Risk" Foreground="{StaticResource GreenText}" FontSize="11" FontWeight="SemiBold"/>
+                      </Border>
+                      <TextBlock x:Name="txtGroupSafeTitle" Tag="i18n:groups.safe_title" Text="Safe Hot-Toggles" FontSize="14" FontWeight="Bold" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center"/>
+                    </DockPanel>
+
+                    <!-- 1. Unrestricted Skill Slots -->
+                    <Border x:Name="row_active_slots" Style="{StaticResource FeatureRowBorderStyle}">
+                      <StackPanel>
+                        <DockPanel>
+                          <TextBlock x:Name="txtActiveSlotsLockBadge" DockPanel.Dock="Right" Text="LOCKED ON" Foreground="{StaticResource AmberText}" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" Visibility="Collapsed"/>
+                          <CheckBox x:Name="chkActiveSlots" Style="{StaticResource DarkCheckBoxStyle}" IsChecked="True">
+                            <TextBlock x:Name="lblActiveSlots" Tag="i18n:features.active_slots.title" Text="Unrestricted Skill Slots" FontWeight="SemiBold"/>
+                          </CheckBox>
+                        </DockPanel>
+                        <TextBlock x:Name="subActiveSlots" Tag="i18n:features.active_slots.short" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11.5" TextWrapping="Wrap" Margin="26,3,0,0"/>
+                      </StackPanel>
+                    </Border>
+
+                    <!-- 2. Dash Skates Mode -->
+                    <Border x:Name="row_dash_skates" Style="{StaticResource FeatureRowBorderStyle}">
+                      <Grid>
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="*"/>
+                          <ColumnDefinition Width="260"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                          <TextBlock x:Name="lblDashSkates" Tag="i18n:features.dash_skates.title" Text="Dash Skates" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}"/>
+                          <TextBlock x:Name="subDashSkates" Tag="i18n:features.dash_skates.short" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11.5" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                        </StackPanel>
+                        <ComboBox x:Name="cmbDashSkates" Grid.Column="1" Style="{StaticResource DarkComboBoxStyle}" VerticalAlignment="Center" Height="30">
+                          <ComboBoxItem x:Name="optDashSkatesFull" Tag="full" Content="FullSkates"/>
+                          <ComboBoxItem x:Name="optDashSkatesBalanced" Tag="balanced" Content="Balanced"/>
+                          <ComboBoxItem x:Name="optDashSkatesOff" Tag="off" Content="Off"/>
+                        </ComboBox>
+                      </Grid>
+                    </Border>
+
+                    <!-- 3. Dash Attack Tracking -->
+                    <Border x:Name="row_dash_tracking" Style="{StaticResource FeatureRowBorderStyle}">
+                      <Grid>
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="*"/>
+                          <ColumnDefinition Width="310"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                          <TextBlock x:Name="lblDashTracking" Tag="i18n:features.dash_tracking.title" Text="Dash Attack Tracking" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}"/>
+                          <TextBlock x:Name="subDashTracking" Tag="i18n:features.dash_tracking.short" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11.5" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                        </StackPanel>
+                        <ComboBox x:Name="cmbDashTracking" Grid.Column="1" Style="{StaticResource DarkComboBoxStyle}" VerticalAlignment="Center" Height="30">
+                          <ComboBoxItem x:Name="optDashTrackStrongHeavy" Tag="strong_heavy" Content="Strong Heavy"/>
+                          <ComboBoxItem x:Name="optDashTrackLowAll" Tag="low_all" Content="Low All"/>
+                          <ComboBoxItem x:Name="optDashTrackVanillaAll" Tag="vanilla_all" Content="Vanilla All"/>
+                        </ComboBox>
+                      </Grid>
+                    </Border>
+
+                    <!-- 4. Nioh 2 Combat Feel (Master + 6 Sub-Toggles) -->
+                    <Border x:Name="row_combat_master" Style="{StaticResource FeatureRowBorderStyle}">
+                      <StackPanel>
+                        <CheckBox x:Name="chkCombatMaster" Style="{StaticResource DarkCheckBoxStyle}" IsThreeState="True" IsChecked="True">
+                          <TextBlock x:Name="lblCombatMaster" Tag="i18n:features.combat_master.title" Text="Nioh 2 Combat Feel" FontWeight="SemiBold"/>
+                        </CheckBox>
+                        <TextBlock x:Name="subCombatMaster" Tag="i18n:features.combat_master.short" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11.5" TextWrapping="Wrap" Margin="26,3,0,8"/>
+
+                        <UniformGrid Columns="2" Margin="24,0,0,0">
+                          <Border x:Name="row_combat_iai01" Background="Transparent" Padding="4,3" Margin="0,0,6,3" CornerRadius="4">
+                            <CheckBox x:Name="chkCombatIai01" Style="{StaticResource DarkCheckBoxStyle}" IsChecked="True">
+                              <TextBlock x:Name="lblCombatIai01" Tag="i18n:features.combat_iai01.title" Text="Iai Quickdraw 01" FontSize="12.5"/>
+                            </CheckBox>
+                          </Border>
+                          <Border x:Name="row_combat_recoil2" Background="Transparent" Padding="4,3" Margin="0,0,0,3" CornerRadius="4">
+                            <CheckBox x:Name="chkCombatRecoil2" Style="{StaticResource DarkCheckBoxStyle}" IsChecked="True">
+                              <TextBlock x:Name="lblCombatRecoil2" Tag="i18n:features.combat_recoil2.title" Text="Recoil2" FontSize="12.5"/>
+                            </CheckBox>
+                          </Border>
+                          <Border x:Name="row_combat_preinput" Background="Transparent" Padding="4,3" Margin="0,0,6,3" CornerRadius="4">
+                            <CheckBox x:Name="chkCombatPreinput" Style="{StaticResource DarkCheckBoxStyle}" IsChecked="True">
+                              <TextBlock x:Name="lblCombatPreinput" Tag="i18n:features.combat_preinput.title" Text="Pre-Input Buffer" FontSize="12.5"/>
+                            </CheckBox>
+                          </Border>
+                          <Border x:Name="row_combat_guard_dash" Background="Transparent" Padding="4,3" Margin="0,0,0,3" CornerRadius="4">
+                            <CheckBox x:Name="chkCombatGuardDash" Style="{StaticResource DarkCheckBoxStyle}" IsChecked="True">
+                              <TextBlock x:Name="lblCombatGuardDash" Tag="i18n:features.combat_guard_dash.title" Text="Guard-Dodge Attack" FontSize="12.5"/>
+                            </CheckBox>
+                          </Border>
+                          <Border x:Name="row_ki_pulse_sound" Background="Transparent" Padding="4,3" Margin="0,0,6,0" CornerRadius="4">
+                            <CheckBox x:Name="chkKiPulseSound" Style="{StaticResource DarkCheckBoxStyle}" IsChecked="True">
+                              <TextBlock x:Name="lblKiPulseSound" Tag="i18n:features.ki_pulse_sound.title" Text="Ki Pulse Audio" FontSize="12.5"/>
+                            </CheckBox>
+                          </Border>
+                          <Border x:Name="row_ki_pulse_visual" Background="Transparent" Padding="4,3" Margin="0" CornerRadius="4">
+                            <CheckBox x:Name="chkKiPulseVisual" Style="{StaticResource DarkCheckBoxStyle}" IsChecked="True">
+                              <TextBlock x:Name="lblKiPulseVisual" Tag="i18n:features.ki_pulse_visual.title" Text="Ki Pulse Visual" FontSize="12.5"/>
+                            </CheckBox>
+                          </Border>
+                        </UniformGrid>
+                      </StackPanel>
+                    </Border>
+
+                    <!-- 5. Human Down & Pull-Up -->
+                    <Border x:Name="row_human_down" Style="{StaticResource FeatureRowBorderStyle}">
+                      <Grid>
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="*"/>
+                          <ColumnDefinition Width="260"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                          <TextBlock x:Name="lblHumanDown" Tag="i18n:features.human_down.title" Text="Human Down &amp; Pull-Up" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}"/>
+                          <TextBlock x:Name="subHumanDown" Tag="i18n:features.human_down.short" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11.5" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                        </StackPanel>
+                        <ComboBox x:Name="cmbHumanDown" Grid.Column="1" Style="{StaticResource DarkComboBoxStyle}" VerticalAlignment="Center" Height="30">
+                          <ComboBoxItem x:Name="optHumanDownV5" Tag="v5" Content="v5"/>
+                          <ComboBoxItem x:Name="optHumanDownV4" Tag="v4" Content="v4"/>
+                          <ComboBoxItem x:Name="optHumanDownOff" Tag="off" Content="Off"/>
+                        </ComboBox>
+                      </Grid>
+                    </Border>
+
+                    <!-- 6. Yokai Suite -->
+                    <Border x:Name="row_yokai_suite" Style="{StaticResource FeatureRowBorderStyle}">
+                      <StackPanel>
+                        <CheckBox x:Name="chkYokaiSuite" Style="{StaticResource DarkCheckBoxStyle}" IsChecked="True">
+                          <TextBlock x:Name="lblYokaiSuite" Tag="i18n:features.yokai_suite.title" Text="Yokai Suite" FontWeight="SemiBold"/>
+                        </CheckBox>
+                        <TextBlock x:Name="subYokaiSuite" Tag="i18n:features.yokai_suite.short" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11.5" TextWrapping="Wrap" Margin="26,3,0,0"/>
+                      </StackPanel>
+                    </Border>
+
+                    <!-- 7. Style Meter HUD -->
+                    <Border x:Name="row_style_meter" Style="{StaticResource FeatureRowBorderStyle}">
+                      <StackPanel>
+                        <CheckBox x:Name="chkStyleMeter" Style="{StaticResource DarkCheckBoxStyle}" IsChecked="True">
+                          <TextBlock x:Name="lblStyleMeter" Tag="i18n:features.style_meter.title" Text="Style Meter HUD" FontWeight="SemiBold"/>
+                        </CheckBox>
+                        <TextBlock x:Name="subStyleMeter" Tag="i18n:features.style_meter.short" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11.5" TextWrapping="Wrap" Margin="26,3,0,0"/>
+                      </StackPanel>
+                    </Border>
+
+                    <!-- 8. Living Weapon 99 Shadow Log -->
+                    <Border x:Name="row_living99_observe" Style="{StaticResource FeatureRowBorderStyle}" Margin="0">
+                      <StackPanel>
+                        <CheckBox x:Name="chkLiving99Observe" Style="{StaticResource DarkCheckBoxStyle}" IsChecked="False">
+                          <TextBlock x:Name="lblLiving99Observe" Tag="i18n:features.living99_observe.title" Text="Living Weapon 99 Shadow Log" FontWeight="SemiBold"/>
+                        </CheckBox>
+                        <TextBlock x:Name="subLiving99Observe" Tag="i18n:features.living99_observe.short" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11.5" TextWrapping="Wrap" Margin="26,3,0,0"/>
+                      </StackPanel>
+                    </Border>
+                  </StackPanel>
+                </Border>
+
+                <!-- GROUP 2: Experimental Extensions (Amber Save-Writing) -->
+                <Border Background="#231F18" BorderBrush="{StaticResource AmberBorder}" BorderThickness="1.2" CornerRadius="9" Padding="12,10" Margin="0,0,0,4">
+                  <StackPanel>
+                    <DockPanel Margin="0,0,0,9">
+                      <Border DockPanel.Dock="Right" Background="{StaticResource AmberBg}" BorderBrush="{StaticResource AmberBorder}" BorderThickness="1" CornerRadius="10" Padding="8,2">
+                        <TextBlock x:Name="txtGroupExpBadge" Tag="i18n:groups.exp_badge" Text="Writes to Save" Foreground="{StaticResource AmberText}" FontSize="11" FontWeight="SemiBold"/>
+                      </Border>
+                      <TextBlock x:Name="txtGroupExpTitle" Tag="i18n:groups.exp_title" Text="Experimental Extensions" FontSize="14" FontWeight="Bold" Foreground="{StaticResource AmberText}" VerticalAlignment="Center"/>
+                    </DockPanel>
+
+                    <!-- 9. Katana Dual Arts -->
+                    <Border x:Name="row_katana_d12" Style="{StaticResource FeatureRowBorderStyle}" BorderBrush="#544222">
+                      <StackPanel>
+                        <CheckBox x:Name="chkKatanaD12" Style="{StaticResource DarkCheckBoxStyle}" IsChecked="False">
+                          <TextBlock x:Name="lblKatanaD12" Tag="i18n:features.katana_d12.title" Text="Katana Dual Arts" FontWeight="SemiBold" Foreground="{StaticResource AmberText}"/>
+                        </CheckBox>
+                        <TextBlock x:Name="subKatanaD12" Tag="i18n:features.katana_d12.short" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11.5" TextWrapping="Wrap" Margin="26,3,0,0"/>
+                      </StackPanel>
+                    </Border>
+
+                    <!-- 10. Samurai Splitstaff -->
+                    <Border x:Name="row_samurai_splitstaff" Style="{StaticResource FeatureRowBorderStyle}" BorderBrush="#544222" Margin="0">
+                      <StackPanel>
+                        <CheckBox x:Name="chkSamuraiSplitstaff" Style="{StaticResource DarkCheckBoxStyle}" IsChecked="False">
+                          <TextBlock x:Name="lblSamuraiSplitstaff" Tag="i18n:features.samurai_splitstaff.title" Text="Samurai Splitstaff" FontWeight="SemiBold" Foreground="{StaticResource AmberText}"/>
+                        </CheckBox>
+                        <TextBlock x:Name="subSamuraiSplitstaff" Tag="i18n:features.samurai_splitstaff.short" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11.5" TextWrapping="Wrap" Margin="26,3,0,0"/>
+                      </StackPanel>
+                    </Border>
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+            </ScrollViewer>
+
+            <!-- Right Live Inspector Panel -->
+            <Border x:Name="borderInspector" Grid.Column="2" Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="9" Padding="14,12">
+              <Grid>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto"/>
+                  <RowDefinition Height="*"/>
+                  <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock x:Name="txtInspectorHeading" Tag="i18n:inspector.title" Grid.Row="0" Text="Feature Details" FontSize="12" FontWeight="Bold" Foreground="{StaticResource GoldBrush}" Margin="0,0,0,8"/>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,4,0">
+                  <StackPanel>
+                    <TextBlock x:Name="txtInspTitle" Text="Welcome" FontSize="15.5" FontWeight="Bold" Foreground="{StaticResource TextPrimary}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+
+                    <TextBlock x:Name="lblInspDescHead" Tag="i18n:inspector.desc_heading" Text="Overview" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource GoldBrush}" Margin="0,2,0,3"/>
+                    <TextBlock x:Name="txtInspDesc" Text="" Foreground="{StaticResource TextSecondary}" FontSize="12.5" TextWrapping="Wrap" LineHeight="19" Margin="0,0,0,10"/>
+
+                    <StackPanel x:Name="pnlInspDetails" Visibility="Collapsed">
+                      <TextBlock x:Name="lblInspControlsHead" Tag="i18n:inspector.controls_heading" Text="Controls" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource GoldBrush}" Margin="0,2,0,3"/>
+                      <TextBlock x:Name="txtInspControls" Text="" Foreground="{StaticResource TextPrimary}" FontSize="12" TextWrapping="Wrap" LineHeight="18" Margin="0,0,0,10"/>
+
+                      <TextBlock x:Name="lblInspDepsHead" Tag="i18n:inspector.deps_heading" Text="Dependencies" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource BlueText}" Margin="0,2,0,3"/>
+                      <TextBlock x:Name="txtInspDeps" Text="" Foreground="{StaticResource TextSecondary}" FontSize="12" TextWrapping="Wrap" LineHeight="18" Margin="0,0,0,10"/>
+
+                      <TextBlock x:Name="lblInspSafetyHead" Tag="i18n:inspector.safety_heading" Text="Save &amp; Safety" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource AmberText}" Margin="0,2,0,3"/>
+                      <Border x:Name="bdInspSafety" Background="{StaticResource BgCardInner}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="6" Padding="9,7">
+                        <TextBlock x:Name="txtInspSafety" Text="" Foreground="{StaticResource TextPrimary}" FontSize="12" TextWrapping="Wrap" LineHeight="18"/>
+                      </Border>
+                    </StackPanel>
+                  </StackPanel>
+                </ScrollViewer>
+
+                <!-- Live Selection Summary Box -->
+                <Border Grid.Row="2" Background="{StaticResource BgCardInner}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="7" Padding="10,9" Margin="0,10,0,0">
+                  <StackPanel>
+                    <TextBlock x:Name="lblSummaryHead" Tag="i18n:inspector.summary_heading" Text="Live Summary" FontSize="11.5" FontWeight="Bold" Foreground="{StaticResource GoldBrush}" Margin="0,0,0,5"/>
+                    <TextBlock x:Name="txtSummaryDll" Text="" FontSize="11.5" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" Margin="0,0,0,3"/>
+                    <TextBlock x:Name="txtSummaryLfl" Text="" FontSize="11.5" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" Margin="0,0,0,3"/>
+                    <TextBlock x:Name="txtSummarySave" Text="" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource GreenText}" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="txtSummaryDepNotice" Tag="i18n:inspector.dep_auto_notice" Text="" FontSize="11" Foreground="{StaticResource AmberText}" TextWrapping="Wrap" Margin="0,5,0,0" Visibility="Collapsed"/>
+                  </StackPanel>
+                </Border>
+              </Grid>
+            </Border>
+          </Grid>
+        </Grid>
+      </TabItem>
+
+      <!-- ==================== TAB 2: TUNING & HOTKEYS ==================== -->
+      <TabItem x:Name="tabTuning" Tag="i18n:tabs.tuning" Header="Tuning &amp; Hotkeys">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+          </Grid.RowDefinitions>
+
+          <Border Grid.Row="0" Background="{StaticResource BlueBg}" BorderBrush="{StaticResource BlueBorder}" BorderThickness="1" CornerRadius="7" Padding="11,8" Margin="0,0,0,10">
+            <TextBlock x:Name="txtTuningBanner" Tag="i18n:tuning.banner_note" Text="" Foreground="{StaticResource BlueText}" FontSize="12" TextWrapping="Wrap"/>
+          </Border>
+
+          <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
+            <StackPanel>
+              <!-- Card 1: YMR Language & Runtime Toggles -->
+              <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="9" Padding="14,12" Margin="0,0,0,10">
+                <StackPanel>
+                  <TextBlock x:Name="txtTunSecYmrCore" Tag="i18n:tuning.section_ymr_core" Text="YokaiMorphRevival.ini" FontSize="14" FontWeight="Bold" Foreground="{StaticResource GoldBrush}" Margin="0,0,0,10"/>
+
+                  <Grid Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*"/>
+                      <ColumnDefinition Width="260"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                      <TextBlock x:Name="lblIniLanguage" Tag="i18n:tuning.lbl_Language" Text="Language" FontWeight="SemiBold"/>
+                      <TextBlock x:Name="descIniLanguage" Tag="i18n:tuning.desc_Language" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11.5" TextWrapping="Wrap"/>
+                    </StackPanel>
+                    <ComboBox x:Name="cmbIniLanguage" Grid.Column="1" Style="{StaticResource DarkComboBoxStyle}" Height="30" VerticalAlignment="Center">
+                      <ComboBoxItem x:Name="optIniLangAuto" Tag="auto" Content="auto"/>
+                      <ComboBoxItem x:Name="optIniLangZh" Tag="zh" Content="zh"/>
+                      <ComboBoxItem x:Name="optIniLangEn" Tag="en" Content="en"/>
+                    </ComboBox>
+                  </Grid>
+
+                  <UniformGrid Columns="2" Margin="0,4,0,0">
+                    <StackPanel Margin="0,0,12,8">
+                      <CheckBox x:Name="chkIniEnableYokaiMorph" Style="{StaticResource DarkCheckBoxStyle}" IsChecked="True">
+                        <TextBlock x:Name="lblIniEnableYokaiMorph" Tag="i18n:tuning.lbl_EnableYokaiMorph" Text="EnableYokaiMorph" FontWeight="SemiBold"/>
+                      </CheckBox>
+                      <TextBlock x:Name="descIniEnableYokaiMorph" Tag="i18n:tuning.desc_EnableYokaiMorph" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11" TextWrapping="Wrap" Margin="26,2,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,0,8">
+                      <CheckBox x:Name="chkIniEnableBurstCounter" Style="{StaticResource DarkCheckBoxStyle}" IsChecked="True">
+                        <TextBlock x:Name="lblIniEnableBurstCounter" Tag="i18n:tuning.lbl_EnableBurstCounter" Text="EnableBurstCounter" FontWeight="SemiBold"/>
+                      </CheckBox>
+                      <TextBlock x:Name="descIniEnableBurstCounter" Tag="i18n:tuning.desc_EnableBurstCounter" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11" TextWrapping="Wrap" Margin="26,2,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,12,8">
+                      <CheckBox x:Name="chkIniEnableGuardianSpirit" Style="{StaticResource DarkCheckBoxStyle}" IsChecked="True">
+                        <TextBlock x:Name="lblIniEnableGuardianSpirit" Tag="i18n:tuning.lbl_EnableGuardianSpirit" Text="EnableGuardianSpirit" FontWeight="SemiBold"/>
+                      </CheckBox>
+                      <TextBlock x:Name="descIniEnableGuardianSpirit" Tag="i18n:tuning.desc_EnableGuardianSpirit" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11" TextWrapping="Wrap" Margin="26,2,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,0,8">
+                      <CheckBox x:Name="chkIniEnableStyleMeter" Style="{StaticResource DarkCheckBoxStyle}" IsChecked="True">
+                        <TextBlock x:Name="lblIniEnableStyleMeter" Tag="i18n:tuning.lbl_EnableStyleMeter" Text="EnableStyleMeter" FontWeight="SemiBold"/>
+                      </CheckBox>
+                      <TextBlock x:Name="descIniEnableStyleMeter" Tag="i18n:tuning.desc_EnableStyleMeter" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11" TextWrapping="Wrap" Margin="26,2,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,12,0">
+                      <CheckBox x:Name="chkIniEnableLiving99Observe" Style="{StaticResource DarkCheckBoxStyle}" IsChecked="False">
+                        <TextBlock x:Name="lblIniEnableLiving99Observe" Tag="i18n:tuning.lbl_EnableLiving99Observe" Text="EnableLiving99Observe" FontWeight="SemiBold"/>
+                      </CheckBox>
+                      <TextBlock x:Name="descIniEnableLiving99Observe" Tag="i18n:tuning.desc_EnableLiving99Observe" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11" TextWrapping="Wrap" Margin="26,2,0,0"/>
+                    </StackPanel>
+                  </UniformGrid>
+                </StackPanel>
+              </Border>
+
+              <!-- Card 2: YMR Combat Balance & Scaling -->
+              <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="9" Padding="14,12" Margin="0,0,0,10">
+                <StackPanel>
+                  <TextBlock x:Name="txtTunSecYmrBal" Tag="i18n:tuning.section_ymr_balance" Text="Combat Balance" FontSize="14" FontWeight="Bold" Foreground="{StaticResource GoldBrush}" Margin="0,0,0,10"/>
+
+                  <UniformGrid Columns="2">
+                    <StackPanel Margin="0,0,14,10">
+                      <CheckBox x:Name="chkIniMatchNativeCost" Style="{StaticResource DarkCheckBoxStyle}" IsChecked="True">
+                        <TextBlock x:Name="lblIniMatchNativeCost" Tag="i18n:tuning.lbl_YokaiMatchNativeCost" Text="YokaiMatchNativeCost" FontWeight="SemiBold"/>
+                      </CheckBox>
+                      <TextBlock x:Name="descIniMatchNativeCost" Tag="i18n:tuning.desc_YokaiMatchNativeCost" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11" TextWrapping="Wrap" Margin="26,2,0,0"/>
+                    </StackPanel>
+
+                    <Grid Margin="0,0,0,10">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="100"/>
+                      </Grid.ColumnDefinitions>
+                      <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                        <TextBlock x:Name="lblIniSoulCoreScaleMax" Tag="i18n:tuning.lbl_SoulCoreStatScaleMax" Text="SoulCoreStatScaleMax" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="descIniSoulCoreScaleMax" Tag="i18n:tuning.desc_SoulCoreStatScaleMax" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11" TextWrapping="Wrap"/>
+                      </StackPanel>
+                      <TextBox x:Name="txtIniSoulCoreScaleMax" Grid.Column="1" Style="{StaticResource DarkTextBoxStyle}" Text="3.50" Height="28" VerticalAlignment="Center"/>
+                    </Grid>
+
+                    <Grid Margin="0,0,14,10">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="100"/>
+                      </Grid.ColumnDefinitions>
+                      <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                        <TextBlock x:Name="lblIniMorphDmgMult" Tag="i18n:tuning.lbl_MorphDamageMultiplier" Text="MorphDamageMultiplier" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="descIniMorphDmgMult" Tag="i18n:tuning.desc_MorphDamageMultiplier" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11" TextWrapping="Wrap"/>
+                      </StackPanel>
+                      <TextBox x:Name="txtIniMorphDmgMult" Grid.Column="1" Style="{StaticResource DarkTextBoxStyle}" Text="0.50" Height="28" VerticalAlignment="Center"/>
+                    </Grid>
+
+                    <Grid Margin="0,0,0,10">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="100"/>
+                      </Grid.ColumnDefinitions>
+                      <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                        <TextBlock x:Name="lblIniReiryokuCostScale" Tag="i18n:tuning.lbl_ReiryokuCostScale" Text="ReiryokuCostScale" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="descIniReiryokuCostScale" Tag="i18n:tuning.desc_ReiryokuCostScale" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11" TextWrapping="Wrap"/>
+                      </StackPanel>
+                      <TextBox x:Name="txtIniReiryokuCostScale" Grid.Column="1" Style="{StaticResource DarkTextBoxStyle}" Text="1.0" Height="28" VerticalAlignment="Center"/>
+                    </Grid>
+
+                    <StackPanel Margin="0,0,14,0">
+                      <CheckBox x:Name="chkIniSuperArmor" Style="{StaticResource DarkCheckBoxStyle}" IsChecked="True">
+                        <TextBlock x:Name="lblIniSuperArmor" Tag="i18n:tuning.lbl_EnableSuperArmor" Text="EnableSuperArmor" FontWeight="SemiBold"/>
+                      </CheckBox>
+                      <TextBlock x:Name="descIniSuperArmor" Tag="i18n:tuning.desc_EnableSuperArmor" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11" TextWrapping="Wrap" Margin="26,2,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="0">
+                      <CheckBox x:Name="chkIniGrabImmunity" Style="{StaticResource DarkCheckBoxStyle}" IsChecked="True">
+                        <TextBlock x:Name="lblIniGrabImmunity" Tag="i18n:tuning.lbl_EnableGrabImmunity" Text="EnableGrabImmunity" FontWeight="SemiBold"/>
+                      </CheckBox>
+                      <TextBlock x:Name="descIniGrabImmunity" Tag="i18n:tuning.desc_EnableGrabImmunity" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11" TextWrapping="Wrap" Margin="26,2,0,0"/>
+                    </StackPanel>
+                  </UniformGrid>
+                </StackPanel>
+              </Border>
+
+              <!-- Card 3: YMR Overlay & HUD -->
+              <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="9" Padding="14,12" Margin="0,0,0,10">
+                <StackPanel>
+                  <TextBlock x:Name="txtTunSecYmrHud" Tag="i18n:tuning.section_ymr_hud" Text="Overlay &amp; HUD" FontSize="14" FontWeight="Bold" Foreground="{StaticResource GoldBrush}" Margin="0,0,0,10"/>
+                  <UniformGrid Columns="2">
+                    <StackPanel Margin="0,0,14,8">
+                      <CheckBox x:Name="chkIniOverlayUi" Style="{StaticResource DarkCheckBoxStyle}" IsChecked="True">
+                        <TextBlock x:Name="lblIniOverlayUi" Tag="i18n:tuning.lbl_EnableOverlayUI" Text="EnableOverlayUI" FontWeight="SemiBold"/>
+                      </CheckBox>
+                      <TextBlock x:Name="descIniOverlayUi" Tag="i18n:tuning.desc_EnableOverlayUI" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11" TextWrapping="Wrap" Margin="26,2,0,0"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,8">
+                      <CheckBox x:Name="chkIniCombatHud" Style="{StaticResource DarkCheckBoxStyle}" IsChecked="True">
+                        <TextBlock x:Name="lblIniCombatHud" Tag="i18n:tuning.lbl_EnableCombatHud" Text="EnableCombatHud" FontWeight="SemiBold"/>
+                      </CheckBox>
+                      <TextBlock x:Name="descIniCombatHud" Tag="i18n:tuning.desc_EnableCombatHud" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11" TextWrapping="Wrap" Margin="26,2,0,0"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,14,0">
+                      <CheckBox x:Name="chkIniShrineMenu" Style="{StaticResource DarkCheckBoxStyle}" IsChecked="True">
+                        <TextBlock x:Name="lblIniShrineMenu" Tag="i18n:tuning.lbl_EnableShrineMenu" Text="EnableShrineMenu" FontWeight="SemiBold"/>
+                      </CheckBox>
+                      <TextBlock x:Name="descIniShrineMenu" Tag="i18n:tuning.desc_EnableShrineMenu" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11" TextWrapping="Wrap" Margin="26,2,0,0"/>
+                    </StackPanel>
+                    <Grid Margin="0">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="100"/>
+                      </Grid.ColumnDefinitions>
+                      <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                        <TextBlock x:Name="lblIniHudScale" Tag="i18n:tuning.lbl_HudOrbScale" Text="HudOrbScale" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="descIniHudScale" Tag="i18n:tuning.desc_HudOrbScale" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11" TextWrapping="Wrap"/>
+                      </StackPanel>
+                      <TextBox x:Name="txtIniHudOrbScale" Grid.Column="1" Style="{StaticResource DarkTextBoxStyle}" Text="1.0" Height="28" VerticalAlignment="Center"/>
+                    </Grid>
+                  </UniformGrid>
+                </StackPanel>
+              </Border>
+
+              <!-- Card 4: Aim Mode & KBM Hotkeys -->
+              <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="9" Padding="14,12" Margin="0,0,0,10">
+                <StackPanel>
+                  <TextBlock x:Name="txtTunSecYmrKeys" Tag="i18n:tuning.section_ymr_keys" Text="Controls &amp; Hotkeys" FontSize="14" FontWeight="Bold" Foreground="{StaticResource GoldBrush}" Margin="0,0,0,10"/>
+
+                  <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*"/>
+                      <ColumnDefinition Width="260"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                      <TextBlock x:Name="lblIniAimMode" Tag="i18n:tuning.lbl_AimMode" Text="AimMode" FontWeight="SemiBold"/>
+                      <TextBlock x:Name="descIniAimMode" Tag="i18n:tuning.desc_AimMode" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11" TextWrapping="Wrap"/>
+                    </StackPanel>
+                    <ComboBox x:Name="cmbIniAimMode" Grid.Column="1" Style="{StaticResource DarkComboBoxStyle}" Height="30" VerticalAlignment="Center">
+                      <ComboBoxItem Tag="DoubleTapLT_Or_LTL3" Content="DoubleTapLT_Or_LTL3"/>
+                      <ComboBoxItem Tag="Toggle_LTRT" Content="Toggle_LTRT"/>
+                      <ComboBoxItem Tag="HoldLT_TapRT" Content="HoldLT_TapRT"/>
+                    </ComboBox>
+                  </Grid>
+
+                  <StackPanel Margin="0,0,0,10">
+                    <CheckBox x:Name="chkIniKbmLAltRemap" Style="{StaticResource DarkCheckBoxStyle}" IsChecked="True">
+                      <TextBlock x:Name="lblIniKbmLAltRemap" Tag="i18n:tuning.lbl_EnableKbmLAltRemap" Text="EnableKbmLAltRemap" FontWeight="SemiBold"/>
+                    </CheckBox>
+                    <TextBlock x:Name="descIniKbmLAltRemap" Tag="i18n:tuning.desc_EnableKbmLAltRemap" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11" TextWrapping="Wrap" Margin="26,2,0,0"/>
+                  </StackPanel>
+
+                  <UniformGrid Columns="3" Margin="0,0,0,8">
+                    <StackPanel Margin="0,0,10,8">
+                      <TextBlock x:Name="lblIniKbmModKey" Tag="i18n:tuning.lbl_KbmYokaiModKey" Text="KbmYokaiModKey" FontSize="11.5" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,3"/>
+                      <TextBox x:Name="txtIniKbmModKey" Style="{StaticResource DarkTextBoxStyle}" Text="LAlt" Height="28"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,8">
+                      <TextBlock x:Name="lblIniKbmSlot1" Tag="i18n:tuning.lbl_KbmSlot1Key" Text="KbmSlot1Key" FontSize="11.5" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,3"/>
+                      <TextBox x:Name="txtIniKbmSlot1" Style="{StaticResource DarkTextBoxStyle}" Text="Q" Height="28"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,8">
+                      <TextBlock x:Name="lblIniKbmSlot2" Tag="i18n:tuning.lbl_KbmSlot2Key" Text="KbmSlot2Key" FontSize="11.5" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,3"/>
+                      <TextBox x:Name="txtIniKbmSlot2" Style="{StaticResource DarkTextBoxStyle}" Text="E" Height="28"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,0">
+                      <TextBlock x:Name="lblIniKbmSlot3" Tag="i18n:tuning.lbl_KbmSlot3Key" Text="KbmSlot3Key" FontSize="11.5" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,3"/>
+                      <TextBox x:Name="txtIniKbmSlot3" Style="{StaticResource DarkTextBoxStyle}" Text="M4" Height="28"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,0">
+                      <TextBlock x:Name="lblIniKbmBurst" Tag="i18n:tuning.lbl_KbmBurstKey" Text="KbmBurstKey" FontSize="11.5" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,3"/>
+                      <TextBox x:Name="txtIniKbmBurst" Style="{StaticResource DarkTextBoxStyle}" Text="F" Height="28"/>
+                    </StackPanel>
+                    <StackPanel Margin="0">
+                      <TextBlock x:Name="lblIniKbmUltGs" Tag="i18n:tuning.lbl_KbmUltGsKey" Text="KbmUltGsKey" FontSize="11.5" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,3"/>
+                      <TextBox x:Name="txtIniKbmUltGs" Style="{StaticResource DarkTextBoxStyle}" Text="M5" Height="28"/>
+                    </StackPanel>
+                  </UniformGrid>
+
+                  <Grid Margin="0,2,0,0">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="260"/>
+                      <ColumnDefinition Width="20"/>
+                      <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                      <TextBlock x:Name="lblIniKbmShrine" Tag="i18n:tuning.lbl_KbmShrineMenuKey" Text="KbmShrineMenuKey" FontSize="11.5" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,3"/>
+                      <TextBox x:Name="txtIniKbmShrine" Style="{StaticResource DarkTextBoxStyle}" Text="L" Height="28"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                      <CheckBox x:Name="chkIniYmrDebugLog" Style="{StaticResource DarkCheckBoxStyle}" IsChecked="False">
+                        <TextBlock x:Name="lblIniYmrDebugLog" Tag="i18n:tuning.lbl_YmrDebugLog" Text="EnableDebugLog" FontWeight="SemiBold"/>
+                      </CheckBox>
+                      <TextBlock x:Name="descIniYmrDebugLog" Tag="i18n:tuning.desc_YmrDebugLog" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11" TextWrapping="Wrap" Margin="26,2,0,0"/>
+                    </StackPanel>
+                  </Grid>
+                </StackPanel>
+              </Border>
+
+              <!-- Card 5: UnrestrictedSkillSlots.ini -->
+              <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="9" Padding="14,12" Margin="0,0,0,4">
+                <StackPanel>
+                  <TextBlock x:Name="txtTunSecUss" Tag="i18n:tuning.section_uss" Text="UnrestrictedSkillSlots.ini" FontSize="14" FontWeight="Bold" Foreground="{StaticResource GoldBrush}" Margin="0,0,0,10"/>
+                  <UniformGrid Columns="3">
+                    <StackPanel Margin="0,0,12,0">
+                      <CheckBox x:Name="chkIniUssEnabled" Style="{StaticResource DarkCheckBoxStyle}" IsChecked="True">
+                        <TextBlock x:Name="lblIniUssEnabled" Tag="i18n:tuning.lbl_UssEnabled" Text="Enabled" FontWeight="SemiBold"/>
+                      </CheckBox>
+                      <TextBlock x:Name="descIniUssEnabled" Tag="i18n:tuning.desc_UssEnabled" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11" TextWrapping="Wrap" Margin="26,2,0,0"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,12,0">
+                      <CheckBox x:Name="chkIniEnableSkillScroll" Style="{StaticResource DarkCheckBoxStyle}" IsChecked="True">
+                        <TextBlock x:Name="lblIniEnableSkillScroll" Tag="i18n:tuning.lbl_EnableSkillScroll" Text="EnableSkillScroll" FontWeight="SemiBold"/>
+                      </CheckBox>
+                      <TextBlock x:Name="descIniEnableSkillScroll" Tag="i18n:tuning.desc_EnableSkillScroll" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11" TextWrapping="Wrap" Margin="26,2,0,0"/>
+                    </StackPanel>
+                    <StackPanel Margin="0">
+                      <CheckBox x:Name="chkIniUssDebugLog" Style="{StaticResource DarkCheckBoxStyle}" IsChecked="False">
+                        <TextBlock x:Name="lblIniUssDebugLog" Tag="i18n:tuning.lbl_UssDebugLog" Text="EnableDebugLog" FontWeight="SemiBold"/>
+                      </CheckBox>
+                      <TextBlock x:Name="descIniUssDebugLog" Tag="i18n:tuning.desc_UssDebugLog" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11" TextWrapping="Wrap" Margin="26,2,0,0"/>
+                    </StackPanel>
+                  </UniformGrid>
+                </StackPanel>
+              </Border>
+            </StackPanel>
+          </ScrollViewer>
+
+          <!-- Tuning Action Bar -->
+          <DockPanel Grid.Row="2" Margin="0,10,0,0">
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+              <Button x:Name="btnTuningReload" Tag="i18n:tuning.btn_reload" Style="{StaticResource SecondaryButtonStyle}" Content="Reload" Margin="0,0,8,0"/>
+              <Button x:Name="btnTuningReset" Tag="i18n:tuning.btn_reset" Style="{StaticResource DangerButtonStyle}" Content="Reset Defaults" Margin="0,0,8,0"/>
+              <Button x:Name="btnTuningSave" Tag="i18n:tuning.btn_save" Style="{StaticResource PrimaryButtonStyle}" Content="Save INI"/>
+            </StackPanel>
+            <TextBlock x:Name="txtTuningStatus" Text="" Foreground="{StaticResource GreenText}" VerticalAlignment="Center" TextWrapping="Wrap" Margin="2,0,12,0"/>
+          </DockPanel>
+        </Grid>
+      </TabItem>
+
+      <!-- ==================== TAB 3: TOOLS & DIAGNOSTICS ==================== -->
+      <TabItem x:Name="tabTools" Tag="i18n:tabs.tools" Header="Tools &amp; Diagnostics">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
+          <StackPanel>
+            <!-- Card 1: Prerequisites -->
+            <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="9" Padding="14,12" Margin="0,0,0,10">
+              <StackPanel>
+                <TextBlock x:Name="txtToolsPrereqTitle" Tag="i18n:tools.prereq_title" Text="Prerequisites" FontSize="14" FontWeight="Bold" Foreground="{StaticResource GoldBrush}" Margin="0,0,0,10"/>
+                <UniformGrid Columns="2">
+                  <!-- dinput8 card -->
+                  <Border Background="{StaticResource BgCardInner}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="7" Padding="12,10" Margin="0,0,10,0">
+                    <StackPanel>
+                      <DockPanel Margin="0,0,0,6">
+                        <Border x:Name="pillToolsDinput8" DockPanel.Dock="Right" Background="{StaticResource AmberBg}" BorderBrush="{StaticResource AmberBorder}" BorderThickness="1" CornerRadius="9" Padding="8,2">
+                          <TextBlock x:Name="txtToolsDinput8Status" Text="Missing" Foreground="{StaticResource AmberText}" FontSize="11" FontWeight="SemiBold"/>
+                        </Border>
+                        <TextBlock x:Name="txtToolsDinput8Title" Tag="i18n:tools.dinput8_title" Text="dinput8.dll" FontWeight="Bold" Foreground="{StaticResource TextPrimary}" TextWrapping="Wrap" Margin="0,0,8,0"/>
+                      </DockPanel>
+                      <TextBlock x:Name="txtToolsDinput8Desc" Tag="i18n:tools.dinput8_desc" Text="" Foreground="{StaticResource TextSecondary}" FontSize="12" TextWrapping="Wrap" LineHeight="17" Margin="0,0,0,8"/>
+                      <Button x:Name="btnOpenGithubLoader" Tag="i18n:tools.dinput8_link" Style="{StaticResource LinkButtonStyle}" Content="GitHub"/>
+                    </StackPanel>
+                  </Border>
+
+                  <!-- LooseFileLoader card -->
+                  <Border Background="{StaticResource BgCardInner}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="7" Padding="12,10">
+                    <StackPanel>
+                      <DockPanel Margin="0,0,0,6">
+                        <Border x:Name="pillToolsLfl" DockPanel.Dock="Right" Background="{StaticResource AmberBg}" BorderBrush="{StaticResource AmberBorder}" BorderThickness="1" CornerRadius="9" Padding="8,2">
+                          <TextBlock x:Name="txtToolsLflStatus" Text="Missing" Foreground="{StaticResource AmberText}" FontSize="11" FontWeight="SemiBold"/>
+                        </Border>
+                        <TextBlock x:Name="txtToolsLflTitle" Tag="i18n:tools.lfl_title" Text="LooseFileLoader.dll" FontWeight="Bold" Foreground="{StaticResource TextPrimary}" TextWrapping="Wrap" Margin="0,0,8,0"/>
+                      </DockPanel>
+                      <TextBlock x:Name="txtToolsLflDesc" Tag="i18n:tools.lfl_desc" Text="" Foreground="{StaticResource TextSecondary}" FontSize="12" TextWrapping="Wrap" LineHeight="17" Margin="0,0,0,8"/>
+                      <WrapPanel Orientation="Horizontal">
+                        <Button x:Name="btnImportLfl" Tag="i18n:tools.lfl_btn_import" Style="{StaticResource PrimaryButtonStyle}" Content="Import Archive..." Padding="12,6" Margin="0,0,10,4"/>
+                        <Button x:Name="btnOpenNexusLfl" Tag="i18n:tools.lfl_link" Style="{StaticResource LinkButtonStyle}" Content="NexusMods" VerticalAlignment="Center" Margin="0,0,0,4"/>
+                      </WrapPanel>
+                      <TextBlock x:Name="txtImportLflStatus" Text="" Foreground="{StaticResource GreenText}" FontSize="11.5" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                    </StackPanel>
+                  </Border>
+                </UniformGrid>
+              </StackPanel>
+            </Border>
+
+            <!-- Card 2: Save Backup & Verification -->
+            <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="9" Padding="14,12" Margin="0,0,0,10">
+              <StackPanel>
+                <TextBlock x:Name="txtToolsSaveTitle" Tag="i18n:tools.save_title" Text="Save Backup &amp; Verification" FontSize="14" FontWeight="Bold" Foreground="{StaticResource GoldBrush}" Margin="0,0,0,6"/>
+                <TextBlock x:Name="txtToolsSaveDesc" Tag="i18n:tools.save_desc" Text="" Foreground="{StaticResource TextSecondary}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                <DockPanel Margin="0,0,0,8">
+                  <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                    <Button x:Name="btnToolsBackupSave" Tag="i18n:tools.save_btn_backup" Style="{StaticResource PrimaryButtonStyle}" Content="Backup Saves..." Padding="14,6" Margin="0,0,8,0"/>
+                    <Button x:Name="btnToolsVerifySave" Tag="i18n:tools.save_btn_verify" Style="{StaticResource SecondaryButtonStyle}" Content="Verify Backup..." Padding="14,6"/>
+                  </StackPanel>
+                  <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock x:Name="lblSavePath" Tag="i18n:tools.save_path_label" Text="Save Path:" Foreground="{StaticResource TextSecondary}" FontWeight="SemiBold" Margin="0,0,6,0"/>
+                    <TextBlock x:Name="txtSaveRootPath" Text="" Foreground="{StaticResource TextPrimary}" FontFamily="Consolas, Segoe UI" FontSize="12"/>
+                  </StackPanel>
+                </DockPanel>
+                <TextBlock x:Name="txtSaveToolStatus" Text="" Foreground="{StaticResource GreenText}" FontSize="12" TextWrapping="Wrap"/>
+              </StackPanel>
+            </Border>
+
+            <!-- Card 3: Live Plugin & Log Diagnostics -->
+            <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="9" Padding="14,12" Margin="0,0,0,10">
+              <StackPanel>
+                <DockPanel Margin="0,0,0,10">
+                  <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                    <Button x:Name="btnDiagRefresh" Tag="i18n:tools.diag_btn_refresh" Style="{StaticResource SecondaryButtonStyle}" Content="Refresh" Padding="10,5" Margin="0,0,6,0"/>
+                    <Button x:Name="btnVerifySteamFiles" Tag="i18n:tools.diag_btn_verify_steam" Style="{StaticResource PrimaryButtonStyle}" Content="Verify Game Files in Steam" Padding="10,5" Margin="0,0,6,0"/>
+                    <Button x:Name="btnDiagOpenLogs" Tag="i18n:tools.diag_btn_open_logs" Style="{StaticResource SecondaryButtonStyle}" Content="Open logs\" Padding="10,5" Margin="0,0,6,0"/>
+                    <Button x:Name="btnDiagOpenPlugins" Tag="i18n:tools.diag_btn_open_plugins" Style="{StaticResource SecondaryButtonStyle}" Content="Open plugins\" Padding="10,5" Margin="0,0,6,0"/>
+                    <Button x:Name="btnDiagCopy" Tag="i18n:tools.diag_btn_copy" Style="{StaticResource SecondaryButtonStyle}" Content="Copy" Padding="10,5"/>
+                  </StackPanel>
+                  <TextBlock x:Name="txtToolsDiagTitle" Tag="i18n:tools.diag_title" Text="Live Plugin Diagnostics" FontSize="14" FontWeight="Bold" Foreground="{StaticResource GoldBrush}" VerticalAlignment="Center"/>
+                </DockPanel>
+
+                <!-- Structured 5-Plugin Diagnostics Table -->
+                <Border Background="{StaticResource BgCardInner}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="6" Padding="10,8">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="210"/>
+                      <ColumnDefinition Width="115"/>
+                      <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto"/>
+                      <RowDefinition Height="Auto"/>
+                      <RowDefinition Height="Auto"/>
+                      <RowDefinition Height="Auto"/>
+                      <RowDefinition Height="Auto"/>
+                      <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock x:Name="txtDiagColName" Tag="i18n:tools.diag_col_name" Grid.Row="0" Grid.Column="0" Text="Plugin" Foreground="{StaticResource TextMuted}" FontSize="11.5" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <TextBlock x:Name="txtDiagColStatus" Tag="i18n:tools.diag_col_status" Grid.Row="0" Grid.Column="1" Text="Status" Foreground="{StaticResource TextMuted}" FontSize="11.5" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <TextBlock x:Name="txtDiagColDetail" Tag="i18n:tools.diag_col_detail" Grid.Row="0" Grid.Column="2" Text="Details" Foreground="{StaticResource TextMuted}" FontSize="11.5" FontWeight="SemiBold" Margin="0,0,0,6"/>
+
+                    <!-- Row 1: dinput8 -->
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="dinput8.dll (PluginLoader)" FontFamily="Consolas, Segoe UI" VerticalAlignment="Center" Margin="0,4"/>
+                    <Border x:Name="pillDiagDinput8" Grid.Row="1" Grid.Column="1" Background="{StaticResource AmberBg}" BorderBrush="{StaticResource AmberBorder}" BorderThickness="1" CornerRadius="8" Padding="8,2" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,4">
+                      <TextBlock x:Name="txtDiagDinput8Status" Text="-" Foreground="{StaticResource AmberText}" FontSize="11" FontWeight="SemiBold"/>
+                    </Border>
+                    <TextBlock x:Name="txtDiagDinput8Detail" Grid.Row="1" Grid.Column="2" Text="-" Foreground="{StaticResource TextSecondary}" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,4"/>
+
+                    <!-- Row 2: LooseFileLoader -->
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="LooseFileLoader.dll" FontFamily="Consolas, Segoe UI" VerticalAlignment="Center" Margin="0,4"/>
+                    <Border x:Name="pillDiagLfl" Grid.Row="2" Grid.Column="1" Background="{StaticResource AmberBg}" BorderBrush="{StaticResource AmberBorder}" BorderThickness="1" CornerRadius="8" Padding="8,2" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,4">
+                      <TextBlock x:Name="txtDiagLflStatus" Text="-" Foreground="{StaticResource AmberText}" FontSize="11" FontWeight="SemiBold"/>
+                    </Border>
+                    <TextBlock x:Name="txtDiagLflDetail" Grid.Row="2" Grid.Column="2" Text="-" Foreground="{StaticResource TextSecondary}" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,4"/>
+
+                    <!-- Row 3: YokaiMorphRevival -->
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="YokaiMorphRevival.dll" FontFamily="Consolas, Segoe UI" VerticalAlignment="Center" Margin="0,4"/>
+                    <Border x:Name="pillDiagYmr" Grid.Row="3" Grid.Column="1" Background="{StaticResource AmberBg}" BorderBrush="{StaticResource AmberBorder}" BorderThickness="1" CornerRadius="8" Padding="8,2" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,4">
+                      <TextBlock x:Name="txtDiagYmrStatus" Text="-" Foreground="{StaticResource AmberText}" FontSize="11" FontWeight="SemiBold"/>
+                    </Border>
+                    <TextBlock x:Name="txtDiagYmrDetail" Grid.Row="3" Grid.Column="2" Text="-" Foreground="{StaticResource TextSecondary}" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,4"/>
+
+                    <!-- Row 4: UnrestrictedSkillSlots -->
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="UnrestrictedSkillSlots.dll" FontFamily="Consolas, Segoe UI" VerticalAlignment="Center" Margin="0,4"/>
+                    <Border x:Name="pillDiagUss" Grid.Row="4" Grid.Column="1" Background="{StaticResource AmberBg}" BorderBrush="{StaticResource AmberBorder}" BorderThickness="1" CornerRadius="8" Padding="8,2" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,4">
+                      <TextBlock x:Name="txtDiagUssStatus" Text="-" Foreground="{StaticResource AmberText}" FontSize="11" FontWeight="SemiBold"/>
+                    </Border>
+                    <TextBlock x:Name="txtDiagUssDetail" Grid.Row="4" Grid.Column="2" Text="-" Foreground="{StaticResource TextSecondary}" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,4"/>
+
+                    <!-- Row 5: SenshinGP -->
+                    <TextBlock Grid.Row="5" Grid.Column="0" Text="SenshinGP.dll" FontFamily="Consolas, Segoe UI" VerticalAlignment="Center" Margin="0,4"/>
+                    <Border x:Name="pillDiagSenshin" Grid.Row="5" Grid.Column="1" Background="{StaticResource BlueBg}" BorderBrush="{StaticResource BlueBorder}" BorderThickness="1" CornerRadius="8" Padding="8,2" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,4">
+                      <TextBlock x:Name="txtDiagSenshinStatus" Text="-" Foreground="{StaticResource BlueText}" FontSize="11" FontWeight="SemiBold"/>
+                    </Border>
+                    <TextBlock x:Name="txtDiagSenshinDetail" Grid.Row="5" Grid.Column="2" Text="-" Foreground="{StaticResource TextSecondary}" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,4"/>
+                  </Grid>
+                </Border>
+              </StackPanel>
+            </Border>
+
+            <!-- Card 4: Credits, License & Update Protection -->
+            <Border Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="9" Padding="14,12" Margin="0,0,0,4">
+              <StackPanel>
+                <TextBlock x:Name="txtToolsCreditsTitle" Tag="i18n:tools.credits_title" Text="Credits &amp; License" FontSize="14" FontWeight="Bold" Foreground="{StaticResource GoldBrush}" Margin="0,0,0,8"/>
+                <TextBlock x:Name="txtCreditsAuthor" Tag="i18n:tools.credits_author" Text="" Foreground="{StaticResource TextPrimary}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                <TextBlock x:Name="txtCreditsMuse" Tag="i18n:tools.credits_muse" Text="" Foreground="{StaticResource TextSecondary}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                <TextBlock x:Name="txtCreditsKassent" Tag="i18n:tools.credits_kassent" Text="" Foreground="{StaticResource TextSecondary}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                <Border Background="{StaticResource AmberBg}" BorderBrush="{StaticResource AmberBorder}" BorderThickness="1" CornerRadius="6" Padding="10,7">
+                  <TextBlock x:Name="txtCreditsUpdate" Tag="i18n:tools.credits_update_protect" Text="" Foreground="{StaticResource AmberText}" FontSize="11.5" TextWrapping="Wrap" LineHeight="17"/>
+                </Border>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+    </TabControl>
+
+    <!-- ==================== BOTTOM ACTION & LOG BAR ==================== -->
+    <Border Grid.Row="2" Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1" CornerRadius="10" Padding="12,10" Margin="0,10,0,0">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Compact Activity Log -->
+        <Grid Grid.Row="0" Margin="0,0,0,8">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="64"/>
+          </Grid.RowDefinitions>
+          <DockPanel Grid.Row="0" Margin="0,0,0,4">
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+              <Button x:Name="btnCopyLog" Tag="i18n:actions.btn_copy_log" Style="{StaticResource SecondaryButtonStyle}" Content="Copy Log" Padding="8,2" FontSize="11" Margin="0,0,6,0"/>
+              <Button x:Name="btnClearLog" Tag="i18n:actions.btn_clear_log" Style="{StaticResource SecondaryButtonStyle}" Content="Clear" Padding="8,2" FontSize="11"/>
+            </StackPanel>
+            <TextBlock x:Name="txtLogTitle" Tag="i18n:actions.log_title" Text="Activity Log" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource TextMuted}" VerticalAlignment="Center"/>
+          </DockPanel>
+          <TextBox x:Name="txtActivityLog" Grid.Row="1"
+                   Background="{StaticResource BgInput}"
+                   Foreground="#CFD7E6"
+                   BorderBrush="{StaticResource BorderSubtle}"
+                   BorderThickness="1"
+                   FontFamily="Consolas, Microsoft YaHei UI"
+                   FontSize="11.5"
+                   IsReadOnly="True"
+                   TextWrapping="Wrap"
+                   VerticalScrollBarVisibility="Auto"
+                   Padding="6,4"/>
+        </Grid>
+
+        <!-- Progress + Action Buttons -->
+        <DockPanel Grid.Row="1">
+          <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+            <Button x:Name="btnBackupSaves" Tag="i18n:actions.backup_save" Style="{StaticResource SecondaryButtonStyle}" Content="Backup Saves" Height="36" Margin="0,0,8,0"/>
+            <Button x:Name="btnRestoreVanilla" Tag="i18n:actions.restore" Style="{StaticResource DangerButtonStyle}" Content="Restore Vanilla" Height="36" Margin="0,0,8,0"/>
+            <Button x:Name="btnApplyChanges" Tag="i18n:actions.apply" Style="{StaticResource PrimaryButtonStyle}" Content="Apply Changes" Height="36" MinWidth="138"/>
+          </StackPanel>
+          <StackPanel VerticalAlignment="Center" Margin="0,0,14,0">
+            <TextBlock x:Name="txtActionStatus" Tag="i18n:actions.ready" Text="Ready" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,0,0,4" TextTrimming="CharacterEllipsis"/>
+            <ProgressBar x:Name="pbAction" Height="6" Minimum="0" Maximum="100" Value="0" Background="#14171D" Foreground="{StaticResource GoldBrush}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1"/>
+          </StackPanel>
+        </DockPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>
