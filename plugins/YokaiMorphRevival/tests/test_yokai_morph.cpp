@@ -906,7 +906,7 @@ void TestLiveTextBinAobs() {
     EXPECT_EQ(resolved.Rva(yokai::AobId::SubmitHit_7897B0), 0x0092B210u, "SubmitHit_7897B0 RVA");
     EXPECT_EQ(resolved.Rva(yokai::AobId::HitInfo_Dtor_2B8504), 0x005A2CE4u, "HitInfo_Dtor_2B8504 RVA");
     EXPECT_EQ(resolved.Rva(yokai::AobId::Item_GetLevel_2FA524), 0x00715854u, "Item_GetLevel_2FA524 RVA");
-    EXPECT_EQ(resolved.Rva(yokai::AobId::SpecialEffect_FormatNameW_1BBE2B0), 0x01DCC4F4u, "SpecialEffect_FormatNameW_1BBE2B0 RVA");
+    EXPECT_EQ(resolved.Rva(yokai::AobId::SpecialEffect_FormatNameW_1BBE2B0), 0x01DCC4D4u, "SpecialEffect_FormatNameW_1BBE2B0 RVA");
     EXPECT_EQ(resolved.Rva(yokai::AobId::SpecialEffect_FormatValueW_1BC1C6C), 0x01DCFE18u, "SpecialEffect_FormatValueW_1BC1C6C RVA");
     EXPECT_EQ(resolved.Rva(yokai::AobId::EffectMgr_SpawnOnChar_2C6CE0), 0x0067E9C8u, "EffectMgr_SpawnOnChar_2C6CE0 RVA");
     // v4.1.0 RVAs

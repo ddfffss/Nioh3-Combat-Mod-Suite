@@ -153,7 +153,7 @@ def main() -> int:
             exact_ok += 1
         if len(mm) == 1:
             masked_ok += 1
-            r2 = mm[0] + e["aob_offset"]
+            r2 = mm[0] - e["aob_offset"]
             ymr_map[e["name"]] = r2
             if r2 != e["v301_rva"]:
                 shifted += 1

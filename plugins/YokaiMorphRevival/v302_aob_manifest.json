@@ -6,6 +6,7 @@
   "optional_aobs": 38,
   "exact_unique_count": 132,
   "masked_unique_count": 132,
+  "prologue_verified_count": 132,
   "entries": [
     {
       "idx": 0,
@@ -211,9 +212,9 @@
       "source": "summon_onmyo",
       "optional": false,
       "v301_rva": "0x00303384",
-      "v302_rva": "0x003033E4",
-      "aob_offset": 0,
-      "length": 40,
+      "v302_rva": "0x00303384",
+      "aob_offset": 48,
+      "length": 28,
       "masked_unique": true
     },
     {
@@ -1091,9 +1092,9 @@
       "source": "v4_engine",
       "optional": true,
       "v301_rva": "0x00216B4C",
-      "v302_rva": "0x00216B8C",
-      "aob_offset": 0,
-      "length": 28,
+      "v302_rva": "0x00216B4C",
+      "aob_offset": 32,
+      "length": 44,
       "masked_unique": true
     },
     {
@@ -1102,9 +1103,9 @@
       "source": "v4_engine",
       "optional": true,
       "v301_rva": "0x00216784",
-      "v302_rva": "0x002167C4",
-      "aob_offset": 0,
-      "length": 28,
+      "v302_rva": "0x00216784",
+      "aob_offset": 32,
+      "length": 44,
       "masked_unique": true
     },
     {
@@ -1146,9 +1147,9 @@
       "source": "v4_engine",
       "optional": true,
       "v301_rva": "0x00203178",
-      "v302_rva": "0x002031B8",
-      "aob_offset": 0,
-      "length": 28,
+      "v302_rva": "0x00203178",
+      "aob_offset": 32,
+      "length": 48,
       "masked_unique": true
     },
     {
@@ -1157,9 +1158,9 @@
       "source": "v4_engine",
       "optional": true,
       "v301_rva": "0x01DCB254",
-      "v302_rva": "0x01DCC4F4",
-      "aob_offset": 0,
-      "length": 28,
+      "v302_rva": "0x01DCC4D4",
+      "aob_offset": 16,
+      "length": 36,
       "masked_unique": true
     },
     {

@@ -212,7 +212,8 @@ def main() -> int:
         "    Count = 132,",
         "};",
         "",
-        "inline constexpr std::size_t kRequiredAobCount = 132u;",
+        "inline constexpr std::size_t kRequiredAobCount = static_cast<std::size_t>(AobId::Count);",
+        "inline constexpr std::size_t kCoreMandatoryAobCount = 94u;",
         "inline constexpr std::size_t kMaxAobPatternLen = 48u;",
         "",
         "struct AobSpecEntry {",
@@ -241,7 +242,7 @@ def main() -> int:
             f'    {{AobId::{e["id"]}, "{e["name"]}", "{e["source"]}", 0x{e["v302_rva"]:08X}u, {e["aob_offset"]}u, {e["length"]}u, {mu}, {op}, {{{pb_s}}}, {{{mb_s}}}}},'
         )
     lines.extend(["}};", "", "} // namespace yokai", ""])
-    aob_hdr_path.write_text("\r\n".join(lines), encoding="utf-8")
+    aob_hdr_path.write_text("\n".join(lines), encoding="utf-8")
     print("Regenerated aob_patterns_generated.hpp (132/132 exact & masked unique on v3.0.2.0!)")
 
     # Write v302_aob_manifest.json
