@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Comprehensive automated test suite for Nioh3ModComposer.exe (Steam v3.0.1.0 / v2.0.0-beta1).
+"""Comprehensive automated test suite for Nioh3ModComposer.exe (Steam v3.0.2.0 / v2.0.0-beta1).
 
 Strictly READ-ONLY against <NIOH3_GAME_DIR>\\, Wave11_next\\,
-dist\\, and DLC2_v301/baseline/v301_vanilla/. Stages all test sandboxes inside an
+dist\\, and DLC2_v301/baseline/v302_vanilla/. Stages all test sandboxes inside an
 ephemeral system temp directory and cleans up automatically.
 
 Tests:
   1. Reproducible /Brepro double-build receipt & PE x64 KERNEL32.dll-only import audit.
-  2. Real v3.0.1.0 vanilla sandbox `inspect` + Update Protection refusal (wrong Nioh3.exe SHA-256 -> exit 11).
+  2. Real v3.0.2.0 vanilla sandbox `inspect` + Update Protection refusal (wrong Nioh3.exe SHA-256 -> exit 11).
   3. Unrecognized baseline refusal (no backup + modified archive_01 -> exit 13, refuses creating backup).
   4. Dependency violation refusal (katana_d12 / samurai_splitstaff without active_slots -> exit 12).
   5. Built-in WeaponAction01 safety gate negative tests:
@@ -54,8 +54,8 @@ REPO_ROOT = DLC2_ROOT.parent
 
 EXE = HERE / "Nioh3ModComposer.exe"
 RECEIPT_PATH = HERE / "build_receipt.json"
-V301_MANIFEST = DLC2_ROOT / "baseline" / "v301_manifest.json"
-V301_VANILLA = DLC2_ROOT / "baseline" / "v301_vanilla"
+V301_MANIFEST = DLC2_ROOT / "baseline" / "v302_manifest.json"
+V301_VANILLA = DLC2_ROOT / "baseline" / "v302_vanilla"
 LIVE_GAME_DIR = Path(r"<NIOH3_GAME_DIR>")
 
 BANK_01_02_06 = DLC2_ROOT / "build" / "arch_01_02_06_v2" / "patch_bank"
@@ -223,7 +223,7 @@ def stage_unified_real_bank(bank_dir: Path, v301_man: dict) -> dict:
 
     manifest = {
         "schema_version": "2.0.0",
-        "target_game_version": "3.0.1.0",
+        "target_game_version": "3.0.2.0",
         "nioh3_exe": {
             "size_bytes": v301_man["nioh3_exe"]["size_bytes"],
             "sha256": v301_man["nioh3_exe"]["sha256"],
@@ -329,7 +329,7 @@ def main() -> int:
         )
         rc, ap = run_composer("apply", "--game-dir", str(sb_bad_ver), "--selection", str(sel_file), "--bank", str(bank_dir))
         assert rc == 11 and ap["error_code"] == "ERR_VERSION_MISMATCH", f"Expected exit 11, got {rc}: {ap}"
-        assert not (sb_bad_ver / "archive_backup_v3.01_vanilla").exists()
+        assert not (sb_bad_ver / "archive_backup_v3.02_vanilla").exists()
         report["tests"]["3_update_protection_refusal"] = {"ok": True, "exit_code": rc, "error_code": ap["error_code"]}
         print("[PASS] Test 3: Update Protection refusal on wrong Nioh3.exe (exit 11)")
 
@@ -349,7 +349,7 @@ def main() -> int:
         assert rc == 0 and ins["can_apply"] is False and ins["block_reason"] == "unrecognized_baseline"
         rc, ap = run_composer("apply", "--game-dir", str(sb_dirty), "--selection", str(sel_file), "--bank", str(bank_dir))
         assert rc == 13 and ap["error_code"] == "ERR_UNRECOGNIZED_BASELINE", f"Expected exit 13, got {rc}: {ap}"
-        assert not (sb_dirty / "archive_backup_v3.01_vanilla").exists()
+        assert not (sb_dirty / "archive_backup_v3.02_vanilla").exists()
         report["tests"]["4_unrecognized_baseline_refusal"] = {"ok": True, "exit_code": rc, "error_code": ap["error_code"]}
         print("[PASS] Test 4: Unrecognized baseline refusal (exit 13, backup not created)")
 
@@ -508,7 +508,7 @@ def main() -> int:
         assert not (sb / "plugins" / "YokaiMorphRevival.dll").exists()
         assert not (sb / "plugins" / "SenshinGP.dll").exists()
         assert not (sb / "plugins" / "DragonBladeProbe.dll").exists(), "DragonBladeProbe.dll should be quarantined!"
-        assert (sb / "archive_backup_v3.01_vanilla" / "quarantine" / "DragonBladeProbe.dll").is_file()
+        assert (sb / "archive_backup_v3.02_vanilla" / "quarantine" / "DragonBladeProbe.dll").is_file()
         assert not (sb / "package" / "0xb41fdd87.fdata").exists()
         assert sha_file(sb / "package" / "root.rdb") == next(f["sha256"] for f in v301_man["files"] if f["rel_path"] == "package/root.rdb")
         # Verify archive_01 LFMB + LoadInf + sec1+0x130 strong_heavy curve
@@ -669,13 +669,13 @@ def main() -> int:
         (sb / "logs").mkdir(parents=True, exist_ok=True)
         (sb / "logs" / "NIOH3PluginLoader.log").write_text(
             "[2026-12-17][info] ----------------------------------------\n"
-            "[2026-12-17][info] Nioh3 plugin host initialized, game version: 3.0.1.0\n"
+            "[2026-12-17][info] Nioh3 plugin host initialized, game version: 3.0.2.0\n"
             "[2026-12-17][info] Plugin initialized: UnrestrictedSkillSlots.dll\n",
             encoding="utf-8",
         )
         (sb / "plugins" / "UnrestrictedSkillSlots.log").write_text(
             "========================================\n"
-            "Loader API: 1 | Game version: 3.0.1.0\n"
+            "Loader API: 1 | Game version: 3.0.2.0\n"
             "UnrestrictedSkillSlots v3.2.0 initialized successfully.\n",
             encoding="utf-8",
         )
@@ -688,7 +688,7 @@ def main() -> int:
         rc, ins_live = run_composer("inspect", "--game-dir", str(sb))
         assert rc == 0 and ins_live["ok"] is True
         assert ins_live["plugin_logs"]["NIOH3PluginLoader"]["status"] == "ok"
-        assert ins_live["plugin_logs"]["NIOH3PluginLoader"]["game_version"] == "3.0.1.0"
+        assert ins_live["plugin_logs"]["NIOH3PluginLoader"]["game_version"] == "3.0.2.0"
         assert ins_live["plugin_logs"]["UnrestrictedSkillSlots"]["status"] == "ok"
         assert ins_live["plugin_logs"]["YokaiMorphRevival"]["status"] == "error"
         assert ins_live["plugin_logs"]["SenshinGP"]["status"] == "missing"
@@ -774,13 +774,13 @@ def main() -> int:
         bad_bytes = b"[2026-12-17][info] raw=\xff\xfe\x80\x81\r\n"
         (sb_reg / "logs" / "NIOH3PluginLoader.log").write_bytes(
             b"[2026-12-17][info] ----------------------------------------\r\n"
-            b"[2026-12-17][info] Nioh3 plugin host initialized, game version: 3.0.1.0\r\n"
+            b"[2026-12-17][info] Nioh3 plugin host initialized, game version: 3.0.2.0\r\n"
             + gbk_line + bad_bytes
         )
         rc, ins_gbk = run_composer("inspect", "--game-dir", str(sb_reg))
         assert rc == 0 and ins_gbk["ok"] is True
         assert ins_gbk["plugin_logs"]["NIOH3PluginLoader"]["status"] == "ok"
-        assert ins_gbk["plugin_logs"]["NIOH3PluginLoader"]["game_version"] == "3.0.1.0"
+        assert ins_gbk["plugin_logs"]["NIOH3PluginLoader"]["game_version"] == "3.0.2.0"
 
         # 9b: Real multi-MB playtest logs (LooseFileLoader 6.95 MB, YokaiMorphRevival 564 KB w/ [ULT GS ABORT])
         real_lfl_log = REPO_ROOT / "logs" / "live_v41_playtest" / "LooseFileLoader.log"
@@ -796,15 +796,15 @@ def main() -> int:
         assert ins_pt["plugin_logs"]["YokaiMorphRevival"]["status"] == "warn", (
             f"[ULT GS ABORT] must not trigger error: {ins_pt['plugin_logs']['YokaiMorphRevival']}"
         )
-        # Upgrade header version 2.0.2.0 -> 3.0.1.0 on full 6.95MB / 564KB logs -> MUST be "ok"!
+        # Upgrade header version 2.0.2.0 -> 3.0.2.0 on full 6.95MB / 564KB logs -> MUST be "ok"!
         for p_log in (sb_reg / "logs" / "LooseFileLoader.log", sb_reg / "plugins" / "YokaiMorphRevival.log"):
             b = p_log.read_bytes()
-            p_log.write_bytes(b.replace(b"Game version: 2.0.2.0", b"Game version: 3.0.1.0", 1))
+            p_log.write_bytes(b.replace(b"Game version: 2.0.2.0", b"Game version: 3.0.2.0", 1))
         rc, ins_pt3 = run_composer("inspect", "--game-dir", str(sb_reg))
         assert rc == 0 and ins_pt3["ok"] is True
-        assert ins_pt3["plugin_logs"]["LooseFileLoader"]["game_version"] == "3.0.1.0"
+        assert ins_pt3["plugin_logs"]["LooseFileLoader"]["game_version"] == "3.0.2.0"
         assert ins_pt3["plugin_logs"]["LooseFileLoader"]["status"] == "ok"
-        assert ins_pt3["plugin_logs"]["YokaiMorphRevival"]["game_version"] == "3.0.1.0"
+        assert ins_pt3["plugin_logs"]["YokaiMorphRevival"]["game_version"] == "3.0.2.0"
         assert ins_pt3["plugin_logs"]["YokaiMorphRevival"]["status"] == "ok"
 
         # 9c: Pre-verify atomicity on corrupted bank/mods/YokaiMorph_V4_N2Port -> exit 15, ZERO writes to archive_01!

@@ -144,6 +144,24 @@ struct VanillaDirAudit {
     std::vector<std::string> mismatched_files;
 };
 
+static bool can_migrate_from_v301_backup(const fs::path& game_dir) {
+    std::error_code ec;
+    fs::path legacy_dir = game_dir / path_from_utf8(kLegacyV301BackupDirName);
+    if (!fs::exists(legacy_dir, ec) || !fs::is_directory(legacy_dir, ec)) return false;
+    for (const auto& pin : kVanillaPinsV301) {
+        fs::path src = (std::string(pin.rel_path) == "archive/archive_03.bin")
+                           ? (game_dir / path_from_utf8(pin.rel_path))
+                           : (legacy_dir / path_from_utf8(pin.rel_path));
+        if (!fs::exists(src, ec) || !fs::is_regular_file(src, ec)) return false;
+        std::string sha, err;
+        uint64_t sz = 0;
+        if (!sha256_file_stream(src, sha, sz, err) || sz != pin.size_bytes || sha != pin.sha256) {
+            return false;
+        }
+    }
+    return true;
+}
+
 static VanillaDirAudit audit_vanilla_files(const fs::path& root_dir) {
     VanillaDirAudit a;
     std::error_code ec;
@@ -336,6 +354,8 @@ static int run_inspect(const fs::path& game_dir, nlohmann::json& result) {
     fs::path backup_dir = game_dir / path_from_utf8(kBackupDirName);
     VanillaDirAudit backup_audit = audit_vanilla_files(backup_dir);
     VanillaDirAudit live_audit = audit_vanilla_files(game_dir);
+    bool can_migrate_v301 = (!backup_audit.dir_exists && !live_audit.all_valid &&
+                             can_migrate_from_v301_backup(game_dir));
 
     bool can_apply = false;
     nlohmann::json block_reason = nullptr;
@@ -345,7 +365,7 @@ static int run_inspect(const fs::path& game_dir, nlohmann::json& result) {
         block_reason = "version_mismatch";
     } else if (backup_audit.dir_exists && !backup_audit.all_valid) {
         block_reason = "backup_corrupted";
-    } else if (!backup_audit.dir_exists && !live_audit.all_valid) {
+    } else if (!backup_audit.dir_exists && !live_audit.all_valid && !can_migrate_v301) {
         block_reason = "unrecognized_baseline";
     } else {
         can_apply = true;
@@ -477,7 +497,7 @@ static int run_restore(const fs::path& game_dir, nlohmann::json& result) {
                   {"verified_count", audit.verified_count},
                   {"missing_files", audit.missing_files},
                   {"mismatched_files", audit.mismatched_files},
-                  {"error", "Vanilla v3.0.1.0 backup is missing or corrupted; refusing partial restore."}};
+                  {"error", "Vanilla v3.0.2.0 backup is missing or corrupted; refusing partial restore."}};
         return 14;
     }
 
@@ -653,7 +673,7 @@ static int run_apply(const fs::path& game_dir, const fs::path& selection_path,
             result = {{"ok", false}, {"error_code", "ERR_VERSION_MISMATCH"},
                       {"actual_sha256", exe_sha},
                       {"expected_sha256", kNioh3ExeSha256},
-                      {"error", "Update Protection: Nioh3.exe does not match Steam v3.0.1.0; write refused."}};
+                      {"error", "Update Protection: Nioh3.exe does not match Steam v3.0.2.0; write refused."}};
             return 11;
         }
     }
@@ -696,7 +716,7 @@ static int run_apply(const fs::path& game_dir, const fs::path& selection_path,
                                       meta.at("sha256").get<std::string>(), err);
     };
 
-    // 4. Verify or create archive_backup_v3.01_vanilla (Update Protection baseline gate!)
+    // 4. Verify or create archive_backup_v3.02_vanilla (Update Protection baseline gate!)
     fs::path backup_dir = game_dir / path_from_utf8(kBackupDirName);
     VanillaDirAudit b_audit = audit_vanilla_files(backup_dir);
     bool created_backup_now = false;
@@ -705,22 +725,27 @@ static int run_apply(const fs::path& game_dir, const fs::path& selection_path,
             result = {{"ok", false}, {"error_code", "ERR_BACKUP_INVALID"},
                       {"missing_files", b_audit.missing_files},
                       {"mismatched_files", b_audit.mismatched_files},
-                      {"error", "Existing archive_backup_v3.01_vanilla is incomplete or corrupted."}};
+                      {"error", "Existing archive_backup_v3.02_vanilla is incomplete or corrupted."}};
             return 14;
         }
     } else {
         VanillaDirAudit l_audit = audit_vanilla_files(game_dir);
-        if (!l_audit.all_valid) {
+        bool migrate_v301 = (!l_audit.all_valid && can_migrate_from_v301_backup(game_dir));
+        if (!l_audit.all_valid && !migrate_v301) {
             result = {{"ok", false}, {"error_code", "ERR_UNRECOGNIZED_BASELINE"},
                       {"missing_files", l_audit.missing_files},
                       {"mismatched_files", l_audit.mismatched_files},
-                      {"error", "No vanilla backup exists and live game files do not match clean Steam v3.0.1.0; verify game files in Steam first."}};
+                      {"error", "No vanilla backup exists and live game files do not match clean Steam v3.0.2.0; verify game files in Steam first."}};
             return 13;
         }
-        // Create clean verified backup now
+        // Create clean verified v3.0.2.0 backup now (either from live clean dir, or
+        // seamlessly migrated from verified v3.0.1.0 backup + live clean v3.0.2.0 archive_03.bin)
+        fs::path legacy_v301 = game_dir / path_from_utf8(kLegacyV301BackupDirName);
         nlohmann::json bm_files = nlohmann::json::array();
         for (const auto& pin : kVanillaPinsV301) {
-            fs::path src = game_dir / path_from_utf8(pin.rel_path);
+            fs::path src = (migrate_v301 && std::string(pin.rel_path) != "archive/archive_03.bin")
+                               ? (legacy_v301 / path_from_utf8(pin.rel_path))
+                               : (game_dir / path_from_utf8(pin.rel_path));
             fs::path dst = backup_dir / path_from_utf8(pin.rel_path);
             std::string sha;
             uint64_t sz = 0;

@@ -120,7 +120,7 @@ void check_pins_against_text_bin(const wchar_t* text_path) {
     std::ifstream in(std::filesystem::path(text_path), std::ios::binary | std::ios::ate);
     assert(in.good());
     const auto sz = static_cast<size_t>(in.tellg());
-    assert(sz == 0x3BED91Bu);
+    assert(sz == 0x3BEEEB3u);
     in.seekg(0, std::ios::beg);
     // Map .text starting at fake_base + 0x1000 so pin::matches(fake_base) checks exact RVAs.
     std::vector<unsigned char> img(0x1000u + sz, 0);
@@ -132,7 +132,7 @@ void check_pins_against_text_bin(const wchar_t* text_path) {
     std::int32_t disp = 0;
     std::memcpy(&disp, img.data() + pin::load_mgr.rva + 3u, sizeof(disp));
     const Ptr decoded_mgr = pin::load_mgr.rva + 7u + static_cast<std::ptrdiff_t>(disp);
-    assert(decoded_mgr == pin::manager && pin::manager == 0x048EB628u);
+    assert(decoded_mgr == pin::manager && pin::manager == 0x048EC648u);
     // Negative test: flipping 1 byte at each of the 10 pinned RVAs must make pin::matches return false.
     const Ptr all_rvas[] = {
         pin::settle.rva, pin::end_hits.rva, pin::timed_sound.rva, pin::player.rva,
@@ -145,13 +145,13 @@ void check_pins_against_text_bin(const wchar_t* text_path) {
         img[rva] ^= 0xFFu;
         assert(pin::matches(fake_base));
     }
-    std::puts("PASS all 10 pins + manager RIP (0x048EB628) verified directly against v3.0.1.0 text.bin (+10 negative byte-flip checks).");
+    std::puts("PASS all 10 pins + manager RIP (0x048EC648) verified directly against v3.0.2.0 text.bin (+10 negative byte-flip checks).");
 }
 
 void checks(const wchar_t* text_path) {
-    Nioh3PluginInitializeParam v{1,3,0,1,0,nullptr,nullptr,nullptr};
+    Nioh3PluginInitializeParam v{1,3,0,2,0,nullptr,nullptr,nullptr};
     assert(compatible(&v) && !nioh3_plugin_initialize(nullptr));
-    Nioh3PluginInitializeParam old_v{1,2,0,2,0,nullptr,nullptr,nullptr};
+    Nioh3PluginInitializeParam old_v{1,3,0,1,0,nullptr,nullptr,nullptr};
     assert(!compatible(&old_v) && !nioh3_plugin_initialize(&old_v));
     v.loader_api_version=2;
     assert(!nioh3_plugin_initialize(&v));

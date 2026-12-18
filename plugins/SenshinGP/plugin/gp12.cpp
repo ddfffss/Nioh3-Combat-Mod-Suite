@@ -1,4 +1,4 @@
-// Nioh 3 3.0.1.0. Read an already settled guard on the player's two actions.
+// Nioh 3 3.0.2.0. Read an already settled guard on the player's two actions.
 // All game calls are on the normal main update, after the hit queue returns.
 #include "PluginAPI.h"
 #include "safetyhook.hpp"
@@ -213,7 +213,7 @@ void on_update(SafetyHookContext& ctx) noexcept {
 bool compatible(const Nioh3PluginInitializeParam* v) noexcept {
     return v && v->loader_api_version == NIOH3_PLUGIN_API_VERSION &&
         v->game_version_major == 3 && v->game_version_minor == 0 &&
-        v->game_version_patch == 1 && v->game_version_build == 0;
+        v->game_version_patch == 2 && v->game_version_build == 0;
 }
 bool attach(SafetyHookMid& slot, Ptr address, safetyhook::MidHookFn callback) {
     auto made = safetyhook::MidHook::create(address, callback);
@@ -238,7 +238,7 @@ bool start(Ptr base) {
     fx12::instance = reinterpret_cast<fx12::Resolve>(base+pin::resolve.rva);
     if (!attach(update_hook,base+pin::end_hits.rva,on_update) ||
         !attach(settle_hook,base+pin::settle.rva,on_settle)) return false;
-    log("D12 ready API1 3.0.1.0 guard=on audio=TMG-F1DA88F4 fx=10570 half 3f trace=F181\r\n");
+    log("D12 ready API1 3.0.2.0 guard=on audio=TMG-F1DA88F4 fx=10570 half 3f trace=F181\r\n");
     return true;
 }
 } // namespace gp12

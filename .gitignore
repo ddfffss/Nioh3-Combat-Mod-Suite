@@ -59,6 +59,8 @@ dist/
 *.mp4
 runtime_code/
 v301_vanilla/
+v302_vanilla/
+runtime_code_v302/
 archive_backup_*/
 save_backups/
 user_selection.json

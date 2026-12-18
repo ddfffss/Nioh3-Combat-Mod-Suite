@@ -2,7 +2,7 @@
 
 - **项目名称 / Project**：《仁王 3》全套整合 Mod 管理器（Nioh 3 Mod Suite & Bilingual Manager）
 - **版本号 / Version**：`{{VERSION}}`
-- **适配游戏版本 / Target Game Build**：**《仁王 3》Steam v3.0.1.0 (DLC2)**
+- **适配游戏版本 / Target Game Build**：**《仁王 3》Steam v3.0.2.0 (DLC2)**
 - **构建日期 / Build Date**：`{{BUILD_DATE}}`
 - **整合套件作者 / Author**：**只知道玩大蛇的废柴（B站）**
 - **开源与分享协议 / License**：**CC BY-NC-SA 4.0**（Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International）
@@ -65,7 +65,7 @@
 
 ## 5. 单人游玩规范与免责声明 / Single-Player Use & Disclaimer
 
-1. 本套件当前仅针对 **《仁王 3》Steam v3.0.1.0 (DLC2)** 构建并验证，内置 `Nioh3.exe` SHA-256 更新保护锁，不保证兼容其他游戏版本、非 Steam 平台或后续官方更新。
+1. 本套件当前仅针对 **《仁王 3》Steam v3.0.2.0 (DLC2)** 构建并验证，内置 `Nioh3.exe` SHA-256 更新保护锁，不保证兼容其他游戏版本、非 Steam 平台或后续官方更新。
 2. **单人离线原则 / Single-Player Offline**: 本套件按单人离线游玩设计。联机前请使用管理器一键还原纯净原版，并自行确认仍保留的共享前置和其他 Mod 是否适合联机。
 3. **实验性扩展与存档提醒 / Experimental Extensions & Save Safety**: 开启实验性扩展（太刀双招 / 武士机关棍）会向存档写入自定义武技/装备状态；使用前请务必通过管理器内置的「备份存档 / Backup Saves」功能备份存档。
 4. **免责声明 / Disclaimer**: 本工具按“现状（AS IS）”免费提供，不附带任何明示或暗示的担保。使用者自行承担使用风险。

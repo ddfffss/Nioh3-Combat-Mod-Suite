@@ -3,13 +3,13 @@
     "locale": "zh-CN",
     "lang_code": "zh",
     "display_name": "简体中文",
-    "version": "v2.0.0-beta1"
+    "version": "v2.0.0-beta2"
   },
   "app": {
-    "window_title": "仁王 3 全套 Mod 管理器 v2.0.0-beta1（Steam v3.0.1.0 DLC2）",
+    "window_title": "仁王 3 全套 Mod 管理器 v2.0.0-beta2（Steam v3.0.2.0 DLC2）",
     "header_title": "仁王 3 Mod 管理器",
-    "header_subtitle": "Steam v3.0.1.0（天草大乱 DLC2）· 零依赖模块化实时合成套件",
-    "version_pill": "v2.0.0-beta1",
+    "header_subtitle": "Steam v3.0.2.0（天草大乱 DLC2）· 零依赖模块化实时合成套件",
+    "version_pill": "v2.0.0-beta2",
     "lang_toggle": "EN / English",
     "lang_toggle_tooltip": "立即切换界面语言为 English，并在应用时同步游戏内插件语言"
   },
@@ -18,7 +18,7 @@
     "game_dir_placeholder": "自动检测 Steam《仁王 3》目录，或点击浏览/手动粘贴含 Nioh3.exe 的文件夹",
     "btn_browse": "浏览...",
     "btn_refresh": "刷新状态",
-    "pill_version_ok": "版本 v3.0.1.0 已验证",
+    "pill_version_ok": "版本 v3.0.2.0 已验证",
     "pill_version_mismatch": "检测到更新 — 已锁定写入！",
     "pill_version_unknown": "未定位游戏目录",
     "pill_backup_ready": "原版备份：已就绪",
@@ -30,7 +30,7 @@
     "pill_prereq_invalid": "前置：检测到非 x64 异常 DLL",
     "pill_proc_closed": "游戏进程：已关闭",
     "pill_proc_running": "游戏运行中 — 请先完全退出！",
-    "legacy_rc2_hint": "检测到旧版 v1.0.0-rc2 备份（archive_backup_v2.02_vanilla）。若游戏已更新至 Steam v3.0.1.0，直接点击「应用更改」即可平滑升级至 v2.0.0-beta1：自动清理旧版 v2.02 残留，并完整保留您的个人 INI 配置与魂核配装（YokaiMorphRevival_loadout.json）。"
+    "legacy_rc2_hint": "检测到旧版 v1.0.0-rc2 备份（archive_backup_v2.02_vanilla）。若游戏已更新至 Steam v3.0.2.0，直接点击「应用更改」即可平滑升级至 v2.0.0-beta2：自动清理旧版 v2.02 残留，并完整保留您的个人 INI 配置与魂核配装（YokaiMorphRevival_loadout.json）。"
   },
   "tabs": {
     "features": "功能管理",
@@ -81,7 +81,7 @@
     "dash_tracking": {
       "title": "冲刺攻击追踪模式（Dash Attack Tracking）",
       "short": "独立控制 64 招冲刺攻击的锁定转向追踪曲线",
-      "desc": "针对玩家反馈的上/中段冲重追踪体验，独立控制全武器 64 个冲刺攻击状态的 sec1+0x130 转向曲线：推荐档在保留全部冲轻与下段冲重仁二低追踪滑步的同时，保留《仁王 3》原版 v3.0.1.0 上/中段武士冲重与忍者冲重追踪。",
+      "desc": "针对玩家反馈的上/中段冲重追踪体验，独立控制全武器 64 个冲刺攻击状态的 sec1+0x130 转向曲线：推荐档在保留全部冲轻与下段冲重仁二低追踪滑步的同时，保留《仁王 3》原版 v3.0.2.0 上/中段武士冲重与忍者冲重追踪。",
       "controls": "推荐选「冲轻低追踪 + 上/中段冲重原版追踪」：冲轻灵活拉扯、上/中段冲重精准追击。",
       "deps": "纯档案改动（archive_01.bin），与冲 A 滑板鞋档位正交组合。",
       "safety": "零存档风险：随时切换立即生效。"
@@ -219,14 +219,14 @@
     "restore": "还原纯净原版",
     "backup_save": "备份存档",
     "applying": "正在实时合成并原子写入，请勿关闭窗口...",
-    "restoring": "正在还原 Steam v3.0.1.0 纯净原版...",
+    "restoring": "正在还原 Steam v3.0.2.0 纯净原版...",
     "ready": "就绪 — 所有写入操作均采用临时文件校验 + 原子替换保护",
     "log_title": "操作日志",
     "btn_clear_log": "清空日志",
     "btn_copy_log": "复制日志",
     "apply_success": "应用完成！所有选定档案、插件与语言配置均已校验写入。",
     "apply_failed": "应用失败：{0}",
-    "restore_success": "已成功还原 Steam v3.0.1.0 纯净原版！您的魂核配装与个人 INI 已完整保留。",
+    "restore_success": "已成功还原 Steam v3.0.2.0 纯净原版！您的魂核配装与个人 INI 已完整保留。",
     "restore_failed": "还原失败：{0}"
   },
   "modals": {
@@ -247,13 +247,13 @@
     },
     "restore": {
       "title": "确认还原纯净原版",
-      "body": "即将从只读原版备份（archive_backup_v3.01_vanilla）逐字节还原 Steam v3.0.1.0 全部原始档案与 package 文件，并仅清理本套件管理的插件与 mods 子目录。\n\n以下个人文件将被严格保留，绝不删除：\n• plugins\\YokaiMorphRevival_loadout.json（您的神社魂核配装）\n• plugins\\YokaiMorphRevival.ini 与 UnrestrictedSkillSlots.ini\n• dinput8.dll、plugins\\LooseFileLoader.dll/.ini 及所有第三方 Mod\n\n确认现在执行还原吗？",
+      "body": "即将从只读原版备份（archive_backup_v3.02_vanilla）逐字节还原 Steam v3.0.2.0 全部原始档案与 package 文件，并仅清理本套件管理的插件与 mods 子目录。\n\n以下个人文件将被严格保留，绝不删除：\n• plugins\\YokaiMorphRevival_loadout.json（您的神社魂核配装）\n• plugins\\YokaiMorphRevival.ini 与 UnrestrictedSkillSlots.ini\n• dinput8.dll、plugins\\LooseFileLoader.dll/.ini 及所有第三方 Mod\n\n确认现在执行还原吗？",
       "btn_confirm": "确认还原原版",
       "btn_cancel": "取消"
     },
     "update_lock": {
       "title": "检测到游戏版本不匹配 — 写入已锁定",
-      "body": "当前目录中的 Nioh3.exe 校验值与已验证的 Steam v3.0.1.0（DLC2）不一致！\n\n为保护您的游戏与存档安全，管理器已自动阻止所有写入与还原操作。请勿强行覆盖旧档案；若 Steam 已更新游戏，请先在 Steam 中验证游戏文件完整性，并等待适配新版本的管理器发布。"
+      "body": "当前目录中的 Nioh3.exe 校验值与已验证的 Steam v3.0.2.0（DLC2）不一致！\n\n为保护您的游戏与存档安全，管理器已自动阻止所有写入与还原操作。请勿强行覆盖旧档案；若 Steam 已更新游戏，请先在 Steam 中验证游戏文件完整性，并等待适配新版本的管理器发布。"
     },
     "game_running": {
       "title": "检测到《仁王 3》正在运行",
@@ -261,19 +261,19 @@
     },
     "reset_ini": {
       "title": "确认恢复默认 INI 配置",
-      "body": "即将把 YokaiMorphRevival.ini 与 UnrestrictedSkillSlots.ini 恢复为 v2.0.0-beta1 默认参数（现有文件会自动备份为 .bak.<时间戳>）。\n\n您的神社魂核配装文件 YokaiMorphRevival_loadout.json 不会被触碰。确认继续吗？"
+      "body": "即将把 YokaiMorphRevival.ini 与 UnrestrictedSkillSlots.ini 恢复为 v2.0.0-beta2 默认参数（现有文件会自动备份为 .bak.<时间戳>）。\n\n您的神社魂核配装文件 YokaiMorphRevival_loadout.json 不会被触碰。确认继续吗？"
     },
     "composer_errors": {
       "title": "无法执行操作",
       "btn_verify_steam": "在 Steam 验证游戏文件",
       "btn_close": "关闭",
-      "mismatched_heading": "检测到以下文件与纯净 Steam v3.0.1.0 不一致：",
+      "mismatched_heading": "检测到以下文件与纯净 Steam v3.0.2.0 不一致：",
       "more_files_fmt": "……以及其他 {0} 个文件",
-      "ERR_UNRECOGNIZED_BASELINE": "当前游戏目录中尚未建立 v3.0.1.0 原版备份，且检测到部分档案已被旧版 Mod 或第三方文件修改。为避免把已修改的文件误当成原版备份，管理器已自动中止写入。\n\n请放心：您的游戏存档、个人 INI 配置与神社魂核配装（YokaiMorphRevival_loadout.json）均安全无损！\n\n解决方法：点击下方「在 Steam 验证游戏文件」等待 Steam 还原纯净原版文件，完成后回到本管理器点击「刷新状态」并重新「应用更改」即可。",
-      "ERR_VERSION_MISMATCH": "当前目录中的 Nioh3.exe 版本与已验证的 Steam v3.0.1.0（DLC2）不一致！管理器已锁定写入以保护您的游戏与存档，请勿覆盖旧备份。",
+      "ERR_UNRECOGNIZED_BASELINE": "当前游戏目录中尚未建立 v3.0.2.0 原版备份，且检测到部分档案已被旧版 Mod 或第三方文件修改。为避免把已修改的文件误当成原版备份，管理器已自动中止写入。\n\n请放心：您的游戏存档、个人 INI 配置与神社魂核配装（YokaiMorphRevival_loadout.json）均安全无损！\n\n解决方法：点击下方「在 Steam 验证游戏文件」等待 Steam 还原纯净原版文件，完成后回到本管理器点击「刷新状态」并重新「应用更改」即可。",
+      "ERR_VERSION_MISMATCH": "当前目录中的 Nioh3.exe 版本与已验证的 Steam v3.0.2.0（DLC2）不一致！管理器已锁定写入以保护您的游戏与存档，请勿覆盖旧备份。",
       "ERR_GAME_RUNNING": "检测到《仁王 3》（Nioh3.exe）正在运行中！请先完全退出游戏并等待 Steam 云同步完成后再重试。",
       "ERR_DEPENDENCY_VIOLATION": "功能依赖不满足：启用「太刀双招」或「武士机关棍」时必须同时开启「无限制武技槽位」。",
-      "ERR_BACKUP_INVALID": "原版备份目录 archive_backup_v3.01_vanilla 缺失或校验不完整，无法安全还原。请点击下方「在 Steam 验证游戏文件」恢复纯净原版。",
+      "ERR_BACKUP_INVALID": "原版备份目录 archive_backup_v3.02_vanilla 缺失或校验不完整，无法安全还原。请点击下方「在 Steam 验证游戏文件」恢复纯净原版。",
       "ERR_BANK_INTEGRITY": "发布包补丁库（bank\\）文件缺失或校验失败。请确认已完整解压整个 ZIP 压缩包后重试。",
       "ERR_PREREQ_MISSING": "缺少必需的 64 位前置插件（dinput8.dll 或 LooseFileLoader.dll），或现有 DLL 非有效 x64 文件。请在「前置、备份与诊断」页核对前置状态。",
       "ERR_ACTION01_VALIDATION_FAILED": "内置动作状态机安全校验未通过（防溢出/碰撞框守卫已触发），管理器已在写入前自动中止，未改动您游戏目录中的任何文件。",
@@ -391,7 +391,7 @@
     "credits_author": "整合套件作者：只知道玩大蛇的废柴（B站）｜原创部分采用 CC BY-NC-SA 4.0（完全免费，严禁任何形式商用倒卖）",
     "credits_muse": "武技调整 Mod 致谢：基于 B 站 UP 主「暮色何其深」（space.bilibili.com/3706924560288576）作品修改，已获原作者授权。",
     "credits_kassent": "前置工具致谢：感谢 kassent 提供 NIOH3-Plugin-Loader（MIT）与 Loose File Loader（Nexus #90）。前置未向 kassent 另行申请授权，如有冒犯请联系整合包作者删除。",
-    "credits_update_protect": "更新保护原则：本包仅适配《仁王 3》Steam v3.0.1.0（DLC2）。若官方发布更新导致 Nioh3.exe 校验不匹配，管理器会自动锁定写入以防止旧档案覆盖坏游戏；此时请勿使用旧备份回退，请通过 Steam「验证游戏文件的完整性」恢复官方文件。"
+    "credits_update_protect": "更新保护原则：本包仅适配《仁王 3》Steam v3.0.2.0（DLC2）。若官方发布更新导致 Nioh3.exe 校验不匹配，管理器会自动锁定写入以防止旧档案覆盖坏游戏；此时请勿使用旧备份回退，请通过 Steam「验证游戏文件的完整性」恢复官方文件。"
   },
   "dialogs": {
     "browse_game_title": "请选择《仁王 3》游戏根目录（包含 Nioh3.exe 与 archive 文件夹）",
@@ -406,7 +406,7 @@
     "folder_not_found": "目录尚不存在：{0}"
   },
   "cli": {
-    "started": "[Nioh3ModManager v2.0.0-beta1] 无头模式执行操作：{0}",
+    "started": "[Nioh3ModManager v2.0.0-beta2] 无头模式执行操作：{0}",
     "game_dir": "目标游戏目录：{0}",
     "done": "[完成] 操作 {0} 执行成功。",
     "failed": "[错误] 操作 {0} 失败：{1}"

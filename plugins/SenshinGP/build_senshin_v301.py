@@ -17,7 +17,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 DLC2_ROOT = HERE.parents[1]
 PLUGIN_DIR = HERE / "plugin"
-TEXT_BIN = DLC2_ROOT / "runtime_code" / "text.bin"
+TEXT_BIN = DLC2_ROOT / "runtime_code_v302" / "text.bin"
 
 Y_ROOT = Path.home() / "Nioh3_C1_P2_Unified_v202"
 INCLUDE = Y_ROOT / "build_plugin" / "third_party"
@@ -25,8 +25,8 @@ LIB = Y_ROOT / "build" / "safetyhook_static.lib"
 VS_BAT = Path(r"C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat")
 DLL_NAME = "SenshinGP.dll"
 
-EXPECTED_TEXT_SHA256 = "784b4ebb8c505cdc21d615c76bbfeb0957db24c583268015f984bd672b02ca17"
-EXPECTED_MANAGER_RVA = 0x048EB628
+EXPECTED_TEXT_SHA256 = "6ef4710a9db37f06caee16f0acd2dbfb752543576167ac0ada7b9a1fb41f1a49"
+EXPECTED_MANAGER_RVA = 0x048EC648
 TEXT_BASE_RVA = 0x1000
 
 PROBES_V301: dict[str, tuple[int, int]] = {
@@ -233,7 +233,7 @@ def main() -> int:
 
     receipt = {
         "plugin": DLL_NAME,
-        "target_game_version": "3.0.1.0",
+        "target_game_version": "3.0.2.0",
         "built_at_utc": datetime.now(timezone.utc).isoformat(),
         "brepro_double_build_identical": True,
         "dll_path": str(target),
@@ -244,7 +244,7 @@ def main() -> int:
         "test12_lines": [ln for ln in (test_out or "").splitlines() if ln.strip()],
     }
     (HERE / "build_receipt.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
-    print(f"PASS reproducible x64 v3.0.1.0 {DLL_NAME}, bytes={target.stat().st_size}, sha256={final_sha}")
+    print(f"PASS reproducible x64 v3.0.2.0 {DLL_NAME}, bytes={target.stat().st_size}, sha256={final_sha}")
     return 0
 
 

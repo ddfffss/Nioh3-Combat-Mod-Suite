@@ -836,9 +836,9 @@ void TestLiveTextBinAobs() {
     EXPECT_EQ(yokai::kRequiredAobCount, 132u, "kRequiredAobCount == 132 (94 mandatory + 38 v4.0/v4.1/Wave7)");
     EXPECT_EQ(yokai::kCoreMandatoryAobCount, 94u, "kCoreMandatoryAobCount == 94");
     const std::filesystem::path text_path =
-        LR"(<REPO_ROOT>\DLC2_v301\runtime_code\text.bin)";
+        LR"(<REPO_ROOT>\DLC2_v301\runtime_code_v302\text.bin)";
     std::ifstream ifs(text_path, std::ios::in | std::ios::binary | std::ios::ate);
-    EXPECT_TRUE(ifs.is_open(), "open live Nioh3 v3.0.1.0 text.bin");
+    EXPECT_TRUE(ifs.is_open(), "open live Nioh3 v3.0.2.0 text.bin");
     if (!ifs.is_open()) {
         return;
     }
@@ -853,7 +853,7 @@ void TestLiveTextBinAobs() {
         text_buf,
         0x1000u,
         0x00007FF60B2F0000ULL,
-        0x0567A000u,
+        0x0567B000u,
         /*verify_masked_uniqueness=*/true,
         /*check_global_bounds=*/true,
         resolved);
@@ -879,7 +879,7 @@ void TestLiveTextBinAobs() {
     }
 
     // Explicitly verify key v2/v3/v4.0 Engine RE RVAs + RIP global anchors + call-anchor resolution
-    EXPECT_EQ(resolved.Rva(yokai::AobId::GetPlayerLockOnTarget), 0x0235F2E4u, "GetPlayerLockOnTarget RVA");
+    EXPECT_EQ(resolved.Rva(yokai::AobId::GetPlayerLockOnTarget), 0x02360810u, "GetPlayerLockOnTarget RVA");
     EXPECT_EQ(resolved.Rva(yokai::AobId::Model_StartDissolveFade), 0x004AC8D8u, "Model_StartDissolveFade RVA");
     EXPECT_EQ(resolved.Rva(yokai::AobId::Camera_Quake), 0x00AF39FCu, "Camera_Quake RVA");
     EXPECT_EQ(resolved.Rva(yokai::AobId::Sound_PlaySE2D), 0x004933E8u, "Sound_PlaySE2D RVA");
@@ -895,7 +895,7 @@ void TestLiveTextBinAobs() {
     EXPECT_EQ(resolved.rva_enemy_iter_next, 0x00551B08u, "EnemyIter_Next resolved via call-anchor 0x00858E5D");
 
     // v4.0 RVAs & RIP anchors
-    EXPECT_EQ(resolved.Rva(yokai::AobId::OnmyoBox_CalcStat_AfterSlot0_1AB3C44), 0x01CB0144u, "Yang-Slot-0 isolation midhook RVA");
+    EXPECT_EQ(resolved.Rva(yokai::AobId::OnmyoBox_CalcStat_AfterSlot0_1AB3C44), 0x01CB13C4u, "Yang-Slot-0 isolation midhook RVA");
     EXPECT_EQ(resolved.Rva(yokai::AobId::HitResult_CanHit_Gate_78A7FE), 0x0092AACAu, "HitResult_CanHit_Gate_78A7FE RVA");
     EXPECT_EQ(resolved.Rva(yokai::AobId::SpawnActorHitbox_2B7F30), 0x004EE40Cu, "SpawnActorHitbox_2B7F30 RVA");
     EXPECT_EQ(resolved.Rva(yokai::AobId::ShapeHitboxCreate_5CA5D8), 0x003F45B0u, "ShapeHitboxCreate_5CA5D8 RVA");
@@ -906,8 +906,8 @@ void TestLiveTextBinAobs() {
     EXPECT_EQ(resolved.Rva(yokai::AobId::SubmitHit_7897B0), 0x0092B210u, "SubmitHit_7897B0 RVA");
     EXPECT_EQ(resolved.Rva(yokai::AobId::HitInfo_Dtor_2B8504), 0x005A2CE4u, "HitInfo_Dtor_2B8504 RVA");
     EXPECT_EQ(resolved.Rva(yokai::AobId::Item_GetLevel_2FA524), 0x00715854u, "Item_GetLevel_2FA524 RVA");
-    EXPECT_EQ(resolved.Rva(yokai::AobId::SpecialEffect_FormatNameW_1BBE2B0), 0x01DCB254u, "SpecialEffect_FormatNameW_1BBE2B0 RVA");
-    EXPECT_EQ(resolved.Rva(yokai::AobId::SpecialEffect_FormatValueW_1BC1C6C), 0x01DCEB98u, "SpecialEffect_FormatValueW_1BC1C6C RVA");
+    EXPECT_EQ(resolved.Rva(yokai::AobId::SpecialEffect_FormatNameW_1BBE2B0), 0x01DCC4F4u, "SpecialEffect_FormatNameW_1BBE2B0 RVA");
+    EXPECT_EQ(resolved.Rva(yokai::AobId::SpecialEffect_FormatValueW_1BC1C6C), 0x01DCFE18u, "SpecialEffect_FormatValueW_1BC1C6C RVA");
     EXPECT_EQ(resolved.Rva(yokai::AobId::EffectMgr_SpawnOnChar_2C6CE0), 0x0067E9C8u, "EffectMgr_SpawnOnChar_2C6CE0 RVA");
     // v4.1.0 RVAs
     EXPECT_EQ(resolved.Rva(yokai::AobId::Motion_GetFrame_481414), 0x003DC710u, "Motion_GetFrame_481414 RVA");
@@ -922,7 +922,7 @@ void TestLiveTextBinAobs() {
     const std::size_t corrupt_off = 0x00321310u - 0x1000u;
     text_buf[corrupt_off] ^= 0xFFu;
     yokai::ResolvedAddresses broken{};
-    const bool ok_broken = yokai::ResolveAllAobs(text_buf, 0x1000u, 0x140000000ULL, 0x0567A000u, false, true, broken);
+    const bool ok_broken = yokai::ResolveAllAobs(text_buf, 0x1000u, 0x140000000ULL, 0x0567B000u, false, true, broken);
     EXPECT_TRUE(!ok_broken, "corrupted .text aborts ResolveAllAobs cleanly");
     EXPECT_EQ(broken.resolved_count, yokai::kRequiredAobCount - 2u, "exact 2 overlapping patterns failed on 0x321310 corruption");
     text_buf[corrupt_off] ^= 0xFFu;
@@ -931,7 +931,7 @@ void TestLiveTextBinAobs() {
     const std::size_t corrupt_v3 = 0x0068E597u - 0x1000u;
     text_buf[corrupt_v3] ^= 0xFFu;
     yokai::ResolvedAddresses broken_v3{};
-    const bool ok_broken_v3 = yokai::ResolveAllAobs(text_buf, 0x1000u, 0x140000000ULL, 0x0567A000u, false, true, broken_v3);
+    const bool ok_broken_v3 = yokai::ResolveAllAobs(text_buf, 0x1000u, 0x140000000ULL, 0x0567B000u, false, true, broken_v3);
     EXPECT_TRUE(!ok_broken_v3, "corrupted v3.0 AOB aborts ResolveAllAobs cleanly");
     EXPECT_EQ(broken_v3.resolved_count, yokai::kRequiredAobCount - 1u, "exact 1 mandatory pattern failed on corruption");
     text_buf[corrupt_v3] ^= 0xFFu;
@@ -940,7 +940,7 @@ void TestLiveTextBinAobs() {
     const std::size_t corrupt_v4 = 0x0092AACAu - 0x1000u;
     text_buf[corrupt_v4] ^= 0xFFu;
     yokai::ResolvedAddresses broken_v4{};
-    const bool ok_broken_v4 = yokai::ResolveAllAobs(text_buf, 0x1000u, 0x140000000ULL, 0x0567A000u, false, true, broken_v4);
+    const bool ok_broken_v4 = yokai::ResolveAllAobs(text_buf, 0x1000u, 0x140000000ULL, 0x0567B000u, false, true, broken_v4);
     EXPECT_TRUE(ok_broken_v4, "missing optional v4.0 pattern degrades safely without aborting mandatory hooks");
     EXPECT_TRUE(!broken_v4.all_optional_ok && broken_v4.optional_resolved == 37u, "optional fallback flags exact 37/38 optional resolved");
     text_buf[corrupt_v4] ^= 0xFFu;
@@ -6557,16 +6557,16 @@ void TestDllAbiSmoke() {
         EXPECT_TRUE(!fn_init(nullptr), "null initialize_param returns false");
 
         // 2. Bad loader API version -> false
-        Nioh3PluginInitializeParam bad_api{99u, 3, 0, 1, 0, "3.0.1.0", "", ""};
+        Nioh3PluginInitializeParam bad_api{99u, 3, 0, 2, 0, "3.0.2.0", "", ""};
         EXPECT_TRUE(!fn_init(&bad_api), "unsupported loader API version returns false");
 
         // 3. Bad game version (v2.0.2.0 must be rejected!) -> false
         Nioh3PluginInitializeParam bad_ver{NIOH3_PLUGIN_API_VERSION, 2, 0, 2, 0, "2.0.2.0", "", ""};
         EXPECT_TRUE(!fn_init(&bad_ver), "mismatched game version 2.0.2.0 returns false");
 
-        // 4. Correct version 3.0.1.0 with Enabled=0 -> returns true and writes log!
-        Nioh3PluginInitializeParam good{NIOH3_PLUGIN_API_VERSION, 3, 0, 1, 0, "3.0.1.0", "", ""};
-        EXPECT_TRUE(fn_init(&good), "v3.0.1.0 with Enabled=0 returns true cleanly");
+        // 4. Correct version 3.0.2.0 with Enabled=0 -> returns true and writes log!
+        Nioh3PluginInitializeParam good{NIOH3_PLUGIN_API_VERSION, 3, 0, 2, 0, "3.0.2.0", "", ""};
+        EXPECT_TRUE(fn_init(&good), "v3.0.2.0 with Enabled=0 returns true cleanly");
 
         std::ifstream log_ifs(test_log, std::ios::in | std::ios::binary);
         EXPECT_TRUE(log_ifs.is_open(), "YokaiMorphRevival.log created");
@@ -6840,7 +6840,7 @@ void TestV2BilingualAndRuntimeToggles() {
                     GetProcAddress(hmod, "nioh3_plugin_initialize"));
                 EXPECT_TRUE(fn_init != nullptr, "v2 ABI smoke GetProcAddress succeeds");
                 if (fn_init) {
-                    Nioh3PluginInitializeParam good{NIOH3_PLUGIN_API_VERSION, 3, 0, 1, 0, "3.0.1.0", "", ""};
+                    Nioh3PluginInitializeParam good{NIOH3_PLUGIN_API_VERSION, 3, 0, 2, 0, "3.0.2.0", "", ""};
                     EXPECT_TRUE(fn_init(&good), "v2 ABI smoke Enabled=1 + all [Features]=0 returns true cleanly");
 
                     std::ifstream log_ifs(test_log, std::ios::in | std::ios::binary);

@@ -2,17 +2,17 @@
 Set-StrictMode -Version Latest
 
 # =============================================================================
-# Nioh3ModManagerCore.psm1 - Core Logic for Nioh3_ModSuite_v2.0.0-beta1
+# Nioh3ModManagerCore.psm1 - Core Logic for Nioh3_ModSuite_v2.0.0-beta2
 # Pure 7-bit ASCII source for 100% Windows PowerShell 5.1 locale safety.
 # All UI strings are loaded from UTF-8 i18n JSON tables (zh-CN / en-US).
 # =============================================================================
 
-$script:ManagerVersion      = 'v2.0.0-beta1'
+$script:ManagerVersion      = 'v2.0.0-beta2'
 $script:SchemaVersion       = '2.0.0'
-$script:TargetGameVersion   = '3.0.1.0'
+$script:TargetGameVersion   = '3.0.2.0'
 $script:V301ExeSha256       = 'C1FF753823564C55EFF9C5615737488EC62873B7BEEA64414E8E4A89508E2890'
 $script:V301ExeSize         = [int64]81244128
-$script:BackupDirName       = 'archive_backup_v3.01_vanilla'
+$script:BackupDirName       = 'archive_backup_v3.02_vanilla'
 $script:LegacyBackupDirName = 'archive_backup_v2.02_vanilla'
 $script:SteamValidateUrl    = 'steam://validate/3681010'
 $script:ZhDropFolderName    = -join [char[]]@(0x524D, 0x7F6E)
@@ -751,7 +751,7 @@ function Get-Nioh3DefaultYmrIniContent {
     param([string]$Language = 'auto')
     return @"
 ; =============================================================================
-; YokaiMorphRevival.dll v4.1.1-v2 Configuration (Nioh 3 Steam v3.0.1.0 DLC2)
+; YokaiMorphRevival.dll v4.1.1-v2 Configuration (Nioh 3 Steam v3.0.2.0 DLC2)
 ; Your Shrine dual-style 6-core loadout is persisted separately in:
 ;   plugins\YokaiMorphRevival_loadout.json (NEVER overwritten by Mod Manager)
 ; =============================================================================
@@ -813,7 +813,7 @@ LogFirstNMorphs=200
 EnableVanillaSealWatchdog=0
 
 [Features]
-; Runtime Feature Toggles (v2.0.0-beta1; takes precedence over legacy [General] keys)
+; Runtime Feature Toggles (v2.0.0-beta2; takes precedence over legacy [General] keys)
 EnableYokaiMorph=1
 EnableBurstCounter=1
 EnableGuardianSpirit=1
@@ -825,7 +825,7 @@ EnableLiving99Observe=0
 function Get-Nioh3DefaultUssIniContent {
     return @"
 ; =============================================================================
-; UnrestrictedSkillSlots.dll v2.0.0-beta1 Configuration (Nioh 3 Steam v3.0.1.0)
+; UnrestrictedSkillSlots.dll v2.0.0-beta2 Configuration (Nioh 3 Steam v3.0.2.0)
 ; =============================================================================
 
 [General]

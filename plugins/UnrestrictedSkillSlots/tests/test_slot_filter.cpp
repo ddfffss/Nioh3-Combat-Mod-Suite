@@ -228,7 +228,7 @@ struct MockEnv {
         global_res_mgr_ptr = reinterpret_cast<uintptr_t>(&res_mgr);
 
         bindings.module_base = 0x140000000ULL;
-        bindings.module_end = 0x14567A000ULL;
+        bindings.module_end = 0x14567B000ULL;
         bindings.addr_is_skill_equipped = kFakeIsSkillEquippedAddr;
         bindings.addr_res_manager = reinterpret_cast<uintptr_t>(&global_res_mgr_ptr);
         bindings.fn_get_parent_actor = &MockGetParentActor;
@@ -1383,9 +1383,9 @@ void TestSafetyGuardsAndSeh() {
 void TestLiveBinaryAobAndVtableAnchors() {
     std::printf("--- Test 7: Live Nioh3.exe v3.0.1.0 text.bin AOB & rdata.bin Vtable Verification ---\n");
     const std::filesystem::path text_path =
-        L"<REPO_ROOT>\\DLC2_v301\\runtime_code\\text.bin";
+        L"<REPO_ROOT>\\DLC2_v301\\runtime_code_v302\\text.bin";
     const std::filesystem::path rdata_path =
-        L"<REPO_ROOT>\\DLC2_v301\\runtime_code\\rdata.bin";
+        L"<REPO_ROOT>\\DLC2_v301\\runtime_code_v302\\rdata.bin";
 
     std::ifstream tf(text_path, std::ios::binary | std::ios::ate);
     EXPECT_TRUE(tf.is_open(), "Open DLC2_v301/runtime_code/text.bin");
@@ -1394,7 +1394,7 @@ void TestLiveBinaryAobAndVtableAnchors() {
         tf.seekg(0);
         std::vector<uint8_t> text(sz);
         tf.read(reinterpret_cast<char*>(text.data()), static_cast<std::streamsize>(sz));
-        EXPECT_EQ(sz, 62839067u, "text.bin size matches Nioh3 v3.0.1.0 capture (62,839,067 B)");
+        EXPECT_EQ(sz, 62844595u, "text.bin size matches Nioh3 v3.0.1.0 capture (62,844,595 B)");
 
         constexpr uint32_t kTextRva = 0x1000u;
         const auto s1 = uss::ScanAobInBuffer(text, kTextRva, uss::kSite1Aob);
@@ -1419,8 +1419,8 @@ void TestLiveBinaryAobAndVtableAnchors() {
         rf.seekg(0);
         std::vector<uint8_t> rdata(sz);
         rf.read(reinterpret_cast<char*>(rdata.data()), static_cast<std::streamsize>(sz));
-        constexpr uint32_t kRdataRva = 0x03BEF000u;
-        constexpr uint64_t kCaptureBase = 0x7FF60B2F0000ULL;
+        constexpr uint32_t kRdataRva = 0x03BF0000u;
+        constexpr uint64_t kCaptureBase = 0x7FF794CD0000ULL;
 
         auto read_rva = [&](uint32_t table_rva, uint32_t off) -> uint32_t {
             uint64_t va = 0;
@@ -1431,7 +1431,7 @@ void TestLiveBinaryAobAndVtableAnchors() {
                   "PlayerActionFSM vtable[+0xD0] == 0x0020F3EC");
         EXPECT_EQ(read_rva(uss::kRvaPlayerActionFsmVtable, 0x128u), uss::kRvaCheckSec3Rule,
                   "PlayerActionFSM vtable[+0x128] == 0x006FC67C");
-        EXPECT_TRUE(read_rva(0x03C0EEC8u, 0xD0u) != uss::kRvaIsSkillEquipped,
+        EXPECT_TRUE(read_rva(0x03C0FEC8u, 0xD0u) != uss::kRvaIsSkillEquipped,
                     "MonsterActionFSM vtable[+0xD0] != Player IsSkillEquipped");
     }
 }
@@ -1489,7 +1489,7 @@ void TestDllAbiAndGracefulRejection() {
         bad_ver.loader_api_version = NIOH3_PLUGIN_API_VERSION;
         bad_ver.game_version_major = 2;
         bad_ver.game_version_minor = 0;
-        bad_ver.game_version_patch = 2;
+        bad_ver.game_version_patch = 1;
         bad_ver.game_version_build = 0;
         bad_ver.game_version_string = "2.0.2.0";
         bad_ver.game_root_dir = ".";
@@ -1498,15 +1498,15 @@ void TestDllAbiAndGracefulRejection() {
 
         bad_ver.game_version_major = 3;
         bad_ver.game_version_minor = 0;
-        bad_ver.game_version_patch = 2;
+        bad_ver.game_version_patch = 1;
         bad_ver.game_version_build = 0;
-        bad_ver.game_version_string = "3.0.2.0";
-        EXPECT_TRUE(!init_fn(&bad_ver), "Future game version (3.0.2.0) rejected gracefully");
+        bad_ver.game_version_string = "3.0.1.0";
+        EXPECT_TRUE(!init_fn(&bad_ver), "Old game version (3.0.1.0) rejected gracefully");
 
         // 3. Matching version 3.0.1.0 on non-Nioh3 host exe -> AOB/bounds mismatch -> graceful false
         Nioh3PluginInitializeParam ok_ver = bad_ver;
-        ok_ver.game_version_patch = 1;
-        ok_ver.game_version_string = "3.0.1.0";
+        ok_ver.game_version_patch = 2;
+        ok_ver.game_version_string = "3.0.2.0";
         EXPECT_TRUE(!init_fn(&ok_ver), "Non-Nioh3 host process rejected gracefully (bounds/AOB guard)");
 
         EXPECT_TRUE(std::filesystem::exists(log_copy), "Startup diagnostic log created next to DLL");

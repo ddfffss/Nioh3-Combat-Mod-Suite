@@ -114,7 +114,7 @@ void debit(Actor& a,Actor& target,int hp,int raw=100) {
     REQUIRE(!std::memcmp(&copy,&c,sizeof(c)));
 }
 void witness(SafetyHookContext& c,unsigned int category=1,int wrong=0) {
-    auto base=g_style_session_slot-0x4A3BB80;
+    auto base=g_style_session_slot-0x4A3CB80;
     Block<0x80> stack{};
     stack.put(0x28,base+0x68283a+(wrong==1)); stack.put(0x58,base+0x92b8d2+(wrong==2));
     c.rsp=stack.id(); c.rdi=c.rbx+(wrong==3); c.r10=player0.ctrl.id()+(wrong==4); c.r11=category;
@@ -143,32 +143,32 @@ void close_window() {
 }
 
 void layout() {
-    const std::uint32_t size=0x567a000u;
+    const std::uint32_t size=0x567b000u;
     std::vector<unsigned char> image(size);
-    std::ifstream text(std::filesystem::path(LR"(<REPO_ROOT>\DLC2_v301\runtime_code\text.bin)"),std::ios::binary);
+    std::ifstream text(std::filesystem::path(LR"(<REPO_ROOT>\DLC2_v301\runtime_code_v302\text.bin)"),std::ios::binary);
     REQUIRE(text.is_open());
     for (const Id n : {0x322480u,0x32be50u,0x931470u,0xa97408u,0x682820u,0x68284cu,0x682831u,0x92b8c7u,0x68288cu,
-                       0xa0e003u,0x262b109u,0x71a169u,0x71acbdu,0x71a61fu,0x71a0a8u,0x3eba53u,0x71ab89u,
-                       0x1cba03cu,0x1cba0fcu,0xb0a216u,0x931397u,0x9313c9u,0xb0a20cu,0xb0a673u,0x3eba6du,
-                       0x1cba0d4u,0x71a594u,0xb0a644u,0x3dc410u,0x3dd9b8u}) {
+                       0xa0e003u,0x262c6a1u,0x71a169u,0x71acbdu,0x71a61fu,0x71a0a8u,0x3eba53u,0x71ab89u,
+                       0x1cbb2bcu,0x1cbb37cu,0xb0a216u,0x931397u,0x9313c9u,0xb0a20cu,0xb0a673u,0x3eba6du,
+                       0x1cbb354u,0x71a594u,0xb0a644u,0x3dc410u,0x3dd9b8u}) {
         text.seekg(static_cast<std::streamoff>(n-0x1000)); text.read(reinterpret_cast<char*>(image.data()+n),48);
         REQUIRE(text.good());
     }
     const Id base=reinterpret_cast<Id>(image.data());
-    REQUIRE(c1style::native::SettlementLayout(base,0x4A3BB88u));
-    REQUIRE(!c1style::native::SettlementLayout(base,0x4A3BB87u));
+    REQUIRE(c1style::native::SettlementLayout(base,0x4A3CB88u));
+    REQUIRE(!c1style::native::SettlementLayout(base,0x4A3CB87u));
     for (const Id n : {0x322480u,0x32be50u,0x93147fu,0x931486u,0x93148bu,0xa97408u,0x682820u,0x68284cu,0x682831u,0x92b8c7u,0x682896u}) {
-        image[n]^=1; REQUIRE(!c1style::native::SettlementLayout(base,0x4A3BB88u)); image[n]^=1;
+        image[n]^=1; REQUIRE(!c1style::native::SettlementLayout(base,0x4A3CB88u)); image[n]^=1;
     }
     REQUIRE(c1living::MatchesBuild(base,size));
     REQUIRE(!c1living::MatchesBuild(base,0x52fb000u));
     REQUIRE(c1living::FeeLayout(base,size));
-    for (const Id n : {0xa0e003u,0x262b109u,0x322484u,0x32be50u,0x71a169u,0x71acbdu,0x71a61fu,0x71a0a8u,0x3eba53u,0x71ab89u,
-                       0x1cba03cu,0x1cba0fcu,0xb0a216u,0x931397u,0x9313c9u,0xb0a20cu,0xb0a673u,0x3eba6du,
-                       0x1cba0d4u,0x71a594u,0xb0a644u,0x3dc410u,0x3dd9b8u}) {
+    for (const Id n : {0xa0e003u,0x262c6a1u,0x322484u,0x32be50u,0x71a169u,0x71acbdu,0x71a61fu,0x71a0a8u,0x3eba53u,0x71ab89u,
+                       0x1cbb2bcu,0x1cbb37cu,0xb0a216u,0x931397u,0x9313c9u,0xb0a20cu,0xb0a673u,0x3eba6du,
+                       0x1cbb354u,0x71a594u,0xb0a644u,0x3dc410u,0x3dd9b8u}) {
         image[n]^=1; REQUIRE(!c1living::FeeLayout(base,size)); image[n]^=1;
     }
-    passed("v3.0.1.0 style99 + living99 snapshots and 34 modified-site negatives");
+    passed("v3.0.2.0 style99 + living99 snapshots and 34 modified-site negatives");
 }
 void hits() {
     initial(); player0.act(slash); tick(); tick();

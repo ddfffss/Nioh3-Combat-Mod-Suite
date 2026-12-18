@@ -1,4 +1,4 @@
-"""Deterministic v3.0.1.0 (v2.0.0-beta1 Bilingual + Feature Toggles) build & verification driver for YokaiMorphRevival.dll.
+"""Deterministic v3.0.2.0 (v2.0.0-beta1 Bilingual + Feature Toggles) build & verification driver for YokaiMorphRevival.dll.
 
 Writes strictly inside DLC2_v301/build/ymr_v2/ (zero writes to game dir, ymr/, Wave11_next, or dist).
 """
@@ -156,9 +156,9 @@ def main():
     bad_crt = [i for i in pe["imports"] if any(tok in i.upper() for tok in ("VCRUNTIME", "MSVCP", "UCRTBASE"))]
     assert not bad_crt, f"Unexpected dynamic CRT imports: {bad_crt}"
 
-    # 2. Run stock test_yokai_morph.exe (132/132 live v3.0.1.0 text.bin AOBs + unit + v2 bilingual/toggles + ABI smoke)
+    # 2. Run stock test_yokai_morph.exe (132/132 live v3.0.2.0 text.bin AOBs + unit + v2 bilingual/toggles + ABI smoke)
     stock_out = run_step(
-        "Stock test_yokai_morph.exe (132/132 live v3.0.1.0 text.bin AOBs + unit + v2 bilingual/toggles + ABI smoke)",
+        "Stock test_yokai_morph.exe (132/132 live v3.0.2.0 text.bin AOBs + unit + v2 bilingual/toggles + ABI smoke)",
         [OUT_DIR / "test_yokai_morph.exe"],
         OUT_DIR, env, TEST_OUT / "stock_test_yokai_morph.log",
     )
@@ -166,7 +166,7 @@ def main():
         if "SUMMARY:" in ln or "[Test Suite" in ln:
             print("  " + ln.strip(), flush=True)
 
-    # 3. Compile & run test_joint.cpp (style99 + living99 v3.0.1.0 snapshot + 34 byte-flip negatives + v2 toggle checks)
+    # 3. Compile & run test_joint.cpp (style99 + living99 v3.0.2.0 snapshot + 34 byte-flip negatives + v2 toggle checks)
     cl = shutil.which("cl.exe", path=env["PATH"])
     joint_dir = TEST_OUT / "joint"
     joint_dir.mkdir(parents=True, exist_ok=True)
@@ -188,7 +188,7 @@ def main():
         joint_dir, env, TEST_OUT / "test_joint-build.log",
     )
     joint_out = run_step(
-        "Run test_joint.exe (style99 + living99 v3.0.1.0 layout, callbacks & v2 toggles)",
+        "Run test_joint.exe (style99 + living99 v3.0.2.0 layout, callbacks & v2 toggles)",
         [joint_exe],
         joint_dir, env, TEST_OUT / "test_joint.log",
     )
@@ -223,8 +223,8 @@ def main():
         "plugin": "YokaiMorphRevival.dll",
         "plugin_version": "4.1.1",
         "release_series": "v2.0.0-beta1",
-        "target_game_version": "3.0.1.0",
-        "target_image_size": "0x0567A000",
+        "target_game_version": "3.0.2.0",
+        "target_image_size": "0x0567B000",
         "v2_features": {
             "bilingual_language_key": "[General] Language = auto|zh|en",
             "runtime_toggles": {
@@ -259,7 +259,7 @@ def main():
         "matrix_suites": matrix_summary["suites"],
     }
     (ROOT / "build_receipt.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
-    print(f"\n[DONE] YokaiMorphRevival.dll v3.0.1.0 (v2.0.0-beta1) SHA-256 = {dll_sha} ({receipt['dll_size_bytes']} B)", flush=True)
+    print(f"\n[DONE] YokaiMorphRevival.dll v3.0.2.0 (v2.0.0-beta1) SHA-256 = {dll_sha} ({receipt['dll_size_bytes']} B)", flush=True)
 
 
 if __name__ == "__main__":

@@ -17,10 +17,10 @@
 
 namespace uss {
 
-// Verified Nioh 3 Steam v3.0.1.0 constants (DLC2_v301/runtime_code)
+// Verified Nioh 3 Steam v3.0.2.0 constants (DLC2_v301/runtime_code)
 inline constexpr uint16_t kExpectedGameMajor = 3;
 inline constexpr uint16_t kExpectedGameMinor = 0;
-inline constexpr uint16_t kExpectedGamePatch = 1;
+inline constexpr uint16_t kExpectedGamePatch = 2;
 inline constexpr uint16_t kExpectedGameBuild = 0;
 
 inline constexpr uint32_t kExpectedSite1Rva = 0x005F72BAu;
@@ -28,7 +28,7 @@ inline constexpr uint32_t kExpectedSite2Rva = 0x003D99BDu;
 inline constexpr uint32_t kSite1AobOffset   = 12u;
 inline constexpr uint32_t kSite2AobOffset   = 12u;
 
-// Unique 28-byte AOB signatures in Nioh3.exe v3.0.1.0 .text (count == 1)
+// Unique 28-byte AOB signatures in Nioh3.exe v3.0.2.0 .text (count == 1)
 // Site 1 (+12 -> 0x005F72BA): ActionFSM::StartOrChainAction post-CheckSec3Rule
 inline constexpr std::array<uint8_t, 28> kSite1Aob = {
     0x49, 0x8B, 0xD6, 0x48, 0x8B, 0xCF, 0xFF, 0x90,
@@ -45,8 +45,8 @@ inline constexpr std::array<uint8_t, 28> kSite2Aob = {
     0x15, 0x01, 0x00, 0x00,
 };
 
-// Verified v3.0.1.0 RVAs
-inline constexpr uint32_t kRvaPlayerActionFsmVtable    = 0x03C0ECB8u;
+// Verified v3.0.2.0 RVAs
+inline constexpr uint32_t kRvaPlayerActionFsmVtable    = 0x03C0FCB8u;
 inline constexpr uint32_t kRvaIsSkillEquipped          = 0x0020F3ECu;
 inline constexpr uint32_t kRvaCheckSec3Rule            = 0x006FC67Cu;
 inline constexpr uint32_t kRvaGetParentActor           = 0x004EE000u;
@@ -55,9 +55,9 @@ inline constexpr uint32_t kRvaWeaponTypeToSkillWepId   = 0x0031ACF8u;
 inline constexpr uint32_t kRvaStanceToSkillStanceIdx   = 0x0031ADD4u;
 inline constexpr uint32_t kRvaGetEquippedSkillFromBuf  = 0x0031AE68u;
 inline constexpr uint32_t kRvaGetSkillData294          = 0x00319E84u;
-inline constexpr uint32_t kRvaSkillProfile             = 0x04EB40D0u;
+inline constexpr uint32_t kRvaSkillProfile             = 0x04EB50D0u;
 inline constexpr uint32_t kRvaIsSkillLearned           = 0x0031A018u;
-inline constexpr uint32_t kRvaResManager               = 0x048EB620u;
+inline constexpr uint32_t kRvaResManager               = 0x048EC640u;
 
 struct ModuleSectionInfo {
     uintptr_t module_base = 0;

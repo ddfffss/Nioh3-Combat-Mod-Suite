@@ -111,7 +111,7 @@ bool StyleActorOccupied() noexcept {
 }
 void OnEa1Reason(SafetyHookContext& c) {
     if (!g_config.enable_style_meter || !g_style_ready.load(std::memory_order_acquire)) return;
-    const auto base=g_style_session_slot-0x4A3BB80;
+    const auto base=g_style_session_slot-0x4A3CB80;
     g_style.Ea1(c1style::native::Ea1Reason(base,c.rsp,c.rdi,c.r10,static_cast<std::uint32_t>(c.r11))?c.rdi:0);
 }
 std::uint64_t StyleOwnedSoul(std::uintptr_t player,std::uintptr_t child) noexcept {
@@ -1076,7 +1076,7 @@ extern "C" __declspec(dllexport) bool nioh3_plugin_initialize(const Nioh3PluginI
 #if YMR_LIVING99_OBSERVE
         if (want_living99) {
             if (c1living::MatchesBuild(mod.module_base,mod.image_size)) {
-                g_living99.Bind(mod.module_base+0x4A3BB80u);
+                g_living99.Bind(mod.module_base+0x4A3CB80u);
                 LogLine("[99 P1] observe=1 rules=0 game_writes=0 input=1:AE,2:14");
             } else {
                 LogLine("[99 P1] observe=0 rules=0 layout_mismatch");
@@ -1283,7 +1283,7 @@ extern "C" __declspec(dllexport) bool nioh3_plugin_initialize(const Nioh3PluginI
             if (g_before_hp && g_after_hp)
                 InstallOptionalMidHook(g_ea1_reason,resolved.module_base+0x682896,&OnEa1Reason,"StyleP1_EA1Cause");
             if (g_before_hp && g_after_hp && g_ea1_reason) {
-                g_style_session_slot=resolved.module_base+0x4A3BB80;
+                g_style_session_slot=resolved.module_base+0x4A3CB80;
                 g_style_ready.store(true,std::memory_order_release);
                 LogLine("[STYLE P1] EA1 witness, observation only, no action or cost writes");
 #if YMR_LIVING99_OBSERVE && YMR_LIVING99_SHADOW

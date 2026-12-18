@@ -1,5 +1,5 @@
 #Requires -Version 5.1
-# Automated Windows PowerShell 5.1 STA verification for Nioh3_ModSuite_v2.0.0-beta1 GUI & Core
+# Automated Windows PowerShell 5.1 STA verification for Nioh3_ModSuite_v2.0.0-beta2 GUI & Core
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
@@ -323,14 +323,14 @@ SpecialFlag=hello_world
     }
     Assert-True ($astCollisions.Count -eq 0) ('PowerShell AST reserved/automatic variable collisions found: ' + ($astCollisions -join '; '))
 
-    # Test unzip-inside-game-dir auto-detection (e.g. <Nioh3>\Nioh3_ModSuite_v2.0.0-beta1-LocalOnly\)
-    $nestedPkg = Join-Path $mockGame 'Nioh3_ModSuite_v2.0.0-beta1-LocalOnly'
+    # Test unzip-inside-game-dir auto-detection (e.g. <Nioh3>\Nioh3_ModSuite_v2.0.0-beta2-LocalOnly\)
+    $nestedPkg = Join-Path $mockGame 'Nioh3_ModSuite_v2.0.0-beta2-LocalOnly'
     [System.IO.Directory]::CreateDirectory($nestedPkg) | Out-Null
     $detectedParent = Find-Nioh3GameDirectory -PackageRoot $nestedPkg
     Assert-True ($detectedParent -ieq $mockGame) "Find-Nioh3GameDirectory detects parent game dir when unzipped inside Nioh3 (got=$detectedParent)"
 
     # Test Format-Nioh3ComposerError (friendly ZH/EN guidance, NO raw JSON dump, Steam verify offer)
-    $rawUnrec = 'Composer apply failed (exit 13): {"ok":false,"error_code":"ERR_UNRECOGNIZED_BASELINE","error":"Current game files do not match clean v3.0.1.0 vanilla.","mismatched_files":["archive/archive_01.bin","archive/archive_03.bin"]}'
+    $rawUnrec = 'Composer apply failed (exit 13): {"ok":false,"error_code":"ERR_UNRECOGNIZED_BASELINE","error":"Current game files do not match clean v3.0.2.0 vanilla.","mismatched_files":["archive/archive_01.bin","archive/archive_03.bin"]}'
     $fmtZh = Format-Nioh3ComposerError -ErrorMessage $rawUnrec -ExitCode 13 -I18n $zh
     Assert-True ($fmtZh.ErrorCode -eq 'ERR_UNRECOGNIZED_BASELINE') 'Format-Nioh3ComposerError extracts ERR_UNRECOGNIZED_BASELINE'
     Assert-True ($fmtZh.OfferSteamVerify -eq $true -and $fmtZh.SteamValidateUrl -eq 'steam://validate/3681010') 'ERR_UNRECOGNIZED_BASELINE offers steam://validate/3681010'
@@ -346,13 +346,13 @@ SpecialFlag=hello_world
     $fmtAct = Format-Nioh3ComposerError -ErrorMessage '{"error_code":"ERR_ACTION01_VALIDATION_FAILED","error":"u0e overflow"}' -ExitCode 20 -I18n $zh
     Assert-True ($fmtAct.ErrorCode -eq 'ERR_ACTION01_VALIDATION_FAILED' -and -not $fmtAct.Body.Contains('{')) 'ERR_ACTION01_VALIDATION_FAILED formatted cleanly'
 
-    # Test legacy v1.0.0-rc2 detection (archive_backup_v2.02_vanilla present, archive_backup_v3.01_vanilla absent)
+    # Test legacy v1.0.0-rc2 detection (archive_backup_v2.02_vanilla present, archive_backup_v3.02_vanilla absent)
     $repBeforeRc2 = Get-Nioh3InspectionReport -GameDir $mockGame -PackageRoot $GuiRoot
     Assert-True ($repBeforeRc2.legacy_rc2_detected -eq $false) 'legacy_rc2_detected false without v2.02 backup dir'
     $legacyDir = Join-Path $mockGame 'archive_backup_v2.02_vanilla'
     [System.IO.Directory]::CreateDirectory($legacyDir) | Out-Null
     $repWithRc2 = Get-Nioh3InspectionReport -GameDir $mockGame -PackageRoot $GuiRoot
-    Assert-True ($repWithRc2.legacy_rc2_detected -eq $true) 'legacy_rc2_detected true when archive_backup_v2.02_vanilla exists without v3.01 backup'
+    Assert-True ($repWithRc2.legacy_rc2_detected -eq $true) 'legacy_rc2_detected true when archive_backup_v2.02_vanilla exists without v3.02 backup'
 
     Write-Host '[9/9] Running REAL end-to-end WPF GUI startup & interactive smoke test (-GuiSmokeTest)...'
     $settingsPath = Join-Path $GuiRoot 'manager_settings.json'

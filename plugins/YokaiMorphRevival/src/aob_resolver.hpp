@@ -11,31 +11,31 @@
 
 namespace yokai {
 
-// Verified Nioh 3 Steam v3.0.1.0 constants
+// Verified Nioh 3 Steam v3.0.2.0 constants
 inline constexpr uint16_t kExpectedGameMajor = 3;
 inline constexpr uint16_t kExpectedGameMinor = 0;
-inline constexpr uint16_t kExpectedGamePatch = 1;
+inline constexpr uint16_t kExpectedGamePatch = 2;
 inline constexpr uint16_t kExpectedGameBuild = 0;
 
-// Verified Nioh 3 Steam v3.0.1.0 global singleton & epilogue RVAs
-inline constexpr uint32_t kRvaInputManager            = 0x04EC7790u;
-inline constexpr uint32_t kRvaMouseManager            = 0x04F3E398u;
-inline constexpr uint32_t kRvaResManager              = 0x048EB620u;
-inline constexpr uint32_t kRvaEffectManager           = 0x048EB628u;
-inline constexpr uint32_t kRvaPhysicsWorld            = 0x048EB640u;
-inline constexpr uint32_t kRvaStageMgr                = 0x048EB648u;
-inline constexpr uint32_t kRvaCollisionWorld          = 0x048F8A08u;
-inline constexpr uint32_t kRvaSaveController          = 0x048F9F40u;
-inline constexpr uint32_t kRvaUIManager               = 0x048F9F90u;
-inline constexpr uint32_t kRvaHitManager              = 0x04EA7B50u;
-inline constexpr uint32_t kRvaActorRoot               = 0x04EA7BB8u;
-inline constexpr uint32_t kRvaInventoryManager        = 0x04EB3DA0u;
-inline constexpr uint32_t kRvaSaveData                = 0x04EB40D0u;
-inline constexpr uint32_t kRvaStatsMgr                = 0x04EB40E8u;
+// Verified Nioh 3 Steam v3.0.2.0 global singleton & epilogue RVAs
+inline constexpr uint32_t kRvaInputManager            = 0x04EC8790u;
+inline constexpr uint32_t kRvaMouseManager            = 0x04F3F398u;
+inline constexpr uint32_t kRvaResManager              = 0x048EC640u;
+inline constexpr uint32_t kRvaEffectManager           = 0x048EC648u;
+inline constexpr uint32_t kRvaPhysicsWorld            = 0x048EC660u;
+inline constexpr uint32_t kRvaStageMgr                = 0x048EC668u;
+inline constexpr uint32_t kRvaCollisionWorld          = 0x048F9A18u;
+inline constexpr uint32_t kRvaSaveController          = 0x048FAF50u;
+inline constexpr uint32_t kRvaUIManager               = 0x048FAFA0u;
+inline constexpr uint32_t kRvaHitManager              = 0x04EA8B50u;
+inline constexpr uint32_t kRvaActorRoot               = 0x04EA8BB8u;
+inline constexpr uint32_t kRvaInventoryManager        = 0x04EB4DA0u;
+inline constexpr uint32_t kRvaSaveData                = 0x04EB50D0u;
+inline constexpr uint32_t kRvaStatsMgr                = 0x04EB50E8u;
 inline constexpr uint32_t kRvaEnemyIterNext           = 0x00551B08u;
 inline constexpr uint32_t kRvaEffectMgrStop           = 0x0057E9F4u;
 inline constexpr uint32_t kRvaEffectMgrSpawnInternal  = 0x00660E00u;
-inline constexpr uint32_t kRvaHitAcceptRejectEpilogue = 0x0121CECEu;
+inline constexpr uint32_t kRvaHitAcceptRejectEpilogue = 0x0121E14Eu;
 
 struct ModuleSectionInfo {
     uintptr_t module_base = 0;

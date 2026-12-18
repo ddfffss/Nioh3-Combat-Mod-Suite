@@ -9,7 +9,7 @@
 #include <cstdint>
 #include <cstring>
 
-// Nioh 3 v3.0.1.0. No save writer, item grant, menu shortcut or synthetic input.
+// Nioh 3 v3.0.2.0. No save writer, item grant, menu shortcut or synthetic input.
 // Only active for the paired one-point staff table. A missing adapter leaves
 // +20 without either style bit so neither 9-element UI array can overrun.
 namespace uss::staff_ui {
@@ -90,7 +90,7 @@ inline void SearchCustomRdiR9(Ctx& c)  {if (custom.Match(c.rdi) && c.r9==9)c.r9=
 inline void SearchCustomRsiR9(Ctx& c)  {if (custom.Match(c.rsi) && c.r9==9)c.r9=10;}
 inline void SearchLearn(Ctx& c) {if (learning.Match(c.rdi) && c.r9==9)c.r9=10;}
 inline void ReadLearn(Ctx& c) {
-    if (learning.Match(c.rdi) && c.rcx==27) {c.rcx=learning.tabs.back().group;c.rip=base+0x02123AA9;}
+    if (learning.Match(c.rdi) && c.rcx==27) {c.rcx=learning.tabs.back().group;c.rip=base+0x02124FD5;}
 }
 template<U32 next> inline void ReadGroupRdi(Ctx& c) {
     if (custom.Match(c.rdi) && c.rcx==27) {c.rdx=custom.tabs.back().group;c.rip=base+next;}
@@ -99,19 +99,19 @@ template<U32 next> inline void ReadGroupRsi(Ctx& c) {
     if (custom.Match(c.rsi) && c.rcx==27) {c.rdx=custom.tabs.back().group;c.rip=base+next;}
 }
 inline void CurrentGroup(Ctx& c) {
-    if (custom.Match(c.rdi) && c.rcx==27) {c.rcx=custom.tabs.back().group;c.rip=base+0x020D79DE;}
+    if (custom.Match(c.rdi) && c.rcx==27) {c.rcx=custom.tabs.back().group;c.rip=base+0x020D8EEA;}
 }
 inline void CurrentTab(Ctx& c) {
     if (custom.Match(c.rbx) && c.rdx==27) {
         std::memcpy(&c.xmm0,&custom.tabs.back(),16);
-        c.rip=base+0x021C0DB4;
+        c.rip=base+0x021C22E0;
     }
 }
 // At these three sites only JE consumes the result. LEA, if present, must still run.
 // v3.0.1.0: all three sites hold menu in RDI; compared values are R15 (EG1), R13 (EG2), RDX (EG3).
 template<U32 next> inline void EqualGroup(Ctx& c) {
     if (!custom.Match(c.rdi) || c.rcx!=27) return;
-    const auto value=static_cast<U32>(next==0x02121EFB?c.rdx:(next==0x020D153C?c.r15:c.r13));
+    const auto value=static_cast<U32>(next==0x02123427?c.rdx:(next==0x020D2A48?c.r15:c.r13));
     constexpr Word zf=Word{1}<<6;
     c.rflags=(c.rflags&~zf) | (value==custom.tabs.back().group?zf:0);
     c.rip=base+next;
@@ -168,7 +168,7 @@ inline void Enumerate(Ctx& c) {
 // own normal RET. A non-match always follows the unmodified path.
 inline void Form(Ctx& c) {
     if (ready && static_cast<U32>(c.rcx)==Group) {
-        c.rax=FormKey; c.rip=base+0x0121A0B5;
+        c.rax=FormKey; c.rip=base+0x0121B335;
         Once(3,"F174 form lookup reached");
     }
 }
@@ -180,27 +180,27 @@ inline void WeaponOwner(Ctx& c) {
 }
 inline void MenuOwner(Ctx& c) {
     if (ready && static_cast<U32>(c.rdx)==Group && static_cast<U32>(c.rcx)==0) {
-        c.rax=Owner; c.rip=base+0x020DB9B3;
+        c.rax=Owner; c.rip=base+0x020DCEBF;
         Once(5,"custom F174 owner 16");
     }
 }
 inline void LearnOwner(Ctx& c) {
     if (ready && static_cast<U32>(c.rcx)==Group) {
-        c.rax=Owner; c.rip=base+0x020EC6F8;
+        c.rax=Owner; c.rip=base+0x020EDC04;
         Once(6,"learn F174 owner 16");
     }
 }
 inline void FromOwner(Ctx& c) {
-    if (ready && static_cast<U32>(c.rdx)==Owner) {c.rax=Group;c.rip=base+0x01184810;}
+    if (ready && static_cast<U32>(c.rdx)==Owner) {c.rax=Group;c.rip=base+0x01184EF0;}
 }
 inline void TreeOf(Ctx& c) {
     if (ready && static_cast<U32>(c.rcx)==Group) {
-        c.rax=Tree; c.rip=base+0x020ED5CC;
+        c.rax=Tree; c.rip=base+0x020EEAD8;
         Once(7,"learn F174 tree F17E");
     }
 }
 inline void GroupOf(Ctx& c) {
-    if (ready && static_cast<U32>(c.rcx)==Tree) {c.rax=Group;c.rip=base+0x020E9889;}
+    if (ready && static_cast<U32>(c.rcx)==Tree) {c.rax=Group;c.rip=base+0x020EAD95;}
 }
 inline void Samurai(Ctx& c) {
     if (ready && static_cast<U32>(c.rcx)==Owner) {c.rax=1;c.rip=base+0x00683400;}
@@ -208,7 +208,7 @@ inline void Samurai(Ctx& c) {
 inline void StyleResetMember(Ctx& c) {
     // Inside the existing, user-initiated Samurai reset only. The native loop
     // ranges over 23 owners but the original inline mask stops at owner 14.
-    if (ready && static_cast<U32>(c.rsi)==0 && static_cast<U32>(c.rbx)==Owner) c.rip=base+0x0104CEEF;
+    if (ready && static_cast<U32>(c.rsi)==0 && static_cast<U32>(c.rbx)==Owner) c.rip=base+0x0104D5CF;
 }
 inline void Icon(Ctx& c) {
     if (ready && static_cast<U32>(c.rcx)==Group)c.rcx=Ninja;
@@ -225,7 +225,7 @@ inline void TreeIcon(Ctx& c) {
 // leaving the 30 MiB preload pool and all other controllers untouched.
 inline void StaffPreload(Ctx& c) {
     if (!ready || c.rdx!=0x600000000ull+FormKey || !c.r8) return;
-    const auto service=*reinterpret_cast<const Word*>(base+0x04E36620);
+    const auto service=*reinterpret_cast<const Word*>(base+0x04E37620);
     if (!service) return;
     const auto common=*reinterpret_cast<const Word*>(service+0x3F96A0);
     const auto dedicated=*reinterpret_cast<const Word*>(service+0x3F96A8);
@@ -243,23 +243,23 @@ inline void OverviewAttach(Ctx& c) {
     // At the comparison after each attachment, RSI points at the next
     // element. The extra pass supplies its own index, never reading [18].
     if (!ready) return;
-    const auto end = base + 0x03C93428;
+    const auto end = base + 0x03C94428;
     if (c.rsi == end) {
         c.r8 = OverviewCentre;
-        c.rip = base + 0x021240E3;
+        c.rip = base + 0x0212560F;
     } else if (c.rsi == end + 4) {
-        c.rip = base + 0x021240FB;
+        c.rip = base + 0x02125627;
     }
 }
 inline void OverviewArrow(Ctx& c) {
-    if (ready && c.rdi == OriginalCount) c.rip = base + 0x021240FB;
+    if (ready && c.rdi == OriginalCount) c.rip = base + 0x02125627;
 }
 inline void OverviewSetup(Ctx& c) {
     if (ready && c.r15 == OriginalCount && !c.rdi) ++c.r15;
 }
 inline void OverviewAppend(Ctx& c) {
     if (ready && c.r13 == OriginalCount && c.rsi == OriginalCount)
-        c.rip = base + 0x02181FB1;
+        c.rip = base + 0x021834DD;
     // R12 is the 48-byte entry vector at self+3F0. Read after push_back.
     if (ready && logger && c.r13 == OriginalCount+1 && c.rsi == c.r13 &&
         !(seen.fetch_or(1u<<20)&(1u<<20))) {
@@ -291,7 +291,7 @@ inline void OverviewTree(Ctx& c) {
 inline void OverviewPosition(Ctx& c) {
     if (ready && c.r13 == OriginalCount && c.r15 == Tree) {
         c.rax = OverviewCentre;
-        c.rip = base + 0x0218203C;
+        c.rip = base + 0x02183568;
         Once(11,"overview F17E requested at centre (19th category)");
     }
 }
@@ -304,11 +304,11 @@ inline void OverviewCategory(Ctx& c) {
 inline void OverviewRefresh(Ctx& c) {
     if (ready && c.r14 == OriginalCount && c.rdi == OriginalCount) {
         c.rax = Tree;
-        c.rip = base + 0x0211530F;
+        c.rip = base + 0x0211683B;
     }
 }
 inline void OverviewHit(Ctx& c) {
-    if (ready && c.rbx == OriginalCount) c.rip = base + 0x020E860B;
+    if (ready && c.rbx == OriginalCount) c.rip = base + 0x020E9B17;
     // After the first cursor miss on row 19, RAX still points to the
     // resolved category node's world position. 35A244 returns W=0 on failure.
     if (ready && logger && c.rbx==OriginalCount+1 && !(seen.load()&(1u<<22)) &&
@@ -332,7 +332,7 @@ inline void OverviewHighlightSelected(Ctx& c) {
     if (ready && c.rdx == 0) {
         c.rsi = OriginalCount + 1;
         c.rdi = 1;
-        c.rip = base + 0x021A652C;
+        c.rip = base + 0x021A7A58;
         if (logger && !(seen.load()&(1u<<23))) {
             U32 selected;
             std::memcpy(&selected,reinterpret_cast<const void*>(c.rbx+0x3C0),sizeof selected);
@@ -347,13 +347,13 @@ inline void OverviewConfirm(Ctx& c) {
 #include "staff_sites.inc"
 inline std::array<SafetyHookMid,std::size(sites)> hooks{};
 inline bool Layout(const ModuleSectionInfo& mod) {
-    if (!mod.valid || mod.image_size!=0x567A000 || !mod.module_base || mod.text_rva!=0x1000) return false;
+    if (!mod.valid || mod.image_size!=0x567B000 || !mod.module_base || mod.text_rva!=0x1000) return false;
     for (const auto& point:sites) {
         if (point.offset<mod.text_rva || point.offset+point.expected.size()>mod.text_rva+mod.text_size ||
             std::memcmp(reinterpret_cast<const void*>(mod.module_base+point.offset),
                         point.expected.data(),point.expected.size())) return false;
     }
-    for (U32 rva:{0x0121A0B5,0x0031AD0D,0x020DB9B3,0x020EC6F8,0x01184810,0x020ED5CC,0x020E9889,0x00683400}) {
+    for (U32 rva:{0x0121B335,0x0031AD0D,0x020DCEBF,0x020EDC04,0x01184EF0,0x020EEAD8,0x020EAD95,0x00683400}) {
         if (rva>=mod.text_rva+mod.text_size || *reinterpret_cast<const unsigned char*>(mod.module_base+rva)!=0xC3) return false;
     }
     return true;

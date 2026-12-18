@@ -187,7 +187,7 @@ try {
     $mockGame = Join-Path $Sandbox 'mock_game'
     Assert-True ([System.IO.Path]::GetFullPath($mockGame) -ine $LiveGame) 'Sandbox collided with live game dir!'
     $baselineDir = Join-Path $Dlc2Root 'baseline'
-    $baselineMf = ([System.IO.File]::ReadAllText((Join-Path $baselineDir 'v301_manifest.json'), [System.Text.Encoding]::UTF8)) | ConvertFrom-Json
+    $baselineMf = ([System.IO.File]::ReadAllText((Join-Path $baselineDir 'v302_manifest.json'), [System.Text.Encoding]::UTF8)) | ConvertFrom-Json
     foreach ($bf in @($baselineMf.files)) {
         $src = Join-Path $baselineDir ($bf.backup_rel_path -replace '/', '\')
         $dst = Join-Path $mockGame ($bf.rel_path -replace '/', '\')
@@ -438,11 +438,11 @@ try {
         '--prereq-dir', $prereqDir, '--vanilla-fdata-dir', $VanillaFdataDir, '--allow-missing-loose'
     )
     Assert-True ($rUpg.ExitCode -eq 0 -and $null -ne $rUpg.Json -and $rUpg.Json.ok) "RC2 upgrade apply failed: $($rUpg.Stdout) $($rUpg.Stderr)"
-    Assert-True ([System.IO.File]::Exists((Join-Path $rc2Game 'archive_backup_v3.01_vanilla\vanilla_backup_manifest.json'))) 'v3.01 vanilla backup not created on RC2 upgrade!'
+    Assert-True ([System.IO.File]::Exists((Join-Path $rc2Game 'archive_backup_v3.02_vanilla\vanilla_backup_manifest.json'))) 'v3.02 vanilla backup not created on RC2 upgrade!'
     Assert-True (-not [System.IO.File]::Exists((Join-Path $rc2Game 'mods\YokaiMorph_V4_N2Port\0x14EF2B85.g1a'))) 'Retired RC2 0x14EF2B85.g1a was NOT removed during RC2 upgrade!'
-    Assert-True ((Get-Sha256Upper (Join-Path $rc2Game 'mods\ModSuite_KiPulseSound\0x8627BCDF.srsa')) -eq '8E56435C965F821A87A7379C6766FC5C3826729BE6DE9C3E6CA8E70B9834F2CA') 'Stale RC2 KiPulseSound was NOT upgraded to v3.0.1.0!'
-    Assert-True ((Get-Sha256Upper (Join-Path $rc2Game 'plugins\YokaiMorphRevival.dll')) -eq '697F04517015A7EA0FE4F97EADF2467AAD42D66B3F84B79EBAD7CA109D7B2FB9') 'YMR DLL not upgraded!'
-    Assert-True ((Get-Sha256Upper (Join-Path $rc2Game 'plugins\UnrestrictedSkillSlots.dll')) -eq 'B4A0E6F13B0088D8B745A9885BD3133DA60E9B7E2B2BA80C84313468B5134C2D') 'USS DLL not upgraded!'
+    Assert-True ((Get-Sha256Upper (Join-Path $rc2Game 'mods\ModSuite_KiPulseSound\0x8627BCDF.srsa')) -eq '8E56435C965F821A87A7379C6766FC5C3826729BE6DE9C3E6CA8E70B9834F2CA') 'Stale RC2 KiPulseSound was NOT upgraded to v3.0.2.0!'
+    Assert-True ((Get-Sha256Upper (Join-Path $rc2Game 'plugins\YokaiMorphRevival.dll')) -eq 'BD4C4333148740AAD929496C7B0B9BF622743F9A086C6965A468A6EE1785E78D') 'YMR DLL not upgraded!'
+    Assert-True ((Get-Sha256Upper (Join-Path $rc2Game 'plugins\UnrestrictedSkillSlots.dll')) -eq '4ED4987AFE3B43E7E05F03EE7EE3424E9544DF9446A421C25A7BC4C7E826A0B8') 'USS DLL not upgraded!'
     Assert-True (([System.IO.File]::ReadAllText($rc2LoadoutPath)) -ceq $rc2LoadoutText) 'RC2 loadout.json altered during upgrade!'
     $rc2IniAfter = [System.IO.File]::ReadAllText($rc2IniPath, [System.Text.Encoding]::UTF8)
     Assert-True ($rc2IniAfter -match '(?m)^\s*KbmSlot1Key\s*=\s*Q\b') 'RC2 custom KbmSlot1Key=Q lost during upgrade!'

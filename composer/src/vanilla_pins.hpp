@@ -11,12 +11,13 @@ struct VanillaFilePin {
     const char* sha256;
 };
 
-constexpr const char* kTargetGameVersion = "3.0.1.0";
+constexpr const char* kTargetGameVersion = "3.0.2.0";
 constexpr const char* kNioh3ExeSha256 =
-    "C1FF753823564C55EFF9C5615737488EC62873B7BEEA64414E8E4A89508E2890";
-constexpr uint64_t kNioh3ExeSize = 81244128ull;
+    "1756A19A31BAD186C96E5E2FBEFD4513AEAAA83A428CCA127B1E742ADA4C19F2";
+constexpr uint64_t kNioh3ExeSize = 81250784ull;
 
-constexpr const char* kBackupDirName = "archive_backup_v3.01_vanilla";
+constexpr const char* kBackupDirName = "archive_backup_v3.02_vanilla";
+constexpr const char* kLegacyV301BackupDirName = "archive_backup_v3.01_vanilla";
 constexpr const char* kStateFileName = "nioh3_mod_manager_state.json";
 
 constexpr std::array<VanillaFilePin, 20> kVanillaPinsV301 = {{
@@ -26,7 +27,7 @@ constexpr std::array<VanillaFilePin, 20> kVanillaPinsV301 = {{
     {"archive/archive_02.bin",   266989568ull, "E77B787C52C7D5083D09605A3230F60076D31D2EFD837E885617393037763ADE"},
     {"archive/load_inf_02.bin",  15748ull,     "FCC8CCAD3992D71A73EDA0B87F8B0DE83F70897A5D9AF13E1F72121A3D87188F"},
     {"archive/lfm_order_02.bin", 103696ull,    "7EC602DC716559D97443F1396A13EC4ED99685C9291EEA3E9AFEC33F8D49ACF4"},
-    {"archive/archive_03.bin",   8413184ull,   "9BF51C6B28914491A029CF5660E9F17EDD9EF33C5DF68C7DCD0F60A8F1D51800"},
+    {"archive/archive_03.bin",   8413184ull,   "89088A05A18AF9E92FA912DFDB84DB83B3BC35868A47268B44403C5ADDC2E411"},
     {"archive/load_inf_03.bin",  18412ull,     "69CDE8EE240BEC3B0E98D610F0822818DE65765ED2186CE06116447E75141CF8"},
     {"archive/lfm_order_03.bin", 121234ull,    "DDBEAEDA1B566D751A3745BAD1A25CE82D339AB8B8469B43300F22FE05A0731C"},
     {"archive/archive_06.bin",   15892480ull,  "5C4CCDE869FADA83E9936D58918D9272914AD02AC7D09467E38B718E5959A53C"},

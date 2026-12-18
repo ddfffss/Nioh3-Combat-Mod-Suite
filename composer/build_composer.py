@@ -168,7 +168,7 @@ def main() -> int:
 
     receipt = {
         "binary": EXE_NAME,
-        "target_game_version": "3.0.1.0",
+        "target_game_version": "3.0.2.0",
         "built_at_utc": datetime.now(timezone.utc).isoformat(),
         "compiler_flags": "/std:c++17 /EHsc /O2 /MT /W4 /WX /Brepro /utf-8",
         "brepro_double_build_identical": True,

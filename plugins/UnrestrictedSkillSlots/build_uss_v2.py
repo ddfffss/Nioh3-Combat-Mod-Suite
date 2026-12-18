@@ -22,8 +22,8 @@ PROJECT = HERE / "project"
 TOOLCHAIN_PROBE = HERE / "toolchain-probe.cmake"
 GEN_TABLES_PY = HERE / "scripts" / "gen_v2_tables.py"
 
-TEXT_BIN = ROOT / r"DLC2_v301\runtime_code\text.bin"
-RDATA_BIN = ROOT / r"DLC2_v301\runtime_code\rdata.bin"
+TEXT_BIN = ROOT / r"DLC2_v301\runtime_code_v302\text.bin"
+RDATA_BIN = ROOT / r"DLC2_v301\runtime_code_v302\rdata.bin"
 VANILLA_ARCH_DIR = ROOT / r"DLC2_v301\baseline\v301_vanilla\archive"
 PAIRING_V2_JSON = ROOT / r"DLC2_v301\build\arch_03_08_17_v2\uss_v2_pairing.json"
 GATE_FIXTURE_570 = HERE / "01-570-gates.bin"
@@ -460,10 +460,10 @@ def main() -> None:
 
     receipt = {
         "schema_version": "2.0.0",
-        "game_version": "3.0.1.0",
+        "game_version": "3.0.2.0",
         "plugin": "UnrestrictedSkillSlots.dll",
         "plugin_version": "3.2.0",
-        "image_size": "0x567A000",
+        "image_size": "0x567B000",
         "text_bin_sha256": sha256_file(TEXT_BIN),
         "rdata_bin_sha256": sha256_file(RDATA_BIN),
         "pairing_v2_json_sha256": sha256_file(PAIRING_V2_JSON),

@@ -135,13 +135,13 @@ inline int NetworkMode(Id slot) noexcept {
     } __except(EXCEPTION_EXECUTE_HANDLER) { return -1; }
 }
 inline bool MatchesBuild(Id base,std::uint32_t image_size) noexcept {
-    if (!base || image_size!=0x567a000u) return false;
+    if (!base || image_size!=0x567b000u) return false;
     __try {
         return std::memcmp(reinterpret_cast<const void*>(base+0xa0e003),
             "\x66\x41\x0f\x6e\x89\x60\x01\x00\x00\xf3\x41\x0f\x10\x81\x5c\x01\x00\x00",18)==0 &&
-            std::memcmp(reinterpret_cast<const void*>(base+0x262b109),"\x8a\x80\x88\x01\x00\x00\xd0\xe8\x24\x01",10)==0 &&
-            std::memcmp(reinterpret_cast<const void*>(base+0x322484),"\x48\x8b\x05\xf5\x96\x71\x04",7)==0 &&
-            std::memcmp(reinterpret_cast<const void*>(base+0x32be50),"\x48\x8b\x05\x29\xfd\x70\x04",7)==0;
+            std::memcmp(reinterpret_cast<const void*>(base+0x262c6a1),"\x8a\x80\x88\x01\x00\x00\xd0\xe8\x24\x01",10)==0 &&
+            std::memcmp(reinterpret_cast<const void*>(base+0x322484),"\x48\x8b\x05\xf5\xa6\x71\x04",7)==0 &&
+            std::memcmp(reinterpret_cast<const void*>(base+0x32be50),"\x48\x8b\x05\x29\x0d\x71\x04",7)==0;
     } __except(EXCEPTION_EXECUTE_HANDLER) { return false; }
 }
 inline Id LinkedGrabber(Id attacker_fsm, Id target) noexcept {

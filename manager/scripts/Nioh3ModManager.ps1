@@ -1605,7 +1605,7 @@ if (-not [string]::IsNullOrWhiteSpace($startupGameDir)) {
 Set-UiFeatures -Features (Get-Nioh3PresetFeatures -PresetId 'recommended')
 Apply-GuiLanguage -Locale $script:CurrentLocale
 Invoke-RefreshInspection -SyncFeaturesFromInstalled
-Add-ActivityLog ("Nioh 3 Mod Manager v2.0.0-beta1 ready (locale=$script:CurrentLocale).")
+Add-ActivityLog ("Nioh 3 Mod Manager v2.0.0-beta2 ready (locale=$script:CurrentLocale).")
 
 if ($GuiSmokeTest) {
     $script:SmokeTestError = ''

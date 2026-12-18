@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Automated verification suite for Nioh3_ModSuite_v2.0.0-beta1 Bilingual WPF GUI.
+"""Automated verification suite for Nioh3_ModSuite_v2.0.0-beta2 Bilingual WPF GUI.
 
 Checks:
 1. i18n/zh-CN.json and i18n/en-US.json: 100% key parity, 0 empty strings, 100% placeholder parity.
@@ -198,11 +198,11 @@ def check_bilingual_docs() -> None:
     en_doc = (GUI_ROOT / "docs" / "README_EN.md").read_text(encoding="utf-8")
     lic_doc = (GUI_ROOT / "LICENSE.md").read_text(encoding="utf-8")
 
-    for token in ("v3.0.1.0", "飞猿", "飞天剑", "原版追踪", "暮色何其深", "kassent", "CC BY-NC-SA 4.0", "nexusmods.com/nioh3/mods/90"):
+    for token in ("v3.0.2.0", "飞猿", "飞天剑", "原版追踪", "暮色何其深", "kassent", "CC BY-NC-SA 4.0", "nexusmods.com/nioh3/mods/90"):
         assert token in zh_doc, f"README_ZH.md missing required token: {token}"
-    for token in ("v3.0.1.0", "Flying Monkey", "Swallows Wing", "Vanilla High/Mid", "暮色何其深", "kassent", "CC BY-NC-SA 4.0", "nexusmods.com/nioh3/mods/90"):
+    for token in ("v3.0.2.0", "Flying Monkey", "Swallows Wing", "Vanilla High/Mid", "暮色何其深", "kassent", "CC BY-NC-SA 4.0", "nexusmods.com/nioh3/mods/90"):
         assert token in en_doc, f"README_EN.md missing required token: {token}"
-    for token in ("v3.0.1.0", "暮色何其深", "kassent", "CC BY-NC-SA 4.0", "NIOH3-Plugin-Loader", "nexusmods.com/nioh3/mods/90"):
+    for token in ("v3.0.2.0", "暮色何其深", "kassent", "CC BY-NC-SA 4.0", "NIOH3-Plugin-Loader", "nexusmods.com/nioh3/mods/90"):
         assert token in lic_doc, f"LICENSE.md missing required token: {token}"
     print("[PASS] Bilingual documentation (README_ZH.md, README_EN.md, LICENSE.md) content & attribution checks passed.")
 
@@ -232,7 +232,7 @@ def main() -> int:
     check_ini_schema_alignment()
     check_bilingual_docs()
     run_ps51_wpf_suite()
-    print("\n=== ALL GUI v2.0.0-beta1 AUTOMATED TESTS PASSED ===")
+    print("\n=== ALL GUI v2.0.0-beta2 AUTOMATED TESTS PASSED ===")
     return 0
 
 

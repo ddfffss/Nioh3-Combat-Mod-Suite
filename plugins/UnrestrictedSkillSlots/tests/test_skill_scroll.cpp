@@ -68,9 +68,9 @@ void CheckDump(const char* path) {
     std::vector<uint8_t> text(static_cast<size_t>(size));
     input.seekg(0);
     Check(static_cast<bool>(input.read(reinterpret_cast<char*>(text.data()), size)), "short read");
-    Check(CheckText(text, 0x1000), "missing or ambiguous v3.0.1.0 instruction anchors");
+    Check(CheckText(text, 0x1000), "missing or ambiguous v3.0.2.0 instruction anchors");
     Check(!CheckText(text, 0x1001), "wrong section RVA accepted");
-    text[0x021D1793 - 0x1000] ^= 1;
+    text[0x021D2CBF - 0x1000] ^= 1;
     Check(!CheckText(text, 0x1000), "changed highlight site accepted");
 }
 
@@ -85,6 +85,6 @@ int main(int argc, char** argv) {
     Check(!CheckText({}, 0), "empty section accepted");
     if (argc > 1) CheckDump(argv[1]);
     std::printf("skill_scroll OK: 13 list sizes, wrap, reopen, mouse, view lifetime%s\n",
-                argc > 1 ? ", offline v3.0.1.0 anchors" : "");
+                argc > 1 ? ", offline v3.0.2.0 anchors" : "");
     return 0;
 }

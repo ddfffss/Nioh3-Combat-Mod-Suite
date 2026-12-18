@@ -1,14 +1,14 @@
-# Nioh 3 Combat Mod Suite (`v2.0.0-beta1` · Steam DLC2 `v3.0.1.0`)
+# Nioh 3 Combat Mod Suite (`v2.0.0-beta2` · Steam DLC2 `v3.0.2.0`)
 
 [简体中文说明 (README_ZH.md)](README_ZH.md) · [AI Engineering Workflow](docs/AI_WORKFLOW.md) · [Third-Party Notices](THIRD_PARTY_NOTICES.md) · [License (CC BY-NC-SA 4.0)](LICENSE)
 
-> **Pure-source open-source repository** for the **Nioh 3 Modular Combat Mod Suite & Bilingual Manager** targeting **Steam *Nioh 3* `v3.0.1.0` (DLC2)**.
+> **Pure-source open-source repository** for the **Nioh 3 Modular Combat Mod Suite & Bilingual Manager** targeting **Steam *Nioh 3* `v3.0.2.0` (DLC2)** (with automatic 1-click backup migration from `v3.0.1.0`).
 >
 > Contains **zero** official game files, **zero** compiled binaries, and **zero** redistributed third-party closed-source loaders. All archive/package patches are composed locally on the user's legitimate Steam copy at install time by our native C++ engine (`Nioh3ModComposer.exe`).
 
 ---
 
-## 1. Feature Highlights (`v2.0.0-beta1` · Steam `v3.0.1.0`)
+## 1. Feature Highlights (`v2.0.0-beta2` · Steam `v3.0.2.0`)
 
 Every module is independently toggleable in the bilingual WPF manager (`zh-CN` / `en-US`) or headless CLI:
 

@@ -1,7 +1,7 @@
 # Nioh 3 Modular Mod Manager — User Guide
 
-- **Version**: `v2.0.0-beta1`
-- **Target Game Build**: **Nioh 3 Steam `v3.0.1.0` (DLC2)**
+- **Version**: `v2.0.0-beta2`
+- **Target Game Build**: **Nioh 3 Steam `v3.0.2.0` (DLC2)**
 - **Suite Author**: **只知道玩大蛇的废柴 (Bilibili)**
 - **License**: **CC BY-NC-SA 4.0** (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International)
 
@@ -22,7 +22,7 @@
 3. **Launch Manager**: Double-click **`Nioh3ModManager.bat`** (ASCII-safe for all Windows locales) or **`一键启动Mod管理器.bat`**.
    - Runs natively via Windows built-in `.NET Framework 4.x` WPF and the static C++17 engine `Nioh3ModComposer.exe` — **no Python, no Electron, no extra VC++ runtime required**.
    - Click the top-right **`中文 / EN`** pill to switch the entire interface instantaneously without restarting. Applying changes automatically syncs your chosen language (`Language=zh|en`) into `YokaiMorphRevival.ini` for in-game HUDs!
-4. **Choose Preset & Apply**: Confirm the auto-detected Steam `Nioh3` path shows the green **`v3.0.1.0 Verified`** badge, pick one of the 4 presets (or customize any toggle), and click **`Apply Changes`**.
+4. **Choose Preset & Apply**: Confirm the auto-detected Steam `Nioh3` path shows the green **`v3.0.2.0 Verified`** badge, pick one of the 4 presets (or customize any toggle), and click **`Apply Changes`**.
 
 ---
 
@@ -47,7 +47,7 @@
 2. **Dash Skates & Dash Attack Tracking**
    - **Dash Skates**: `FullSkates (Recommended)` / `Balanced` / `Off (Vanilla)`.
    - **Dash Attack Tracking (64 Melee Dash States)**:
-     - **`Low-Track Dash Light + Vanilla High/Mid Dash Strong (Recommended)`** (`strong_heavy`): preserves Nioh 2 low-tracking skate curves on all dash-light and Low-stance dash-strong attacks while keeping **exact Nioh 3 v3.0.1.0 vanilla tracking** on High & Mid Samurai dash-strong and Ninja dash-strong attacks for reliable lock-on follow-ups!
+     - **`Low-Track Dash Light + Vanilla High/Mid Dash Strong (Recommended)`** (`strong_heavy`): preserves Nioh 2 low-tracking skate curves on all dash-light and Low-stance dash-strong attacks while keeping **exact Nioh 3 v3.0.2.0 vanilla tracking** on High & Mid Samurai dash-strong and Ninja dash-strong attacks for reliable lock-on follow-ups!
      - **`Low Tracking All (Pure Nioh 2)`** (`low_all`): applies pure Nioh 2 low-tracking skate curves to all 64 dash attacks.
      - **`Vanilla Tracking All`** (`vanilla_all`): preserves 100% vanilla tracking across all 64 dash attacks.
      - *Note: When Dash Skates is set to `Off`, all 64 dash attacks stay 100% vanilla.*
@@ -120,12 +120,12 @@
 - **Before disabling experimental extensions**: Unequip Zantetsuken, Senshin, and Samurai Splitstaff in-game, save, and exit cleanly first.
 
 ### 6.2 Restore Pure Vanilla
-- Clicking **`Restore Vanilla`** atomically restores all 20 clean Steam `v3.0.1.0` files from `archive_backup_v3.01_vanilla\` after SHA-256 verification and removes only suite-managed plugins/mods.
+- Clicking **`Restore Vanilla`** atomically restores all 20 clean Steam `v3.0.2.0` files from `archive_backup_v3.02_vanilla\` after SHA-256 verification and removes only suite-managed plugins/mods.
 - **Strictly preserved**: `plugins\YokaiMorphRevival_loadout.json`, `plugins\YokaiMorphRevival.ini`, `plugins\UnrestrictedSkillSlots.ini`, `dinput8.dll`, `plugins\LooseFileLoader.*`, and all third-party mods.
 
 ### 6.3 Official Update Protection
-- Verified strictly for **Steam `v3.0.1.0`**. If an official patch updates `Nioh3.exe`, the header turns red (**`Update Detected — Write Locked!`**) and blocks all writes/rollbacks so old archives can never corrupt an updated game.
-- Never copy `archive_backup_v3.01_vanilla\` over a newer game version. Use Steam's **Verify Integrity of Game Files** and consult [Koei Tecmo's Official Save Data Restore Guide](https://support.koeitecmo.info/hc/en-us/articles/55718469524249--Nioh-3-Steam-How-to-restore-save-data) if needed.
+- Verified strictly for **Steam `v3.0.2.0`**. If an official patch updates `Nioh3.exe`, the header turns red (**`Update Detected — Write Locked!`**) and blocks all writes/rollbacks so old archives can never corrupt an updated game.
+- Never copy `archive_backup_v3.02_vanilla\` over a newer game version. Use Steam's **Verify Integrity of Game Files** and consult [Koei Tecmo's Official Save Data Restore Guide](https://support.koeitecmo.info/hc/en-us/articles/55718469524249--Nioh-3-Steam-How-to-restore-save-data) if needed.
 
 ---
 

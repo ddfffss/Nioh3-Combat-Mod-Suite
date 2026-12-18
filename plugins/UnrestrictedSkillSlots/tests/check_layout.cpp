@@ -23,7 +23,7 @@ int wmain(int argc, wchar_t** argv) {
     std::vector<unsigned char> section(length + 4096, 0);
     in.read(reinterpret_cast<char*>(section.data() + 4096), static_cast<std::streamsize>(length)); CHECK(in.good());
     const auto original = section;
-    uss::ModuleSectionInfo mod{reinterpret_cast<uintptr_t>(section.data()), 0x567A000, 0x1000, static_cast<uint32_t>(length), true};
+    uss::ModuleSectionInfo mod{reinterpret_cast<uintptr_t>(section.data()), 0x567B000, 0x1000, static_cast<uint32_t>(length), true};
     CHECK(ui::Layout(mod));
 
     // 1. Invalid archive_03: rejected; staff_ui must stay completely inert.

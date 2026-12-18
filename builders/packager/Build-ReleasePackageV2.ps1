@@ -11,7 +11,7 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$Version = 'v2.0.0-beta1',
+    [string]$Version = 'v2.0.0-beta2',
     [string]$OutputRoot = '',
     [string]$RuntimeRoot = '<MODDING_TOOLS_DIR>',
     [switch]$LocalOnly,
@@ -33,13 +33,13 @@ $StageName = if ($LocalOnly) { "Nioh3_ModSuite_${Version}-LocalOnly" } else { "N
 $StageDir  = Join-Path $OutputRoot $StageName
 
 # Expected verified pins
-$ExpectedV301ExeSha256   = 'C1FF753823564C55EFF9C5615737488EC62873B7BEEA64414E8E4A89508E2890'
+$ExpectedV301ExeSha256   = '1756A19A31BAD186C96E5E2FBEFD4513AEAAA83A428CCA127B1E742ADA4C19F2'
 $ExpectedDinput8Sha256   = '028FD4DF618B4B62D7763E807F8254FA44C70319BC46912E724C55C60F70303A'
 $ExpectedLooseSha256     = 'D161D6FEE919423AC7074002C7F245CA3C75EE95E27A98C2C11925192B6BBEB4'
-$ExpectedComposerSha256  = '147854E15DEF3F8236F83E4B7584C7B83348A013354CE26F0BD0DB6DE798F7C5'
-$ExpectedYmrSha256       = '697F04517015A7EA0FE4F97EADF2467AAD42D66B3F84B79EBAD7CA109D7B2FB9'
-$ExpectedUssSha256       = 'B4A0E6F13B0088D8B745A9885BD3133DA60E9B7E2B2BA80C84313468B5134C2D'
-$ExpectedSenshinSha256   = '5F32B36D72705A105465965239F6E68554FD7142EB33669345E3726577B6E6D1'
+$ExpectedComposerSha256  = 'B65919BE6762946FE36C19652F5A7C193F53321C5FDF7FFB7101C349707E9E7D'
+$ExpectedYmrSha256       = 'BD4C4333148740AAD929496C7B0B9BF622743F9A086C6965A468A6EE1785E78D'
+$ExpectedUssSha256       = '4ED4987AFE3B43E7E05F03EE7EE3424E9544DF9446A421C25A7BC4C7E826A0B8'
+$ExpectedSenshinSha256   = '874D33B418A34BD2766E4148349349E2D359E12F5CE8C215020E93949FB2646E'
 
 function Ensure-Directory {
     param([Parameter(Mandatory)][string]$Path)
@@ -135,7 +135,7 @@ function Copy-TreeClean {
 }
 
 Write-Host "========================================================================" -ForegroundColor Cyan
-Write-Host "  Building $StageName (Steam Nioh 3 v3.0.1.0 DLC2)" -ForegroundColor Cyan
+Write-Host "  Building $StageName (Steam Nioh 3 v3.0.2.0 DLC2)" -ForegroundColor Cyan
 Write-Host "========================================================================" -ForegroundColor Cyan
 
 # Safety guard: refuse to ever touch RC2 directories
@@ -148,7 +148,7 @@ if ($StageName -like '*rc2*' -or $StageDir -like '*v1.0.0-rc2*') {
 # ============================================================================
 Write-Host "[Stage 1/5] Locating and validating verified producer inputs..." -ForegroundColor Yellow
 
-$baselineManifestPath = Join-Path $Dlc2Root 'baseline\v301_manifest.json'
+$baselineManifestPath = Join-Path $Dlc2Root 'baseline\v302_manifest.json'
 if (-not [System.IO.File]::Exists($baselineManifestPath)) {
     throw "Missing baseline manifest: $baselineManifestPath"
 }
@@ -384,7 +384,7 @@ foreach ($bf in $allBankFiles) {
 
 $bankManifest = [ordered]@{
     schema_version      = '2.0.0'
-    target_game_version = '3.0.1.0'
+    target_game_version = '3.0.2.0'
     nioh3_exe           = [ordered]@{
         size_bytes = [int64]$baselineDoc.nioh3_exe.size_bytes
         sha256     = $ExpectedV301ExeSha256
@@ -604,7 +604,7 @@ $relManifest = [ordered]@{
     schema_version      = '2.0.0'
     package_version     = $Version
     edition             = if ($LocalOnly) { 'local_only' } else { 'public_shareable' }
-    target_game_version = '3.0.1.0'
+    target_game_version = '3.0.2.0'
     build_date          = $BuildDate
     author              = (-join [char[]]@(0x53EA,0x77E5,0x9053,0x73A9,0x5927,0x86C7,0x7684,0x5E9F,0x67F4))
     license             = 'CC BY-NC-SA 4.0'

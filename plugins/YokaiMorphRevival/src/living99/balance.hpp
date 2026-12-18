@@ -47,11 +47,11 @@ struct FeeRecord {
                     timed+=loss; ++ticks;
                 } else if (call==0xb0a211) {
                     hurt+=loss; ++other_hits;
-                } else if (call==0x1cba041 || call==0x1cba101) {
+                } else if (call==0x1cbb2c1 || call==0x1cbb381) {
                     const Id caller=At<Id>(c.rsp,0x58)-base;
-                    if (call==0x1cba041 && caller==0xb0a21b) ++hits;
-                    else if ((call==0x1cba041 && caller==0x93139c) ||
-                             (call==0x1cba101 && caller==0x9313ce)) ++paired;
+                    if (call==0x1cbb2c1 && caller==0xb0a21b) ++hits;
+                    else if ((call==0x1cbb2c1 && caller==0x93139c) ||
+                             (call==0x1cbb381 && caller==0x9313ce)) ++paired;
                     else { Reject("hit_origin"); return; }
                     hurt+=loss;
                 } else { Reject("debit_origin"); return; }
