@@ -20,7 +20,8 @@ Except where explicitly attributed to **Koei Tecmo Games Co., Ltd. / Team NINJA*
 ## Third-Party License Preservation / 第三方协议保留
 
 Third-party components retain their own licenses (MIT, BSL-1.0, zlib) as detailed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md), including:
-- **AhmxdNYC** — Style Meter (`plugins/YokaiMorphRevival/src/style99/`, MIT License)
+- **AhmxdNYC** — Style Meter (`plugins/YokaiMorphRevival/src/style99/`, MIT License) and [Nioh-3-Engine](https://github.com/AhmxdNYC/Nioh-3-Engine) (MIT License)
+- **yogesh1239** — [nioh3fps](https://github.com/yogesh1239/nioh3fps) (MIT License)
 - **kassent** — `NIOH3-Plugin-Loader` (`PluginAPI.h`, MIT License) and `LooseFileLoader` (NexusMods-only, never redistributed here)
 - **SafetyHook** (BSL-1.0), **Zydis** (MIT), **zlib** (zlib License), **nlohmann/json** (MIT)
 - **暮色何其深** — Authorized martial-arts base mod

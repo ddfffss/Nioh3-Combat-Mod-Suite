@@ -107,6 +107,7 @@ function Write-Selection {
         living99_observe   = $false
         katana_d12         = $false
         samurai_splitstaff = $false
+        perf_opt_mode      = 'ExtremeHQ'
     }
     foreach ($k in $Overrides.Keys) { $f[$k] = $Overrides[$k] }
     $doc = [ordered]@{ schema_version = '2.0.0'; language = $Language; features = $f }
@@ -254,13 +255,14 @@ try {
         active_slots = $false; dash_skates_mode = 'full'; dash_tracking_mode = 'strong_heavy';
         combat_iai01 = $false; combat_recoil2 = $false; combat_preinput = $false; combat_guard_dash = $false;
         ki_pulse_sound = $false; ki_pulse_visual = $false; human_down = 'off';
-        yokai_suite = $false; style_meter = $false; living99_observe = $false; katana_d12 = $false; samurai_splitstaff = $false
+        yokai_suite = $false; style_meter = $false; living99_observe = $false; katana_d12 = $false; samurai_splitstaff = $false; perf_opt_mode = 'off'
     }
     Assert-True ($rDash.ExitCode -eq 0 -and $rDash.Json.ok) "dash_only apply failed: $($rDash.Stdout) $($rDash.Stderr)"
     Assert-True (-not $rDash.Json.needs_dinput8) 'dash_only must have needs_dinput8=false'
     Assert-True (-not [System.IO.File]::Exists((Join-Path $mockGame 'dinput8.dll'))) 'dash_only must NOT install dinput8.dll!'
     Assert-True (-not [System.IO.File]::Exists((Join-Path $mockGame 'plugins\UnrestrictedSkillSlots.dll'))) 'dash_only must NOT install USS!'
     Assert-True (-not [System.IO.File]::Exists((Join-Path $mockGame 'plugins\YokaiMorphRevival.dll'))) 'dash_only must NOT install YMR!'
+    Assert-True (-not [System.IO.File]::Exists((Join-Path $mockGame 'plugins\Nioh3PerfOpt.dll'))) 'dash_only must NOT install Nioh3PerfOpt!'
     Assert-True (-not [System.IO.File]::Exists((Join-Path $mockGame 'package\0xb41fdd87.fdata'))) 'dash_only must NOT write fdata!'
     Assert-True ((Get-Sha256Upper (Join-Path $mockGame 'package\root.rdb')) -eq '3E9D3D30752BF9C05153BABD53BE634DDA21434F081A715671FA946FFEEFAC3B') 'dash_only altered root.rdb!'
 
@@ -280,6 +282,8 @@ try {
     Assert-True ([System.IO.File]::Exists((Join-Path $mockGame 'dinput8.dll'))) 'recommended missing dinput8.dll!'
     Assert-True ([System.IO.File]::Exists((Join-Path $mockGame 'plugins\UnrestrictedSkillSlots.dll'))) 'recommended missing USS!'
     Assert-True ([System.IO.File]::Exists((Join-Path $mockGame 'plugins\YokaiMorphRevival.dll'))) 'recommended missing YMR!'
+    Assert-True ([System.IO.File]::Exists((Join-Path $mockGame 'plugins\Nioh3PerfOpt.dll'))) 'recommended missing Nioh3PerfOpt.dll!'
+    Assert-True (([System.IO.File]::ReadAllText((Join-Path $mockGame 'plugins\Nioh3PerfOpt.ini'))) -match '(?m)^Preset=ExtremeHQ\b') 'recommended Nioh3PerfOpt.ini Preset!=ExtremeHQ!'
     Assert-True ([System.IO.File]::Exists((Join-Path $mockGame 'plugins\YokaiMorphRevival_assets\manifest.json'))) 'recommended missing YokaiMorphRevival_assets!'
     Assert-True (-not [System.IO.File]::Exists((Join-Path $mockGame 'plugins\SenshinGP.dll'))) 'recommended must NOT install SenshinGP!'
     Assert-True (-not [System.IO.File]::Exists((Join-Path $mockGame 'mods\Katana_D3\0x3b75ef2b.g1a'))) 'recommended must NOT install Katana_D3!'

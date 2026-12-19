@@ -178,4 +178,27 @@ inline bool sync_ymr_ini_file(const fs::path& ini_path, const fs::path& default_
                               updated.size(), written_sha, err);
 }
 
+inline bool sync_perf_opt_ini_file(const fs::path& ini_path, const fs::path& default_seed_ini,
+                                   const std::string& preset_mode,
+                                   std::string& written_sha, std::string& err) {
+    std::string orig_text;
+    std::error_code ec;
+    if (fs::exists(ini_path, ec)) {
+        std::vector<uint8_t> raw;
+        if (!read_file_bytes(ini_path, raw, err)) return false;
+        orig_text.assign(reinterpret_cast<const char*>(raw.data()), raw.size());
+    } else if (!default_seed_ini.empty() && fs::exists(default_seed_ini, ec)) {
+        std::vector<uint8_t> raw;
+        if (!read_file_bytes(default_seed_ini, raw, err)) return false;
+        orig_text.assign(reinterpret_cast<const char*>(raw.data()), raw.size());
+    }
+
+    std::vector<IniUpdate> updates = {
+        {"General", "Preset", preset_mode},
+    };
+    std::string updated = sync_ini_text_in_place(orig_text, updates);
+    return atomic_write_bytes(ini_path, reinterpret_cast<const uint8_t*>(updated.data()),
+                              updated.size(), written_sha, err);
+}
+
 }  // namespace n3

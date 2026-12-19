@@ -1,6 +1,6 @@
 # 《仁王 3》全套模块化 Mod 管理器 — 玩家使用说明
 
-- **版本号**：`v2.0.0-beta2`
+- **版本号**：`v2.1.0`
 - **适配游戏版本**：**《仁王 3》Steam `v3.0.2.0`（DLC2「天草大乱」）**
 - **整合套件作者**：**只知道玩大蛇的废柴（B站）**
 - **开源与分享协议**：**CC BY-NC-SA 4.0**（知识共享 署名—非商业性使用—相同方式共享 4.0 国际）
@@ -30,9 +30,9 @@
 
 | 预设名称 | 包含核心功能 | 存档风险 | 前置需求 | 适用场景 |
 | --- | --- | --- | --- | --- |
-| **推荐默认（Recommended）** | 无限制武技槽位 + 冲A滑板鞋（FullSkates + 冲轻低追踪/上中冲重原版追踪）+ 仁二手感 6 项 + 人形拉起身 v5 + 妖怪技/真妖反/天御鸟 + **评分系统 HUD** | **零坏档风险** | `dinput8.dll`（自动补装）+ `LooseFileLoader.dll` | 绝大多数单人玩家首选 |
+| **推荐默认（Recommended）** | 无限制武技槽位 + 冲A滑板鞋（FullSkates + 冲轻低追踪/上中冲重原版追踪）+ 仁二手感 6 项 + 人形拉起身 v5 + 妖怪技（含超 60 帧修复）+ **评分系统 HUD** + **底层性能优化 `Nioh3PerfOpt v1.5`（ExtremeHQ）** | **零坏档风险** | `dinput8.dll`（自动补装）+ `LooseFileLoader.dll` | 绝大多数单人玩家首选 |
 | **全功能拉满（实验）** | 推荐默认 + **太刀双招（斩铁剑/专心）** + **武士机关棍（23 节点/掉落/锻造）** | **写入存档（请先备份！）** | `dinput8.dll` + `LooseFileLoader.dll` | 想深度体验原创武技与武士机关棍的玩家 |
-| **纯战斗手感** | 无限制武技槽位 + 冲A滑板鞋 + 仁二手感 6 项 + 人形拉起身 v5（关闭妖怪技与评分 HUD） | **零坏档风险** | `dinput8.dll`（残心音画需 `LooseFileLoader.dll`） | 偏爱原汁原味系统、只强化冷兵器手感 |
+| **纯战斗手感** | 无限制武技槽位 + 冲A滑板鞋 + 仁二手感 6 项 + 人形拉起身 v5 + `Nioh3PerfOpt v1.5`（关闭妖怪技与评分 HUD） | **零坏档风险** | `dinput8.dll`（残心音画需 `LooseFileLoader.dll`） | 偏爱原汁原味系统、只强化冷兵器手感与流畅度 |
 | **纯冲A滑板鞋** | 仅启用冲A滑板鞋（FullSkates）+ 上/中段冲重原版追踪 | **零坏档风险** | **零 DLL / 无需任何前置** | 极致轻量纯档案优化 |
 
 ---
@@ -70,7 +70,17 @@
    - **天御鸟守护灵大招 + 招来符残心取消**，以及手柄 / 键鼠（默认 `LAlt` 防冲突重映射）双套完整操控。
 6. **战斗评分系统 HUD（Style Meter）**
    - **默认开启**！实时计算招式多样性、残心流转与连击华丽度（`D → SSS`），支持中/英双语自动切换，并可脱离妖怪技独立运行。
-7. **新九十九观察试算日志（实验 · 默认关闭）**
+7. **底层 CPU + DX12 GPU 性能优化（`Nioh3PerfOpt v1.5`）**
+   - **默认开启（`ExtremeHQ` 档）**：原生 C++ 引擎性能优化插件，包含 378 处 v3.0.2.0 CPU 热路径补丁（原子操作、AVX2/SSE2、RenderParams 复制、绘制列表搜索、PSO 查找记忆化与磁盘缓存、大小核 P 核调度、后台防饥饿、自适应帧 Pacing 且联机自动关闭），以及**无损 DX12 屏障合批（-68.5% 冗余屏障）+ PSO 去重（26%）**。
+   - **四档画质/帧率预设一键切换**：
+     - **`ExtremeHQ`（默认推荐）**：100% 原生分辨率极高画质，RTX 4060 1080p 高强度实战实测均值 **104+ FPS / 1% Low 69 FPS / 0 帧 ≥33ms 卡顿**。
+     - **`BalancedHQ`**：更保守的原生体积雾/反射参数，贴近原版。
+     - **`PureArch`**：100% 像素级原版画质，仅启用纯无损 CPU + DX12 架构修复。
+     - **`Performance`**：面向中低端显卡，额外轻量化 SSAO（0.50x）、阴影距离（0.70x）与体积雾网格（0.60x）。
+   - 游戏内热键：`F8`（GPU X-Ray + 硬件时间戳耗时分析）、`F9`（5 秒 CPU 采样）、`F10`（重置窗口）、`F11`（导出快照）。
+   - 同步包含 **`YokaiMorphRevival.dll` 超 60 帧妖怪技提前消散修复**（解决高帧率下变身妖怪技放一半提前退出的问题）。
+   - *社区研究致谢：感谢 **AhmxdNYC**（`Nioh-3-Engine`，MIT）与 **yogesh1239**（`nioh3fps`，MIT）在仁王 3 引擎性能研究中的开创性贡献。*
+8. **新九十九观察试算日志（实验 · 默认关闭）**
    - 仅用于记录原型观测日志，默认关闭，日常游玩无需开启。
 
 ### 3.2 实验性扩展内容区（会写入角色存档 · 启用/关闭前请备份存档！）
@@ -121,7 +131,7 @@
 
 ### 6.2 还原纯净原版
 - 点击底部 **`还原纯净原版`** 会从只读原版备份目录 `archive_backup_v3.02_vanilla\` 逐字节校验还原 Steam v3.0.2.0 原始档案，仅清理本套件管理的插件与 `mods\` 目录。
-- **严格保留以下个人文件**：`plugins\YokaiMorphRevival_loadout.json`（魂核配装）、`plugins\YokaiMorphRevival.ini`、`plugins\UnrestrictedSkillSlots.ini`、`dinput8.dll`、`plugins\LooseFileLoader.*` 及所有第三方 Mod。
+- **严格保留以下个人文件**：`plugins\YokaiMorphRevival_loadout.json`（魂核配装）、`plugins\YokaiMorphRevival.ini`、`plugins\UnrestrictedSkillSlots.ini`、`plugins\Nioh3PerfOpt.ini` / `Nioh3PerfOpt_pso.cache`、`dinput8.dll`、`plugins\LooseFileLoader.*` 及所有第三方 Mod。
 
 ### 6.3 官方版本更新保护（重要！）
 - 本管理器严格锁定 **Steam `v3.0.2.0`**（校验 `Nioh3.exe` SHA-256）。

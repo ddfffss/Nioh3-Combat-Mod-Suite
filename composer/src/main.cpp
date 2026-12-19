@@ -43,6 +43,7 @@ struct Selection {
     bool living99_observe = false;
     bool katana_d12 = false;
     bool samurai_splitstaff = false;
+    std::string perf_opt_mode = "off";
 
     nlohmann::json to_json() const {
         return {
@@ -63,7 +64,8 @@ struct Selection {
                 {"style_meter", style_meter},
                 {"living99_observe", living99_observe},
                 {"katana_d12", katana_d12},
-                {"samurai_splitstaff", samurai_splitstaff}
+                {"samurai_splitstaff", samurai_splitstaff},
+                {"perf_opt_mode", perf_opt_mode}
             }}
         };
     }
@@ -126,6 +128,15 @@ struct Selection {
             !req_bool("katana_d12", out.katana_d12) ||
             !req_bool("samurai_splitstaff", out.samurai_splitstaff)) {
             return false;
+        }
+        // Optional perf_opt_mode (defaults to "off" for backward-compatible selection JSONs)
+        if (f.contains("perf_opt_mode")) {
+            if (!req_str("perf_opt_mode", out.perf_opt_mode,
+                         {"ExtremeHQ", "BalancedHQ", "PureArch", "Performance", "off"})) {
+                return false;
+            }
+        } else {
+            out.perf_opt_mode = "off";
         }
         if ((out.katana_d12 || out.samurai_splitstaff) && !out.active_slots) {
             err = "Dependency violation: katana_d12 and samurai_splitstaff require active_slots == true.";
@@ -456,11 +467,12 @@ static const std::array<const char*, 5> kManagedModFolders = {{
     "ModSuite_KiPulseVisual"
 }};
 
-static const std::array<const char*, 4> kManagedPluginFiles = {{
+static const std::array<const char*, 5> kManagedPluginFiles = {{
     "UnrestrictedSkillSlots.dll",
     "YokaiMorphRevival.dll",
     "YokaiMorphRevival_soul_cores_84.json",
-    "SenshinGP.dll"
+    "SenshinGP.dll",
+    "Nioh3PerfOpt.dll"
 }};
 
 static bool has_other_third_party_plugin_dlls(const fs::path& plugins_dir) {
@@ -630,6 +642,8 @@ static int run_restore(const fs::path& game_dir, nlohmann::json& result) {
             "plugins/YokaiMorphRevival.ini",
             "plugins/YokaiMorphRevival_loadout.json",
             "plugins/UnrestrictedSkillSlots.ini",
+            "plugins/Nioh3PerfOpt.ini",
+            "plugins/Nioh3PerfOpt_pso.cache",
             "plugins/LooseFileLoader.dll",
             "plugins/LooseFileLoader.ini"
         }},
@@ -777,8 +791,9 @@ static int run_apply(const fs::path& game_dir, const fs::path& selection_path,
     const bool need_uss = sel.active_slots;
     const bool need_ymr = sel.yokai_suite || sel.style_meter || sel.living99_observe;
     const bool need_senshin = sel.katana_d12;
+    const bool need_perf_opt = (sel.perf_opt_mode != "off");
     const bool need_loose = sel.yokai_suite || sel.katana_d12 || sel.ki_pulse_sound || sel.ki_pulse_visual;
-    const bool need_dinput8 = need_uss || need_ymr || need_senshin || need_loose;
+    const bool need_dinput8 = need_uss || need_ymr || need_senshin || need_perf_opt || need_loose;
     const bool experimental_active = sel.katana_d12 || sel.samurai_splitstaff;
 
     // Load previous state to track whether dinput8.dll was installed by manager
@@ -1412,6 +1427,7 @@ static int run_apply(const fs::path& game_dir, const fs::path& selection_path,
 
     // Pre-verify all bank plugins & static mods needed BEFORE committing any file to <game_dir>
     fs::path bank_uss_dll, bank_uss_ini, bank_ymr_dll, bank_ymr_cores, bank_ymr_ini, bank_senshin_dll;
+    fs::path bank_perf_opt_dll, bank_perf_opt_ini;
     if (need_uss) {
         if (!verify_bank_plugin("UnrestrictedSkillSlots.dll", bank_uss_dll)) {
             result = {{"ok", false}, {"error_code", "ERR_BANK_INTEGRITY"}, {"error", err}};
@@ -1435,6 +1451,13 @@ static int run_apply(const fs::path& game_dir, const fs::path& selection_path,
     }
     if (need_senshin) {
         if (!verify_bank_plugin("SenshinGP.dll", bank_senshin_dll)) {
+            result = {{"ok", false}, {"error_code", "ERR_BANK_INTEGRITY"}, {"error", err}};
+            return 15;
+        }
+    }
+    if (need_perf_opt) {
+        if (!verify_bank_plugin("Nioh3PerfOpt.dll", bank_perf_opt_dll) ||
+            !verify_bank_plugin("Nioh3PerfOpt.default.ini", bank_perf_opt_ini)) {
             result = {{"ok", false}, {"error_code", "ERR_BANK_INTEGRITY"}, {"error", err}};
             return 15;
         }
@@ -1742,6 +1765,26 @@ static int run_apply(const fs::path& game_dir, const fs::path& selection_path,
         }
     } else {
         if (!remove_file_if_exists(plugins_dir / L"SenshinGP.dll", err)) {
+            result = {{"ok", false}, {"error_code", "ERR_IO_ATOMIC"}, {"error", err}};
+            return 22;
+        }
+    }
+
+    if (need_perf_opt) {
+        if (!copy_plugin_checked(bank_perf_opt_dll, "plugins/Nioh3PerfOpt.dll",
+                                 bank_manifest.at("plugins").at("Nioh3PerfOpt.dll").at("sha256").get<std::string>())) {
+            result = {{"ok", false}, {"error_code", "ERR_IO_ATOMIC"}, {"error", err}};
+            return 22;
+        }
+        std::string perf_ini_sha;
+        if (!sync_perf_opt_ini_file(plugins_dir / L"Nioh3PerfOpt.ini", bank_perf_opt_ini,
+                                    sel.perf_opt_mode, perf_ini_sha, err)) {
+            result = {{"ok", false}, {"error_code", "ERR_IO_ATOMIC"}, {"error", err}};
+            return 22;
+        }
+        files_written.push_back({{"rel_path", "plugins/Nioh3PerfOpt.ini"}, {"sha256", perf_ini_sha}, {"synced_in_place", true}});
+    } else {
+        if (!remove_file_if_exists(plugins_dir / L"Nioh3PerfOpt.dll", err)) {
             result = {{"ok", false}, {"error_code", "ERR_IO_ATOMIC"}, {"error", err}};
             return 22;
         }

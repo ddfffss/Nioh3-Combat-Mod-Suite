@@ -3,13 +3,13 @@
     "locale": "en-US",
     "lang_code": "en",
     "display_name": "English",
-    "version": "v2.0.0-beta2"
+    "version": "v2.1.0"
   },
   "app": {
-    "window_title": "Nioh 3 Mod Manager v2.0.0-beta2 (Steam v3.0.2.0 DLC2)",
+    "window_title": "Nioh 3 Mod Manager v2.1.0 (Steam v3.0.2.0 DLC2)",
     "header_title": "Nioh 3 Mod Manager",
-    "header_subtitle": "Steam v3.0.2.0 (DLC2) · Zero-Dependency Modular Live Composer Suite",
-    "version_pill": "v2.0.0-beta2",
+    "header_subtitle": "Steam v3.0.2.0 (DLC2) · Zero-Dependency Modular Live Composer & Performance Suite",
+    "version_pill": "v2.1.0",
     "lang_toggle": "中文 / 简体",
     "lang_toggle_tooltip": "Switch interface language to Simplified Chinese instantly and sync in-game plugin language on Apply"
   },
@@ -30,7 +30,7 @@
     "pill_prereq_invalid": "Prereqs: Non-x64 / Invalid DLL Detected",
     "pill_proc_closed": "Game Process: Closed",
     "pill_proc_running": "Game Running — Close Before Apply!",
-    "legacy_rc2_hint": "Legacy v1.0.0-rc2 backup detected (archive_backup_v2.02_vanilla). Once Steam has updated the game to v3.0.2.0, simply click Apply Changes to upgrade seamlessly to v2.0.0-beta2 — obsolete v2.02 files will be cleaned while preserving your personal INI settings and Soul Core loadout (YokaiMorphRevival_loadout.json)."
+    "legacy_rc2_hint": "Legacy v1.0.0-rc2 backup detected (archive_backup_v2.02_vanilla). Once Steam has updated the game to v3.0.2.0, simply click Apply Changes to upgrade seamlessly to v2.1.0 — obsolete v2.02 files will be cleaned while preserving your personal INI settings and Soul Core loadout (YokaiMorphRevival_loadout.json)."
   },
   "tabs": {
     "features": "Features",
@@ -40,13 +40,13 @@
   "presets": {
     "section_title": "One-Click Presets (Customize any toggle below, then click Apply Changes)",
     "recommended_title": "Recommended",
-    "recommended_sub": "Active Slots + Dash Skates + Nioh 2 Combat Feel + Human Down v5 + Yokai Suite + Style Meter (Zero Save Risk)",
+    "recommended_sub": "Active Slots + Dash Skates + Nioh 2 Combat Feel + Human Down v5 + Yokai Suite (>60 FPS Fix) + Style Meter + PerfOpt v1.5 (Zero Save Risk)",
     "recommended_badge": "Recommended · Safe",
     "full_suite_title": "Full Suite (Exp.)",
     "full_suite_sub": "Recommended + Katana Dual Arts (Zantetsuken/Senshin) + Samurai Splitstaff (23 Nodes)",
     "full_suite_badge": "Writes to Save",
     "combat_only_title": "Combat Feel Only",
-    "combat_only_sub": "Active Slots, Dash Skates, Nioh 2 Combat Feel & Human Down v5 without Yokai Suite or Style Meter",
+    "combat_only_sub": "Active Slots, Dash Skates, Nioh 2 Combat Feel, Human Down v5 & PerfOpt v1.5 without Yokai Suite or Style Meter",
     "combat_only_badge": "Lightweight",
     "dash_only_title": "Dash Skates Only",
     "dash_only_sub": "Zero-DLL pure archive mode: Dash Skates + Vanilla High/Mid Dash Strong tracking only",
@@ -172,6 +172,19 @@
       "deps": "Rendered by YokaiMorphRevival.dll (requires dinput8.dll); does not require LooseFileLoader.dll.",
       "safety": "Zero save risk: pure runtime DX12 overlay."
     },
+    "perf_opt": {
+      "title": "Native CPU + DX12 GPU Performance Optimizer (Nioh3PerfOpt v1.5)",
+      "short": "Lossless DX12 barrier coalescing (-68.5%) + 378 engine CPU patches + 4 visual/FPS presets (104+ FPS / 0 hitches live-proven)",
+      "desc": "Native C++ engine optimization plugin fixing thread starvation, hybrid P-core affinity, DX12 PSO disk caching & lookup memoization, 378 verified hot-path CPU patches (atomics, AVX2/SSE2 math, RenderParams memcpy, draw-list galloping), plus lossless DX12 Barrier Coalescing (-68.5% redundant barriers) and PSO deduplication (26%). Includes 4 one-line presets: ExtremeHQ (default, 100% native resolution; live-tested 104+ FPS avg / 69 FPS 1% low / 0 hitches >=33ms on RTX 4060 1080p), BalancedHQ (lighter visual tuning), PureArch (100% pixel-identical vanilla visuals, lossless CPU+DX12 fixes only), and Performance (extra GPU headroom via lighter SSAO/shadow distance/fog grid).",
+      "controls": "In-game hotkeys: F8 = GPU X-Ray & hardware timestamp pass profiler, F9 = 5s CPU X-Ray, F10 = Reset window, F11 = Dump snapshot to plugins\\Nioh3PerfOpt.log. Advanced users can uncomment overrides in plugins\\Nioh3PerfOpt.ini.",
+      "deps": "Requires dinput8.dll + Nioh3PerfOpt.dll (deployed & synced automatically on Apply); does NOT require LooseFileLoader.dll.",
+      "safety": "Zero save risk: pure runtime CPU/DX12 performance optimization; Adaptive Pacing auto-disables in online co-op. Switch presets or disable anytime."
+    },
+    "perf_opt_extreme_hq": "ExtremeHQ (Default · 100% Native Res HQ)",
+    "perf_opt_balanced_hq": "BalancedHQ (Balanced Native Res HQ)",
+    "perf_opt_pure_arch": "PureArch (100% Pixel-Identical Lossless)",
+    "perf_opt_performance": "Performance (Lighter SSAO / Shadow / Fog)",
+    "perf_opt_off": "Off (Do not load Nioh3PerfOpt)",
     "living99_observe": {
       "title": "Living Weapon 99 Shadow Log (Experimental · Default OFF)",
       "short": "Telemetry/observation mode only — logs prototype metrics without altering core combat balance",
@@ -199,7 +212,7 @@
   },
   "inspector": {
     "title": "Feature Details & Guidance",
-    "default_title": "Welcome to Nioh 3 Mod Manager v2.0",
+    "default_title": "Welcome to Nioh 3 Mod Manager v2.1",
     "default_desc": "Hover over or click any feature on the left to inspect detailed combat tips, controls, prerequisites, and save-safety notes.\n\nUse the 4 presets above to get started quickly: Recommended provides the full safe experience (zero save risk); choose Full Suite (Exp.) after backing up saves if you want Katana Dual Arts & Samurai Splitstaff.",
     "desc_heading": "Overview",
     "controls_heading": "Controls & Usage Tips",
@@ -247,7 +260,7 @@
     },
     "restore": {
       "title": "Confirm Restore to Pure Vanilla",
-      "body": "This will atomically restore all clean Steam v3.0.2.0 archives and package files from archive_backup_v3.02_vanilla, and remove only mod-managed plugins and mod folders.\n\nYour personal files are strictly preserved:\n• plugins\\YokaiMorphRevival_loadout.json (Shrine Soul Core loadout)\n• plugins\\YokaiMorphRevival.ini & UnrestrictedSkillSlots.ini\n• dinput8.dll, plugins\\LooseFileLoader.dll/.ini & all third-party mods\n\nProceed with Restore Vanilla?",
+      "body": "This will atomically restore all clean Steam v3.0.2.0 archives and package files from archive_backup_v3.02_vanilla, and remove only mod-managed plugins and mod folders.\n\nYour personal files are strictly preserved:\n• plugins\\YokaiMorphRevival_loadout.json (Shrine Soul Core loadout)\n• plugins\\YokaiMorphRevival.ini, UnrestrictedSkillSlots.ini & Nioh3PerfOpt.ini / _pso.cache\n• dinput8.dll, plugins\\LooseFileLoader.dll/.ini & all third-party mods\n\nProceed with Restore Vanilla?",
       "btn_confirm": "Restore Vanilla",
       "btn_cancel": "Cancel"
     },
@@ -261,7 +274,7 @@
     },
     "reset_ini": {
       "title": "Reset INI Files to Defaults",
-      "body": "This resets YokaiMorphRevival.ini and UnrestrictedSkillSlots.ini to v2.0.0-beta2 defaults (existing files are backed up as .bak.<timestamp>).\n\nYour Shrine Soul Core loadout (YokaiMorphRevival_loadout.json) is NEVER touched. Continue?"
+      "body": "This resets YokaiMorphRevival.ini and UnrestrictedSkillSlots.ini to v2.1.0 defaults (existing files are backed up as .bak.<timestamp>).\n\nYour Shrine Soul Core loadout (YokaiMorphRevival_loadout.json) is NEVER touched. Continue?"
     },
     "composer_errors": {
       "title": "Action Stopped",
@@ -390,7 +403,7 @@
     "credits_title": "Credits, License & Update Protection",
     "credits_author": "Suite Author: 只知道玩大蛇的废柴 (Bilibili) | Original suite content licensed under CC BY-NC-SA 4.0 (100% Free, Strictly Non-Commercial)",
     "credits_muse": "Martial Arts Base Credit: Built upon the authorized work of Bilibili creator 暮色何其深 (space.bilibili.com/3706924560288576).",
-    "credits_kassent": "Loader Credits: Thanks to kassent for NIOH3-Plugin-Loader (MIT) and Loose File Loader (Nexus #90). No separate permission was requested from kassent; contact the suite author if removal is requested.",
+    "credits_kassent": "Community Credits: Thanks to kassent for NIOH3-Plugin-Loader (MIT) and Loose File Loader (Nexus #90), and to AhmxdNYC (Nioh-3-Engine, MIT) & yogesh1239 (nioh3fps, MIT) for pioneering Nioh 3 performance optimization research. No separate permission was requested from kassent; contact the suite author if removal is requested.",
     "credits_update_protect": "Update Protection: Verified strictly for Nioh 3 Steam v3.0.2.0 (DLC2). If an official update changes Nioh3.exe, writes are automatically locked so old backups can never overwrite an updated game. Verify game files via Steam instead of forcing old rollbacks."
   },
   "dialogs": {
@@ -406,7 +419,7 @@
     "folder_not_found": "Folder does not exist yet: {0}"
   },
   "cli": {
-    "started": "[Nioh3ModManager v2.0.0-beta2] Headless action: {0}",
+    "started": "[Nioh3ModManager v2.1.0] Headless action: {0}",
     "game_dir": "Target GameDir: {0}",
     "done": "[OK] Action {0} completed successfully.",
     "failed": "[ERROR] Action {0} failed: {1}"

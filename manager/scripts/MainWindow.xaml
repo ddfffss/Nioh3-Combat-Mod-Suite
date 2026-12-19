@@ -1,7 +1,7 @@
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Name="MainWindow"
-        Title="Nioh 3 Mod Manager v2.0.0-beta1"
+        Title="Nioh 3 Mod Manager v2.1.0"
         Width="1200" Height="840"
         MinWidth="1000" MinHeight="700"
         WindowStartupLocation="CenterScreen"
@@ -746,7 +746,28 @@
                       </StackPanel>
                     </Border>
 
-                    <!-- 8. Living Weapon 99 Shadow Log -->
+                    <!-- 8. Native CPU + DX12 GPU Performance Optimizer -->
+                    <Border x:Name="row_perf_opt" Style="{StaticResource FeatureRowBorderStyle}">
+                      <Grid>
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="*"/>
+                          <ColumnDefinition Width="290"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                          <TextBlock x:Name="lblPerfOpt" Tag="i18n:features.perf_opt.title" Text="Performance Optimizer (Nioh3PerfOpt)" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}"/>
+                          <TextBlock x:Name="subPerfOpt" Tag="i18n:features.perf_opt.short" Text="" Foreground="{StaticResource TextSecondary}" FontSize="11.5" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                        </StackPanel>
+                        <ComboBox x:Name="cmbPerfOpt" Grid.Column="1" Style="{StaticResource DarkComboBoxStyle}" VerticalAlignment="Center" Height="30">
+                          <ComboBoxItem x:Name="optPerfOptExtremeHQ" Tag="ExtremeHQ" Content="ExtremeHQ"/>
+                          <ComboBoxItem x:Name="optPerfOptBalancedHQ" Tag="BalancedHQ" Content="BalancedHQ"/>
+                          <ComboBoxItem x:Name="optPerfOptPureArch" Tag="PureArch" Content="PureArch"/>
+                          <ComboBoxItem x:Name="optPerfOptPerformance" Tag="Performance" Content="Performance"/>
+                          <ComboBoxItem x:Name="optPerfOptOff" Tag="off" Content="Off"/>
+                        </ComboBox>
+                      </Grid>
+                    </Border>
+
+                    <!-- 9. Living Weapon 99 Shadow Log -->
                     <Border x:Name="row_living99_observe" Style="{StaticResource FeatureRowBorderStyle}" Margin="0">
                       <StackPanel>
                         <CheckBox x:Name="chkLiving99Observe" Style="{StaticResource DarkCheckBoxStyle}" IsChecked="False">
@@ -1228,6 +1249,7 @@
                       <RowDefinition Height="Auto"/>
                       <RowDefinition Height="Auto"/>
                       <RowDefinition Height="Auto"/>
+                      <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
 
                     <TextBlock x:Name="txtDiagColName" Tag="i18n:tools.diag_col_name" Grid.Row="0" Grid.Column="0" Text="Plugin" Foreground="{StaticResource TextMuted}" FontSize="11.5" FontWeight="SemiBold" Margin="0,0,0,6"/>
@@ -1268,6 +1290,13 @@
                       <TextBlock x:Name="txtDiagSenshinStatus" Text="-" Foreground="{StaticResource BlueText}" FontSize="11" FontWeight="SemiBold"/>
                     </Border>
                     <TextBlock x:Name="txtDiagSenshinDetail" Grid.Row="5" Grid.Column="2" Text="-" Foreground="{StaticResource TextSecondary}" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,4"/>
+
+                    <!-- Row 6: Nioh3PerfOpt -->
+                    <TextBlock Grid.Row="6" Grid.Column="0" Text="Nioh3PerfOpt.dll" FontFamily="Consolas, Segoe UI" VerticalAlignment="Center" Margin="0,4"/>
+                    <Border x:Name="pillDiagPerfOpt" Grid.Row="6" Grid.Column="1" Background="{StaticResource BlueBg}" BorderBrush="{StaticResource BlueBorder}" BorderThickness="1" CornerRadius="8" Padding="8,2" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,4">
+                      <TextBlock x:Name="txtDiagPerfOptStatus" Text="-" Foreground="{StaticResource BlueText}" FontSize="11" FontWeight="SemiBold"/>
+                    </Border>
+                    <TextBlock x:Name="txtDiagPerfOptDetail" Grid.Row="6" Grid.Column="2" Text="-" Foreground="{StaticResource TextSecondary}" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,4"/>
                   </Grid>
                 </Border>
               </StackPanel>

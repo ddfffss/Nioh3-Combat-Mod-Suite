@@ -2373,6 +2373,7 @@ void ProxyMorphController::TickFrame(
     } else if (state_ == MorphState::ActiveMorph) {
         if (dt_sec > 0.0f) {
             ++active_frames_;
+            active_frames_60_ += static_cast<double>(delta_frames_60);
             elapsed_sec_ += dt_sec;
         }
 
@@ -2432,19 +2433,22 @@ void ProxyMorphController::TickFrame(
                 }
 
                 bool fast_auto_end = false;
+                // Normalize 60Hz-calibrated morph frame thresholds using exact double sum of engine delta_frames_60
+                // so Soul Cores (e.g. Ippon-Datara 66f = 1.10s) match 60 FPS bit-identically and never dissolve early at >60 FPS.
+                const double active_f60 = active_frames_60_;
                 if (cfg_.enable_fast_auto_unmorph) {
-                    const uint32_t min_f = cfg_.fast_auto_unmorph_min_frames;
-                    if (saw_child_attack_action_ && active_frames_ >= min_f &&
+                    const double min_f60 = static_cast<double>(cfg_.fast_auto_unmorph_min_frames);
+                    if (saw_child_attack_action_ && active_f60 >= min_f60 &&
                         info.has_action_code && (info.action_code == 0x0000u || info.action_code == 0x0001u)) {
                         fast_auto_end = true;
-                    } else if (saw_child_dissolve_visible_ && active_frames_ >= min_f &&
+                    } else if (saw_child_dissolve_visible_ && active_f60 >= min_f60 &&
                                info.has_dissolve_state && info.dissolve_target_244 <= 0.01f) {
                         fast_auto_end = true;
-                    } else if (saw_child_ae14_active_ && active_frames_ >= min_f &&
+                    } else if (saw_child_ae14_active_ && active_f60 >= min_f60 &&
                                info.has_active_flag_ae14 && info.active_flag_ae14 == 0u) {
                         fast_auto_end = true;
                     } else if (active_core_.auto_unmorph_frame > 0u &&
-                               active_frames_ >= active_core_.auto_unmorph_frame) {
+                               active_f60 >= static_cast<double>(active_core_.auto_unmorph_frame)) {
                         fast_auto_end = true;
                     }
                 }
@@ -2455,10 +2459,10 @@ void ProxyMorphController::TickFrame(
                     // Nioh 3 Priority Rule: ONLY Style Shift (转心 0x00A8/0x00AA) or Guardian Spirit Skill
                     // (守护灵技能 0x00A4/0x00A5) can cancel an active Yokai Morph (available from frame 4 onward).
                     // Dodge, Ki Pulse, melee, and mid-morph Yokai chains cannot cancel an active Yokai Ability.
-                    constexpr uint32_t kStyleOrGsCancelMinFrames = 4u;
+                    constexpr double kStyleOrGsCancelMinFrames60 = 4.0;
                     bool exited_early = false;
                     (void)input_gw.ConsumeQueuedYokaiSlot();
-                    if (active_frames_ >= kStyleOrGsCancelMinFrames) {
+                    if (active_f60 >= kStyleOrGsCancelMinFrames60) {
                         if (input_gw.ConsumeEarlyCancelRequested()) {
                             ExitMorph(api, MorphExitReason::EarlyCancel, false, input_gw.LastEarlyCancelKind());
                             exited_early = true;
@@ -2944,6 +2948,7 @@ void ProxyMorphController::EnterMorph(
     active_core_                = core_cfg;
     pending_frames_             = 0u;
     active_frames_              = 0u;
+    active_frames_60_           = 0.0;
     elapsed_sec_                = 0.0f;
     trace_ac_count_             = 0u;
     trace_last_ac_              = 0xFFFFu;
@@ -2997,7 +3002,8 @@ void ProxyMorphController::StepActiveMorph(
             SehAddChildYawDelta(&api, child_char, delta_yaw);
         }
     } else if (cfg_.enable_lock_on_homing && !active_core_.allow_steer &&
-               active_core_.homing_frames > 0u && active_frames_ <= active_core_.homing_frames &&
+               active_core_.homing_frames > 0u &&
+               active_frames_60_ <= static_cast<double>(active_core_.homing_frames) &&
                dt_sec > 0.0f && cfg_.lock_on_homing_rate_deg_per_s > 0.0f) {
         // 1b. Phase-1 v2.0.0 Early Soft Homing for non-steerable morphs during frames 0..homing_frames
         alignas(16) Vec4 child_pos_h{};
@@ -3070,7 +3076,7 @@ void ProxyMorphController::StepActiveMorph(
         !impact_quake_fired_ &&
         active_core_.impact_quake_frame > 0u &&
         active_core_.impact_quake_scale > 0.0f &&
-        active_frames_ >= active_core_.impact_quake_frame) {
+        active_frames_60_ >= static_cast<double>(active_core_.impact_quake_frame)) {
         impact_quake_fired_ = true;
         const alignas(16) Vec4 quake_pos = has_child_pos ? child_pos : LastSafePos();
         SehPlayCameraQuake(
@@ -3124,6 +3130,7 @@ void ProxyMorphController::ExitMorph(
     morph_child_slot_           = 0xFFu;
     pending_frames_             = 0u;
     active_frames_              = 0u;
+    active_frames_60_           = 0.0;
     elapsed_sec_                = 0.0f;
     trace_ac_count_             = 0u;
     trace_last_ac_              = 0xFFFFu;

@@ -2,16 +2,16 @@
 Set-StrictMode -Version Latest
 
 # =============================================================================
-# Nioh3ModManagerCore.psm1 - Core Logic for Nioh3_ModSuite_v2.0.0-beta2
+# Nioh3ModManagerCore.psm1 - Core Logic for Nioh3_ModSuite_v2.1.0
 # Pure 7-bit ASCII source for 100% Windows PowerShell 5.1 locale safety.
 # All UI strings are loaded from UTF-8 i18n JSON tables (zh-CN / en-US).
 # =============================================================================
 
-$script:ManagerVersion      = 'v2.0.0-beta2'
+$script:ManagerVersion      = 'v2.1.0'
 $script:SchemaVersion       = '2.0.0'
 $script:TargetGameVersion   = '3.0.2.0'
-$script:V301ExeSha256       = 'C1FF753823564C55EFF9C5615737488EC62873B7BEEA64414E8E4A89508E2890'
-$script:V301ExeSize         = [int64]81244128
+$script:V301ExeSha256       = '1756A19A31BAD186C96E5E2FBEFD4513AEAAA83A428CCA127B1E742ADA4C19F2'
+$script:V301ExeSize         = [int64]81250784
 $script:BackupDirName       = 'archive_backup_v3.02_vanilla'
 $script:LegacyBackupDirName = 'archive_backup_v2.02_vanilla'
 $script:SteamValidateUrl    = 'steam://validate/3681010'
@@ -418,6 +418,7 @@ function Get-Nioh3PresetFeatures {
                 living99_observe   = $false
                 katana_d12         = $false
                 samurai_splitstaff = $false
+                perf_opt_mode      = 'ExtremeHQ'
             }
         }
         'full_suite' {
@@ -449,6 +450,7 @@ function Get-Nioh3PresetFeatures {
                 living99_observe   = $false
                 katana_d12         = $false
                 samurai_splitstaff = $false
+                perf_opt_mode      = 'off'
             }
         }
     }
@@ -478,6 +480,9 @@ function Resolve-Nioh3FeatureDependencies {
     if ($norm['human_down'] -notin @('v5', 'v4', 'off')) {
         $norm['human_down'] = 'v5'
     }
+    if ($norm['perf_opt_mode'] -notin @('ExtremeHQ', 'BalancedHQ', 'PureArch', 'Performance', 'off')) {
+        $norm['perf_opt_mode'] = 'ExtremeHQ'
+    }
 
     $autoEnforcedActive = $false
     if ($norm['katana_d12'] -or $norm['samurai_splitstaff']) {
@@ -488,7 +493,7 @@ function Resolve-Nioh3FeatureDependencies {
     }
 
     $needsLoose = ($norm['yokai_suite'] -or $norm['katana_d12'] -or $norm['samurai_splitstaff'] -or $norm['ki_pulse_sound'] -or $norm['ki_pulse_visual'])
-    $needsDll = ($needsLoose -or $norm['active_slots'] -or $norm['style_meter'] -or $norm['living99_observe'])
+    $needsDll = ($needsLoose -or $norm['active_slots'] -or $norm['style_meter'] -or $norm['living99_observe'] -or ($norm['perf_opt_mode'] -ne 'off'))
     $hasExp = ($norm['katana_d12'] -or $norm['samurai_splitstaff'])
 
     return [pscustomobject]@{
@@ -1260,6 +1265,7 @@ function Get-Nioh3InspectionReport {
             YokaiMorphRevival      = [ordered]@{ status = 'missing'; detail = '' }
             UnrestrictedSkillSlots = [ordered]@{ status = 'missing'; detail = '' }
             SenshinGP              = [ordered]@{ status = 'inactive'; detail = '' }
+            Nioh3PerfOpt           = [ordered]@{ status = 'inactive'; detail = '' }
         }
         raw_composer_json  = $null
         composer_available = (-not [string]::IsNullOrEmpty($paths.ComposerPath))
@@ -1335,6 +1341,7 @@ function Get-Nioh3InspectionReport {
                         YokaiMorphRevival      = 'YokaiMorphRevival'
                         UnrestrictedSkillSlots = 'UnrestrictedSkillSlots'
                         SenshinGP              = 'SenshinGP'
+                        Nioh3PerfOpt           = 'Nioh3PerfOpt'
                     }
                     foreach ($uiKey in @($mapLogs.Keys)) {
                         $logKey = $mapLogs[$uiKey]
@@ -1368,6 +1375,7 @@ function Get-Nioh3InspectionReport {
                                     'YokaiMorphRevival'      { [System.IO.Path]::Combine($cleanDir, 'plugins\YokaiMorphRevival.dll') }
                                     'UnrestrictedSkillSlots' { [System.IO.Path]::Combine($cleanDir, 'plugins\UnrestrictedSkillSlots.dll') }
                                     'SenshinGP'              { [System.IO.Path]::Combine($cleanDir, 'plugins\SenshinGP.dll') }
+                                    'Nioh3PerfOpt'           { [System.IO.Path]::Combine($cleanDir, 'plugins\Nioh3PerfOpt.dll') }
                                 }
                                 if ([System.IO.File]::Exists($dllCheckPath)) {
                                     if (Test-Nioh3Pe64File -Path $dllCheckPath) {
@@ -1382,6 +1390,10 @@ function Get-Nioh3InspectionReport {
                                 elseif ($uiKey -eq 'SenshinGP') {
                                     $st = 'inactive'
                                     $dt = 'Optional (enabled with Katana Dual Arts)'
+                                }
+                                elseif ($uiKey -eq 'Nioh3PerfOpt') {
+                                    $st = 'inactive'
+                                    $dt = 'Optional (CPU+DX12 Performance Optimizer)'
                                 }
                             }
                             $report['plugins'][$uiKey] = [ordered]@{ status = $st; detail = $dt }
@@ -1457,6 +1469,7 @@ function Get-Nioh3InspectionReport {
         $report['plugins']['YokaiMorphRevival'] = & $checkDll ([System.IO.Path]::Combine($cleanDir, 'plugins\YokaiMorphRevival.dll')) ([System.IO.Path]::Combine($cleanDir, 'plugins\YokaiMorphRevival.log')) $false
         $report['plugins']['UnrestrictedSkillSlots'] = & $checkDll ([System.IO.Path]::Combine($cleanDir, 'plugins\UnrestrictedSkillSlots.dll')) ([System.IO.Path]::Combine($cleanDir, 'plugins\UnrestrictedSkillSlots.log')) $false
         $report['plugins']['SenshinGP'] = & $checkDll ([System.IO.Path]::Combine($cleanDir, 'plugins\SenshinGP.dll')) ([System.IO.Path]::Combine($cleanDir, 'plugins\SenshinGP.log')) $true
+        $report['plugins']['Nioh3PerfOpt'] = & $checkDll ([System.IO.Path]::Combine($cleanDir, 'plugins\Nioh3PerfOpt.dll')) ([System.IO.Path]::Combine($cleanDir, 'plugins\Nioh3PerfOpt.log')) $true
     }
 
     $legacyBakDir = Join-Path $cleanDir $script:LegacyBackupDirName

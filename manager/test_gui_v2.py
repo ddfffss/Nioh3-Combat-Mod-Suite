@@ -101,7 +101,7 @@ def check_xaml_and_ps1_bindings(zh: dict[str, str], en: dict[str, str]) -> None:
 
     # Dynamic feature keys used by Show-FeatureInspector
     feature_rows = re.findall(r"'row_[a-z0-9_]+'\s*=\s*'([a-z0-9_]+)'", ps1_text)
-    assert len(feature_rows) == 16, f"Expected 16 inspector feature rows, got {len(feature_rows)}"
+    assert len(feature_rows) == 17, f"Expected 17 inspector feature rows, got {len(feature_rows)}"
     for fk in feature_rows:
         for suffix in ("title", "desc", "controls", "deps", "safety"):
             ps1_i18n_keys.add(f"features.{fk}.{suffix}")
@@ -198,11 +198,11 @@ def check_bilingual_docs() -> None:
     en_doc = (GUI_ROOT / "docs" / "README_EN.md").read_text(encoding="utf-8")
     lic_doc = (GUI_ROOT / "LICENSE.md").read_text(encoding="utf-8")
 
-    for token in ("v3.0.2.0", "飞猿", "飞天剑", "原版追踪", "暮色何其深", "kassent", "CC BY-NC-SA 4.0", "nexusmods.com/nioh3/mods/90"):
+    for token in ("v3.0.2.0", "Nioh3PerfOpt", "飞猿", "飞天剑", "原版追踪", "暮色何其深", "kassent", "AhmxdNYC", "yogesh1239", "CC BY-NC-SA 4.0", "nexusmods.com/nioh3/mods/90"):
         assert token in zh_doc, f"README_ZH.md missing required token: {token}"
-    for token in ("v3.0.2.0", "Flying Monkey", "Swallows Wing", "Vanilla High/Mid", "暮色何其深", "kassent", "CC BY-NC-SA 4.0", "nexusmods.com/nioh3/mods/90"):
+    for token in ("v3.0.2.0", "Nioh3PerfOpt", "Flying Monkey", "Swallows Wing", "Vanilla High/Mid", "暮色何其深", "kassent", "AhmxdNYC", "yogesh1239", "CC BY-NC-SA 4.0", "nexusmods.com/nioh3/mods/90"):
         assert token in en_doc, f"README_EN.md missing required token: {token}"
-    for token in ("v3.0.2.0", "暮色何其深", "kassent", "CC BY-NC-SA 4.0", "NIOH3-Plugin-Loader", "nexusmods.com/nioh3/mods/90"):
+    for token in ("v3.0.2.0", "Nioh3PerfOpt", "暮色何其深", "kassent", "AhmxdNYC", "yogesh1239", "CC BY-NC-SA 4.0", "NIOH3-Plugin-Loader", "nexusmods.com/nioh3/mods/90"):
         assert token in lic_doc, f"LICENSE.md missing required token: {token}"
     print("[PASS] Bilingual documentation (README_ZH.md, README_EN.md, LICENSE.md) content & attribution checks passed.")
 
@@ -232,7 +232,7 @@ def main() -> int:
     check_ini_schema_alignment()
     check_bilingual_docs()
     run_ps51_wpf_suite()
-    print("\n=== ALL GUI v2.0.0-beta2 AUTOMATED TESTS PASSED ===")
+    print("\n=== ALL GUI v2.1.0 AUTOMATED TESTS PASSED ===")
     return 0
 
 

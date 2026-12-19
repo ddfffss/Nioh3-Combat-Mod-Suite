@@ -11,7 +11,7 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$Version = 'v2.0.0-beta2',
+    [string]$Version = 'v2.1.0',
     [string]$OutputRoot = '',
     [string]$RuntimeRoot = '<MODDING_TOOLS_DIR>',
     [switch]$LocalOnly,
@@ -36,10 +36,11 @@ $StageDir  = Join-Path $OutputRoot $StageName
 $ExpectedV301ExeSha256   = '1756A19A31BAD186C96E5E2FBEFD4513AEAAA83A428CCA127B1E742ADA4C19F2'
 $ExpectedDinput8Sha256   = '028FD4DF618B4B62D7763E807F8254FA44C70319BC46912E724C55C60F70303A'
 $ExpectedLooseSha256     = 'D161D6FEE919423AC7074002C7F245CA3C75EE95E27A98C2C11925192B6BBEB4'
-$ExpectedComposerSha256  = 'B65919BE6762946FE36C19652F5A7C193F53321C5FDF7FFB7101C349707E9E7D'
-$ExpectedYmrSha256       = '25410BC8F1EAE08A8B1ED2CC7C50128741F000939468546E6218C0377AC66B57'
+$ExpectedComposerSha256  = '53D78A6EA013D39AD00B946999DCA111341510DBACDFE1D51883DB13BAAAC5D5'
+$ExpectedYmrSha256       = '59E2DF99B3C720BB6A46F28E561E904DBD663934B8C93C5805E71255A1B0AEAD'
 $ExpectedUssSha256       = '4ED4987AFE3B43E7E05F03EE7EE3424E9544DF9446A421C25A7BC4C7E826A0B8'
 $ExpectedSenshinSha256   = '874D33B418A34BD2766E4148349349E2D359E12F5CE8C215020E93949FB2646E'
+$ExpectedPerfOptSha256   = '40D5FB3DEEEF5A16291316391B629B93C25A4E6760AC95500840CE926509CF75'
 
 function Ensure-Directory {
     param([Parameter(Mandatory)][string]$Path)
@@ -208,16 +209,28 @@ $ymrIniSrc = Find-FirstExistingFile -Label 'YokaiMorphRevival.default.ini (v2)' 
     (Join-Path $Dlc2Root 'build\ymr_v2\payload\plugins\YokaiMorphRevival.ini')
 )
 $senshinDllSrc = Join-Path $Dlc2Root 'build\senshin\payload\plugins\SenshinGP.dll'
+$perfOptDllSrc = Join-Path $Dlc2Root 'build\perf_opt\payload\plugins\Nioh3PerfOpt.dll'
+$perfOptIniSrc = Join-Path $Dlc2Root 'build\perf_opt\payload\plugins\Nioh3PerfOpt.ini'
 if ((Get-FileSha256Upper -Path $ussDllSrc) -ne $ExpectedUssSha256) {
     throw "UnrestrictedSkillSlots.dll SHA-256 mismatch (expected verified #87 $ExpectedUssSha256)!"
 }
 if ((Get-FileSha256Upper -Path $ymrDllSrc) -ne $ExpectedYmrSha256) {
-    throw "YokaiMorphRevival.dll SHA-256 mismatch (expected verified #105 $ExpectedYmrSha256)!"
+    throw "YokaiMorphRevival.dll SHA-256 mismatch (expected verified v2.1.0 $ExpectedYmrSha256)!"
 }
 if ((Get-FileSha256Upper -Path $senshinDllSrc) -ne $ExpectedSenshinSha256) {
     throw "SenshinGP.dll SHA-256 mismatch (expected post-#42 +0xEAE fix $ExpectedSenshinSha256)!"
 }
-foreach ($dll in @($ussDllSrc, $ymrDllSrc, $senshinDllSrc)) { Test-X64PeBinary -Path $dll }
+if ((Get-FileSha256Upper -Path $perfOptDllSrc) -ne $ExpectedPerfOptSha256) {
+    throw "Nioh3PerfOpt.dll SHA-256 mismatch (expected verified v1.5 $ExpectedPerfOptSha256)!"
+}
+foreach ($dll in @($ussDllSrc, $ymrDllSrc, $senshinDllSrc, $perfOptDllSrc)) { Test-X64PeBinary -Path $dll }
+$perfOptIniText = [System.IO.File]::ReadAllText($perfOptIniSrc, [System.Text.Encoding]::UTF8)
+if ($perfOptIniText -notmatch '(?m)^\s*Preset\s*=\s*ExtremeHQ\b') {
+    throw "Nioh3PerfOpt.ini MUST set Preset=ExtremeHQ: $perfOptIniSrc"
+}
+if ($perfOptIniText -match '(?m)^\s*GiGatherScale\s*=') {
+    throw "Nioh3PerfOpt.ini MUST keep [Fixes]/[GpuFixes] overrides commented out so 1-line Preset= switching works cleanly: $perfOptIniSrc"
+}
 
 # Verify YMR default INI enforces user-approved defaults (EnableStyleMeter=1, EnableLiving99Observe=0, Language=auto)
 $ymrIniText = [System.IO.File]::ReadAllText($ymrIniSrc, [System.Text.Encoding]::UTF8)
@@ -230,7 +243,7 @@ if ($ymrIniText -notmatch '(?m)^\s*EnableLiving99Observe\s*=\s*0\b') {
 if ($ymrIniText -notmatch '(?m)^\s*Language\s*=\s*auto\b') {
     throw "YokaiMorphRevival.default.ini MUST set Language=auto: $ymrIniSrc"
 }
-Write-Host "  - [OK] All 3 v2 x64 plugins + default INIs + soul core catalog verified."
+Write-Host "  - [OK] All 4 v2.1 x64 plugins + default INIs + soul core catalog verified."
 
 # Verified YokaiMorphRevival_assets (352 PNGs + manifest.json)
 $uiAssetsSrc = Join-Path $RepoRoot ((-join [char[]]@(0x4EC1,0x738B)) + '3' + (-join [char[]]@(0x5996,0x602A,0x6280,0x53D8,0x8EAB,0x590D,0x6D3B)) + '\releases\plugin\YokaiMorphRevival_assets')
@@ -321,6 +334,8 @@ Copy-Item -LiteralPath $ymrDllSrc     -Destination (Join-Path $dstBankPlugins 'Y
 Copy-Item -LiteralPath $ymrCatSrc     -Destination (Join-Path $dstBankPlugins 'YokaiMorphRevival_soul_cores_84.json') -Force
 Copy-Item -LiteralPath $ymrIniSrc     -Destination (Join-Path $dstBankPlugins 'YokaiMorphRevival.default.ini') -Force
 Copy-Item -LiteralPath $senshinDllSrc -Destination (Join-Path $dstBankPlugins 'SenshinGP.dll') -Force
+Copy-Item -LiteralPath $perfOptDllSrc -Destination (Join-Path $dstBankPlugins 'Nioh3PerfOpt.dll') -Force
+Copy-Item -LiteralPath $perfOptIniSrc -Destination (Join-Path $dstBankPlugins 'Nioh3PerfOpt.default.ini') -Force
 
 $dstUiAssets = Join-Path $dstBankPlugins 'YokaiMorphRevival_assets'
 Copy-TreeClean -SrcDir $uiAssetsSrc -DstDir $dstUiAssets
@@ -462,6 +477,8 @@ $noticeMap = [ordered]@{
     'spdlog.txt'              = (Join-Path $RuntimeRoot 'tools\spdlog\LICENSE')
     'zlib.txt'                = (Join-Path $RuntimeRoot 'tools\zlib\LICENSE')
     'nlohmann-json.txt'       = (Join-Path $RuntimeRoot 'tools\json\LICENSE.MIT')
+    'Nioh-3-Engine.txt'       = (Join-Path $RepoRoot 'docs\research\performance_optimization\references\AhmxdNYC_Nioh-3-Engine\LICENSE')
+    'nioh3fps.txt'            = (Join-Path $RepoRoot 'docs\research\performance_optimization\references\yogesh1239_nioh3fps\LICENSE')
 }
 foreach ($nk in $noticeMap.Keys) {
     $srcLic = $noticeMap[$nk]

@@ -164,7 +164,7 @@ inline void read_last_log_session(const fs::path& p,
 
 inline std::string extract_version_token(const std::vector<std::string>& lines) {
     for (const auto& ln : lines) {
-        for (const char* pat : {"Game version: ", "game version: ", "ready API1 "}) {
+        for (const char* pat : {"Game version: ", "game version: ", "ready API1 ", "Game="}) {
             size_t idx = ln.find(pat);
             if (idx != std::string::npos) {
                 size_t s = idx + std::strlen(pat);
@@ -218,6 +218,9 @@ inline bool is_log_ok_line(const std::string& ln, const std::string& kind) {
     }
     if (kind == "SenshinGP") {
         return ln.find("ready API1") != std::string::npos;
+    }
+    if (kind == "Nioh3PerfOpt") {
+        return ln.find("initialized cleanly") != std::string::npos;
     }
     return false;
 }
@@ -280,7 +283,8 @@ inline nlohmann::json inspect_all_plugin_logs(const fs::path& game_dir) {
         {"LooseFileLoader",        inspect_single_log(game_dir / L"logs" / L"LooseFileLoader.log", "LooseFileLoader")},
         {"YokaiMorphRevival",      inspect_single_log(game_dir / L"plugins" / L"YokaiMorphRevival.log", "YokaiMorphRevival")},
         {"UnrestrictedSkillSlots", inspect_single_log(game_dir / L"plugins" / L"UnrestrictedSkillSlots.log", "UnrestrictedSkillSlots")},
-        {"SenshinGP",              inspect_single_log(game_dir / L"plugins" / L"SenshinGP.log", "SenshinGP")}
+        {"SenshinGP",              inspect_single_log(game_dir / L"plugins" / L"SenshinGP.log", "SenshinGP")},
+        {"Nioh3PerfOpt",           inspect_single_log(game_dir / L"plugins" / L"Nioh3PerfOpt.log", "Nioh3PerfOpt")}
     };
 }
 

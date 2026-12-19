@@ -79,6 +79,7 @@ Assert-True ($pRec.Features.ki_pulse_sound -and $pRec.Features.ki_pulse_visual) 
 Assert-True ($pRec.Features.human_down -eq 'v5') 'recommended: human_down=v5'
 Assert-True ($pRec.Features.yokai_suite -eq $true) 'recommended: yokai_suite=true'
 Assert-True ($pRec.Features.style_meter -eq $true) 'recommended: style_meter=true (default ON)'
+Assert-True ($pRec.Features.perf_opt_mode -eq 'ExtremeHQ') 'recommended: perf_opt_mode=ExtremeHQ'
 Assert-True ($pRec.Features.living99_observe -eq $false) 'recommended: living99_observe=false (default OFF)'
 Assert-True ($pRec.Features.katana_d12 -eq $false -and $pRec.Features.samurai_splitstaff -eq $false) 'recommended: exp OFF'
 Assert-True ($pRec.HasExperimentalSaveRisk -eq $false) 'recommended: zero save risk'
@@ -90,11 +91,12 @@ Assert-True ($pFull.HasExperimentalSaveRisk -and $pFull.ActiveSlotsLocked) 'full
 Assert-True ((Get-Nioh3MatchingPresetId -Features $pFull.Features) -eq 'full_suite') 'preset match full_suite'
 
 $pCombat = Resolve-Nioh3FeatureDependencies -Features (Get-Nioh3PresetFeatures -PresetId 'combat_only')
-Assert-True ($pCombat.Features.active_slots -and -not $pCombat.Features.yokai_suite -and -not $pCombat.Features.style_meter) 'combat_only: no yokai/style'
+Assert-True ($pCombat.Features.active_slots -and -not $pCombat.Features.yokai_suite -and -not $pCombat.Features.style_meter -and $pCombat.Features.perf_opt_mode -eq 'ExtremeHQ') 'combat_only: no yokai/style, perf_opt=ExtremeHQ'
 Assert-True ((Get-Nioh3MatchingPresetId -Features $pCombat.Features) -eq 'combat_only') 'preset match combat_only'
 
 $pDash = Resolve-Nioh3FeatureDependencies -Features (Get-Nioh3PresetFeatures -PresetId 'dash_only')
 Assert-True ($pDash.Features.dash_skates_mode -eq 'full' -and $pDash.Features.dash_tracking_mode -eq 'strong_heavy') 'dash_only: skates + strong_heavy'
+Assert-True ($pDash.Features.perf_opt_mode -eq 'off') 'dash_only: perf_opt_mode=off'
 Assert-True (-not $pDash.NeedsPluginLoader -and -not $pDash.NeedsLooseFileLoader) 'dash_only: ZERO DLL / ZERO LFL'
 Assert-True ($pDash.Features.human_down -eq 'off' -and -not $pDash.Features.active_slots) 'dash_only: clean minimal'
 Assert-True ((Get-Nioh3MatchingPresetId -Features $pDash.Features) -eq 'dash_only') 'preset match dash_only'

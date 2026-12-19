@@ -3,13 +3,13 @@
     "locale": "zh-CN",
     "lang_code": "zh",
     "display_name": "简体中文",
-    "version": "v2.0.0-beta2"
+    "version": "v2.1.0"
   },
   "app": {
-    "window_title": "仁王 3 全套 Mod 管理器 v2.0.0-beta2（Steam v3.0.2.0 DLC2）",
+    "window_title": "仁王 3 全套 Mod 管理器 v2.1.0（Steam v3.0.2.0 DLC2）",
     "header_title": "仁王 3 Mod 管理器",
-    "header_subtitle": "Steam v3.0.2.0（天草大乱 DLC2）· 零依赖模块化实时合成套件",
-    "version_pill": "v2.0.0-beta2",
+    "header_subtitle": "Steam v3.0.2.0（天草大乱 DLC2）· 零依赖模块化实时合成与底层性能优化套件",
+    "version_pill": "v2.1.0",
     "lang_toggle": "EN / English",
     "lang_toggle_tooltip": "立即切换界面语言为 English，并在应用时同步游戏内插件语言"
   },
@@ -30,7 +30,7 @@
     "pill_prereq_invalid": "前置：检测到非 x64 异常 DLL",
     "pill_proc_closed": "游戏进程：已关闭",
     "pill_proc_running": "游戏运行中 — 请先完全退出！",
-    "legacy_rc2_hint": "检测到旧版 v1.0.0-rc2 备份（archive_backup_v2.02_vanilla）。若游戏已更新至 Steam v3.0.2.0，直接点击「应用更改」即可平滑升级至 v2.0.0-beta2：自动清理旧版 v2.02 残留，并完整保留您的个人 INI 配置与魂核配装（YokaiMorphRevival_loadout.json）。"
+    "legacy_rc2_hint": "检测到旧版 v1.0.0-rc2 备份（archive_backup_v2.02_vanilla）。若游戏已更新至 Steam v3.0.2.0，直接点击「应用更改」即可平滑升级至 v2.1.0：自动清理旧版 v2.02 残留，并完整保留您的个人 INI 配置与魂核配装（YokaiMorphRevival_loadout.json）。"
   },
   "tabs": {
     "features": "功能管理",
@@ -40,13 +40,13 @@
   "presets": {
     "section_title": "一键预设方案（点击后可继续微调，确认无误再点底部「应用更改」）",
     "recommended_title": "推荐默认",
-    "recommended_sub": "武技槽位 + 冲A滑板鞋 + 仁二手感 + 人形拉起身v5 + 妖怪技 + 评分HUD（零坏档风险）",
+    "recommended_sub": "武技槽位 + 冲A滑板鞋 + 仁二手感 + 人形拉起身v5 + 妖怪技(超60帧修复) + 评分HUD + 底层性能优化（零坏档风险）",
     "recommended_badge": "推荐 · 安全",
     "full_suite_title": "全功能拉满（实验）",
     "full_suite_sub": "推荐默认 + 太刀双招（斩铁剑/专心）+ 武士机关棍（23节点）",
     "full_suite_badge": "含存档写入",
     "combat_only_title": "纯战斗手感",
-    "combat_only_sub": "保留武技槽位、冲A滑板鞋、仁二手感与人形拉起身，关闭妖怪技与评分HUD",
+    "combat_only_sub": "保留武技槽位、冲A滑板鞋、仁二手感、人形拉起身与底层性能优化，关闭妖怪技与评分HUD",
     "combat_only_badge": "轻量战斗",
     "dash_only_title": "纯冲A滑板鞋",
     "dash_only_sub": "零 DLL 纯档案改动，仅保留冲A滑板鞋与原版上/中段冲重追踪",
@@ -172,6 +172,19 @@
       "deps": "由 YokaiMorphRevival.dll 渲染，需要 dinput8.dll；不强依赖 LooseFileLoader.dll。",
       "safety": "零存档风险：纯实时 DX12 叠加层显示，不写入任何存档数据。"
     },
+    "perf_opt": {
+      "title": "底层 CPU + DX12 GPU 性能优化（Nioh3PerfOpt v1.5）",
+      "short": "无损 DX12 屏障合批(-68.5%) + 378 处引擎 CPU 补丁 + 4 档画质/帧率预设（实测 104+ FPS / 0 卡顿）",
+      "desc": "原生 C++ 引擎底层优化插件（独立兼容原版及本套件）：修复后台线程饥饿、大小核 P 核调度、DX12 PSO 磁盘缓存与查找去重、378 处热路径原子/矢量/渲染参数复制补丁，以及无损 DX12 Barrier 合批（消除 68.5% 冗余屏障）与 PSO 去重（26%）。同时支持 4 档预设：ExtremeHQ（默认，原生分辨率极高画质，RTX 4060 1080p 实战均值 104+ FPS / 1% Low 69 FPS / 0 帧 ≥33ms 卡顿）、BalancedHQ（更偏原生体积雾/反射）、PureArch（100% 像素级原版画质，仅启用无损 CPU+DX12 架构修复）、Performance（中低端显卡额外轻量化 SSAO/阴影距离/雾网格）。",
+      "controls": "游戏内快捷键：F8 = GPU X-Ray 与 RTX 硬件时间戳分析，F9 = 5 秒 CPU 采样，F10 = 重置统计窗口，F11 = 导出实时快照至 plugins\\Nioh3PerfOpt.log。高级微调可直接编辑 plugins\\Nioh3PerfOpt.ini。",
+      "deps": "需要 dinput8.dll + Nioh3PerfOpt.dll（应用时自动部署并同步 Preset）；不需要 LooseFileLoader.dll。",
+      "safety": "零存档风险：纯运行时 CPU/DX12 性能调度与渲染管线优化；联网联机自动关闭自适应帧 pacing。随时可切档或关闭。"
+    },
+    "perf_opt_extreme_hq": "ExtremeHQ 极高画质（默认推荐 · 100% 原生分辨率）",
+    "perf_opt_balanced_hq": "BalancedHQ 均衡高画质",
+    "perf_opt_pure_arch": "PureArch 纯无损架构（100% 像素级原版画质）",
+    "perf_opt_performance": "Performance 极致帧率（轻量化 SSAO/阴影/雾）",
+    "perf_opt_off": "关闭（不加载性能优化插件）",
     "living99_observe": {
       "title": "新九十九观察试算日志（实验 · 默认关）",
       "short": "开发者/进阶玩家用：仅记录九十九武器原型观测指标，不改动核心数值",
@@ -199,7 +212,7 @@
   },
   "inspector": {
     "title": "功能详情与说明",
-    "default_title": "欢迎使用仁王 3 Mod 管理器 v2.0",
+    "default_title": "欢迎使用仁王 3 Mod 管理器 v2.1",
     "default_desc": "将鼠标悬停或点击左侧任意功能卡片，即可在此查看详细玩法说明、按键指南、前置依赖与存档安全提示。\n\n上方提供 4 套一键预设：日常游玩推荐「推荐默认」（零存档风险）；想体验太刀双招与武士机关棍可点选「全功能拉满（实验）」并先备份存档。",
     "desc_heading": "功能说明",
     "controls_heading": "操作与玩法提示",
@@ -247,7 +260,7 @@
     },
     "restore": {
       "title": "确认还原纯净原版",
-      "body": "即将从只读原版备份（archive_backup_v3.02_vanilla）逐字节还原 Steam v3.0.2.0 全部原始档案与 package 文件，并仅清理本套件管理的插件与 mods 子目录。\n\n以下个人文件将被严格保留，绝不删除：\n• plugins\\YokaiMorphRevival_loadout.json（您的神社魂核配装）\n• plugins\\YokaiMorphRevival.ini 与 UnrestrictedSkillSlots.ini\n• dinput8.dll、plugins\\LooseFileLoader.dll/.ini 及所有第三方 Mod\n\n确认现在执行还原吗？",
+      "body": "即将从只读原版备份（archive_backup_v3.02_vanilla）逐字节还原 Steam v3.0.2.0 全部原始档案与 package 文件，并仅清理本套件管理的插件与 mods 子目录。\n\n以下个人文件将被严格保留，绝不删除：\n• plugins\\YokaiMorphRevival_loadout.json（您的神社魂核配装）\n• plugins\\YokaiMorphRevival.ini、UnrestrictedSkillSlots.ini 与 Nioh3PerfOpt.ini / _pso.cache\n• dinput8.dll、plugins\\LooseFileLoader.dll/.ini 及所有第三方 Mod\n\n确认现在执行还原吗？",
       "btn_confirm": "确认还原原版",
       "btn_cancel": "取消"
     },
@@ -261,7 +274,7 @@
     },
     "reset_ini": {
       "title": "确认恢复默认 INI 配置",
-      "body": "即将把 YokaiMorphRevival.ini 与 UnrestrictedSkillSlots.ini 恢复为 v2.0.0-beta2 默认参数（现有文件会自动备份为 .bak.<时间戳>）。\n\n您的神社魂核配装文件 YokaiMorphRevival_loadout.json 不会被触碰。确认继续吗？"
+      "body": "即将把 YokaiMorphRevival.ini 与 UnrestrictedSkillSlots.ini 恢复为 v2.1.0 默认参数（现有文件会自动备份为 .bak.<时间戳>）。\n\n您的神社魂核配装文件 YokaiMorphRevival_loadout.json 不会被触碰。确认继续吗？"
     },
     "composer_errors": {
       "title": "无法执行操作",
@@ -390,7 +403,7 @@
     "credits_title": "致谢、开源许可与更新保护说明",
     "credits_author": "整合套件作者：只知道玩大蛇的废柴（B站）｜原创部分采用 CC BY-NC-SA 4.0（完全免费，严禁任何形式商用倒卖）",
     "credits_muse": "武技调整 Mod 致谢：基于 B 站 UP 主「暮色何其深」（space.bilibili.com/3706924560288576）作品修改，已获原作者授权。",
-    "credits_kassent": "前置工具致谢：感谢 kassent 提供 NIOH3-Plugin-Loader（MIT）与 Loose File Loader（Nexus #90）。前置未向 kassent 另行申请授权，如有冒犯请联系整合包作者删除。",
+    "credits_kassent": "社区致谢：感谢 kassent 提供 NIOH3-Plugin-Loader（MIT）与 Loose File Loader（Nexus #90）；感谢 AhmxdNYC（Nioh-3-Engine，MIT）与 yogesh1239（nioh3fps，MIT）在引擎性能优化上的开创性研究。前置未向 kassent 另行申请授权，如有冒犯请联系整合包作者删除。",
     "credits_update_protect": "更新保护原则：本包仅适配《仁王 3》Steam v3.0.2.0（DLC2）。若官方发布更新导致 Nioh3.exe 校验不匹配，管理器会自动锁定写入以防止旧档案覆盖坏游戏；此时请勿使用旧备份回退，请通过 Steam「验证游戏文件的完整性」恢复官方文件。"
   },
   "dialogs": {
@@ -406,7 +419,7 @@
     "folder_not_found": "目录尚不存在：{0}"
   },
   "cli": {
-    "started": "[Nioh3ModManager v2.0.0-beta2] 无头模式执行操作：{0}",
+    "started": "[Nioh3ModManager v2.1.0] 无头模式执行操作：{0}",
     "game_dir": "目标游戏目录：{0}",
     "done": "[完成] 操作 {0} 执行成功。",
     "failed": "[错误] 操作 {0} 失败：{1}"

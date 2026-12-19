@@ -375,6 +375,7 @@ function Get-CurrentUiFeatures {
         living99_observe   = [bool](Get-Ctrl 'chkLiving99Observe').IsChecked
         katana_d12         = [bool](Get-Ctrl 'chkKatanaD12').IsChecked
         samurai_splitstaff = [bool](Get-Ctrl 'chkSamuraiSplitstaff').IsChecked
+        perf_opt_mode      = Get-ComboSelectedTag -Combo (Get-Ctrl 'cmbPerfOpt') -Fallback 'ExtremeHQ'
     }
 }
 
@@ -487,6 +488,7 @@ function Set-UiFeatures {
         (Get-Ctrl 'chkLiving99Observe').IsChecked   = [bool]$f['living99_observe']
         (Get-Ctrl 'chkKatanaD12').IsChecked         = [bool]$f['katana_d12']
         (Get-Ctrl 'chkSamuraiSplitstaff').IsChecked = [bool]$f['samurai_splitstaff']
+        Set-ComboByTag -Combo (Get-Ctrl 'cmbPerfOpt') -TagValue ([string]$f['perf_opt_mode'])
     }
     finally {
         $script:SuppressFeatureEvents = $prev
@@ -987,7 +989,8 @@ function Render-InspectionStatus {
         @{ Key = 'LooseFileLoader';        Pill = 'pillDiagLfl';     Status = 'txtDiagLflStatus';     Detail = 'txtDiagLflDetail' },
         @{ Key = 'YokaiMorphRevival';      Pill = 'pillDiagYmr';     Status = 'txtDiagYmrStatus';     Detail = 'txtDiagYmrDetail' },
         @{ Key = 'UnrestrictedSkillSlots'; Pill = 'pillDiagUss';     Status = 'txtDiagUssStatus';     Detail = 'txtDiagUssDetail' },
-        @{ Key = 'SenshinGP';              Pill = 'pillDiagSenshin'; Status = 'txtDiagSenshinStatus'; Detail = 'txtDiagSenshinDetail' }
+        @{ Key = 'SenshinGP';              Pill = 'pillDiagSenshin'; Status = 'txtDiagSenshinStatus'; Detail = 'txtDiagSenshinDetail' },
+        @{ Key = 'Nioh3PerfOpt';           Pill = 'pillDiagPerfOpt'; Status = 'txtDiagPerfOptStatus'; Detail = 'txtDiagPerfOptDetail' }
     )
     foreach ($dr in $diagRows) {
         $info = Get-Nioh3PropValue -Object $rep.plugins -Name $dr.Key -Default $null
@@ -1093,6 +1096,11 @@ function Apply-GuiLanguage {
     (Get-Ctrl 'optHumanDownV5').Content          = T 'features.human_down_v5'
     (Get-Ctrl 'optHumanDownV4').Content          = T 'features.human_down_v4'
     (Get-Ctrl 'optHumanDownOff').Content         = T 'features.human_down_off'
+    (Get-Ctrl 'optPerfOptExtremeHQ').Content     = T 'features.perf_opt_extreme_hq'
+    (Get-Ctrl 'optPerfOptBalancedHQ').Content    = T 'features.perf_opt_balanced_hq'
+    (Get-Ctrl 'optPerfOptPureArch').Content      = T 'features.perf_opt_pure_arch'
+    (Get-Ctrl 'optPerfOptPerformance').Content   = T 'features.perf_opt_performance'
+    (Get-Ctrl 'optPerfOptOff').Content           = T 'features.perf_opt_off'
     (Get-Ctrl 'optIniLangAuto').Content          = T 'tuning.opt_lang_auto'
     (Get-Ctrl 'optIniLangZh').Content            = T 'tuning.opt_lang_zh'
     (Get-Ctrl 'optIniLangEn').Content            = T 'tuning.opt_lang_en'
@@ -1242,7 +1250,7 @@ foreach ($chkName in @('chkActiveSlots', 'chkYokaiSuite', 'chkStyleMeter', 'chkL
     })
 }
 
-foreach ($cmbName in @('cmbDashSkates', 'cmbDashTracking', 'cmbHumanDown')) {
+foreach ($cmbName in @('cmbDashSkates', 'cmbDashTracking', 'cmbHumanDown', 'cmbPerfOpt')) {
     (Get-Ctrl $cmbName).Add_SelectionChanged({
         if ($script:SuppressFeatureEvents) { return }
         Update-LiveSelectionSummary
@@ -1284,6 +1292,7 @@ $inspectorRows = [ordered]@{
     'row_human_down'         = 'human_down'
     'row_yokai_suite'        = 'yokai_suite'
     'row_style_meter'        = 'style_meter'
+    'row_perf_opt'           = 'perf_opt'
     'row_living99_observe'   = 'living99_observe'
     'row_katana_d12'         = 'katana_d12'
     'row_samurai_splitstaff' = 'samurai_splitstaff'
@@ -1605,7 +1614,7 @@ if (-not [string]::IsNullOrWhiteSpace($startupGameDir)) {
 Set-UiFeatures -Features (Get-Nioh3PresetFeatures -PresetId 'recommended')
 Apply-GuiLanguage -Locale $script:CurrentLocale
 Invoke-RefreshInspection -SyncFeaturesFromInstalled
-Add-ActivityLog ("Nioh 3 Mod Manager v2.0.0-beta2 ready (locale=$script:CurrentLocale).")
+Add-ActivityLog ("Nioh 3 Mod Manager v2.1.0 ready (locale=$script:CurrentLocale).")
 
 if ($GuiSmokeTest) {
     $script:SmokeTestError = ''
@@ -1650,7 +1659,7 @@ if ($GuiSmokeTest) {
             if ((Get-Ctrl 'chkCombatMaster').IsChecked -ne $true) { throw 'chkCombatMaster should be checked ($true)' }
 
             # 4. Hover/select inspector updates
-            foreach ($fk in @('active_slots', 'dash_tracking', 'katana_d12', 'samurai_splitstaff')) {
+            foreach ($fk in @('active_slots', 'dash_tracking', 'perf_opt', 'katana_d12', 'samurai_splitstaff')) {
                 Show-FeatureInspector -FeatureKey $fk
                 if ([string]::IsNullOrWhiteSpace((Get-Ctrl 'txtInspDesc').Text)) { throw "Empty inspector desc for $fk" }
             }

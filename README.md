@@ -1,27 +1,28 @@
-# Nioh 3 Combat Mod Suite (`v2.0.0-beta2` · Steam DLC2 `v3.0.2.0`)
+# Nioh 3 Combat Mod Suite (`v2.1.0` · Steam DLC2 `v3.0.2.0`)
 
-[简体中文说明 (README_ZH.md)](README_ZH.md) · [AI Engineering Workflow](docs/AI_WORKFLOW.md) · [Third-Party Notices](THIRD_PARTY_NOTICES.md) · [License (CC BY-NC-SA 4.0)](LICENSE)
+[简体中文说明 (README_ZH.md)](README_ZH.md) · [Performance Optimization (`Nioh3PerfOpt v1.5`)](docs/PERFORMANCE_OPTIMIZATION.md) · [AI Engineering Workflow](docs/AI_WORKFLOW.md) · [Third-Party Notices](THIRD_PARTY_NOTICES.md) · [License (CC BY-NC-SA 4.0)](LICENSE)
 
-> **Pure-source open-source repository** for the **Nioh 3 Modular Combat Mod Suite & Bilingual Manager** targeting **Steam *Nioh 3* `v3.0.2.0` (DLC2)** (with automatic 1-click backup migration from `v3.0.1.0`).
+> **Pure-source open-source repository** for the **Nioh 3 Modular Combat & Performance Mod Suite + Bilingual Manager** targeting **Steam *Nioh 3* `v3.0.2.0` (DLC2)** (with automatic 1-click backup migration from `v3.0.1.0`).
 >
 > Contains **zero** official game files, **zero** compiled binaries, and **zero** redistributed third-party closed-source loaders. All archive/package patches are composed locally on the user's legitimate Steam copy at install time by our native C++ engine (`Nioh3ModComposer.exe`).
 
 ---
 
-## 1. Feature Highlights (`v2.0.0-beta2` · Steam `v3.0.2.0`)
+## 1. Feature Highlights (`v2.1.0` · Steam `v3.0.2.0`)
 
 Every module is independently toggleable in the bilingual WPF manager (`zh-CN` / `en-US`) or headless CLI:
 
 | Category | Module | Highlights |
 |---|---|---|
+| **CPU + DX12 GPU Optimizer** | **`Nioh3PerfOpt v1.5`** (`plugins/Nioh3PerfOpt`) | **378 verified v3.0.2.0 CPU hot-path patches** + **lossless DX12 Barrier Coalescing (-68.5%)** + **PSO Dedup (26%)** + PSO disk cache + online-safe Adaptive Pacing + **4 presets** (`ExtremeHQ` [default], `BalancedHQ`, `PureArch`, `Performance`). Live-proven **104.1–107.2 FPS avg / 69.0 FPS 1% low / 0 hitches >=33ms** on RTX 4060 1080p combat. See [`docs/PERFORMANCE_OPTIMIZATION.md`](docs/PERFORMANCE_OPTIMIZATION.md). |
 | **Core Skill System** | **Unrestricted Skill Slots** (`plugins/UnrestrictedSkillSlots`) | Universal skill slot customization across all 16 weapons with slot-aware runtime dispatch filtering and 11-hook SafetyHook engine. |
 | **Movement & Feel** | **Dash / Skates & Tracking** (`builders/arch_01_02_06_v2`) | Full / light skates modes + 3 dash-tracking presets (`strong_heavy`, `low_all`, `vanilla_all`). |
 | **Combat Feel Pack** | **Iai / Recoil / Pre-Input / Guard-Dash** | Independently toggleable 4-bit combat responsiveness suite (archive_01 + archive_02 surgical deltas). |
 | **Audio & Visuals** | **Ki Pulse SFX & VFX** (`builders/pkg_mods_v2`) | Restores classic Ki Pulse audio/visual feedback by patching the user's own local `package/*.fdata` streams (zero copyrighted game audio distributed). |
 | **Enemy Physics** | **Nioh 2 Boss Human Down** (`v5` / `v4` / `off`) | Restores classic Nioh 2 human-boss knockdown / ground-finisher state flow via clean archive_01 state-machine transitions. |
-| **Yokai Mechanics** | **Yokai Morph Revival + DX12 HUD + Style Meter** (`plugins/YokaiMorphRevival`) | Full Nioh 2-style Yokai Shift / Burst Counter / Guardian Spirit Skill revival, Shrine Attunement UI, 84-core catalog, DX12 overlay HUD, and integrated **Style Meter** (`src/style99/`, MIT by AhmxdNYC). |
-| **Experimental Extensions** | **Katana Dual-Skill + SenshinGP** (`plugins/SenshinGP`) & **Samurai Splitstaff** (`builders/arch_03_08_17_v2`) | Cross-stance martial arts extensions with Guard-Point native plugin (`ActionFSM+0xEAE` verified for v3.0.1.0) and Unicorn-verified preload pool budget (`sum(list1) <= 65535`). |
-| **Zero-Bloat Composer & GUI** | **`Nioh3ModComposer.exe` + Bilingual WPF Manager** (`composer/`, `manager/`) | Real-time binary delta composer (`.n3lfmb`, `.n3rdb`, `.n3kids`), `Nioh3.exe` SHA-256 update-protection lock, 1-click vanilla backup & lossless rollback, 1-click Save Backup/Verify, legacy `v1.0.0-rc2 -> v2.0.0-beta1` painless upgrade, and friendly bilingual error guidance (`steam://validate/3681010`). |
+| **Yokai Mechanics** | **Yokai Morph Revival + >60 FPS Fix + DX12 HUD + Style Meter** (`plugins/YokaiMorphRevival`) | Full Nioh 2-style Yokai Shift / Burst Counter / Guardian Spirit Skill revival, **>60 FPS Yokai Skill early-dissipation fix**, Shrine Attunement UI, 84-core catalog, DX12 overlay HUD, and integrated **Style Meter** (`src/style99/`, MIT by AhmxdNYC). |
+| **Experimental Extensions** | **Katana Dual-Skill + SenshinGP** (`plugins/SenshinGP`) & **Samurai Splitstaff** (`builders/arch_03_08_17_v2`) | Cross-stance martial arts extensions with Guard-Point native plugin (`ActionFSM+0xEAE` verified) and Unicorn-verified preload pool budget (`sum(list1) <= 65535`). |
+| **Zero-Bloat Composer & GUI** | **`Nioh3ModComposer.exe` + Bilingual WPF Manager** (`composer/`, `manager/`) | Real-time binary delta composer (`.n3lfmb`, `.n3rdb`, `.n3kids`), `Nioh3.exe` SHA-256 update-protection lock, 1-click vanilla backup & lossless rollback, 1-click Save Backup/Verify, `Nioh3PerfOpt` preset sync & live diagnostics, and friendly bilingual error guidance (`steam://validate/3681010`). |
 
 ---
 
@@ -33,11 +34,12 @@ Nioh3-Combat-Mod-Suite/
 ├── LICENSE                     # CC BY-NC-SA 4.0 (original code & docs)
 ├── THIRD_PARTY_NOTICES.md      # Complete third-party licenses & credits
 ├── .agents/skills/             # 5 domain-specialized AI skills (martial arts, RE, hijacks, N2 port, triage)
-├── docs/                       # AI workflow, martial arts QA, roadmap, patch format, DLC2 RE reports
+├── docs/                       # Performance optimization doc, AI workflow, martial arts QA, roadmap, patch format
 ├── engine_db/                  # Single-source-of-truth YAML DB (functions, hijacks, IDs) + generated index
 ├── plugins/
 │   ├── third_party/            # Shared SafetyHook (BSL-1.0), PluginAPI.h (MIT), Zydis fetch guide
-│   ├── YokaiMorphRevival/      # C++23 DX12 + SafetyHook plugin (incl. AhmxdNYC Style Meter)
+│   ├── Nioh3PerfOpt/           # Native C++23 CPU + DX12 GPU optimizer v1.5 (4 presets + 143 unit tests)
+│   ├── YokaiMorphRevival/      # C++23 DX12 + SafetyHook plugin (incl. >60 FPS fix & AhmxdNYC Style Meter)
 │   ├── UnrestrictedSkillSlots/ # C++23 skill-slot & menu filter plugin + 8 unit-test suites
 │   └── SenshinGP/              # C++23 + MASM Guard-Point plugin + standalone unit tests
 ├── composer/                   # Native C++20 zero-dependency binary patch composer (zlib + nlohmann/json)
@@ -45,7 +47,7 @@ Nioh3-Combat-Mod-Suite/
 ├── builders/                   # Modular patch-bank generators & release packager/verifier (zero binaries)
 └── tools/
     ├── harness/                # Offline CI harness (lint_repo, check_hijacks, 76 unit tests)
-    ├── dlc2_re/                # Read-only SteamStub runtime capture, AOB scanner, Unicorn pool checker
+    ├── dlc2_re/                # Read-only SteamStub runtime capture, AOB scanner, byte-patch gen, Unicorn checker
     └── research/               # Martial-art comparator & KT asset inspection toolkit (nioh_assets)
 ```
 
@@ -96,6 +98,9 @@ cmake --build build/uss
 # 3. YokaiMorphRevival.dll (requires plugins/third_party/Zydis.{c,h})
 cmake -S plugins/YokaiMorphRevival -B build/ymr -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build/ymr
+
+# 4. Nioh3PerfOpt.dll (requires SafetyHook + local v3.0.2.0 unpacked .text pin capture)
+python plugins/Nioh3PerfOpt/build_perf_opt.py
 ```
 
 ---
@@ -105,7 +110,8 @@ cmake --build build/ymr
 Full license texts are provided in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md):
 
 - **Martial Arts Base Mod**: Built with explicit permission upon the work of **[暮色何其深](https://space.bilibili.com/3706924560288576)** (Bilibili).
-- **Style Meter (`src/style99/`)**: **AhmxdNYC** — MIT License (`Copyright (c) 2026 AhmxdNYC`).
+- **Style Meter (`src/style99/`) & Engine Performance Research**: **AhmxdNYC** — MIT License (`Copyright (c) 2026 AhmxdNYC`, [Nioh-3-Engine](https://github.com/AhmxdNYC/Nioh-3-Engine)).
+- **Adaptive Pacing & Render-Pass Research**: **yogesh1239** — MIT License ([nioh3fps](https://github.com/yogesh1239/nioh3fps)).
 - **Plugin & Loose File Loaders**: **kassent** — [NIOH3-Plugin-Loader](https://github.com/kassent/NIOH3-Plugin-Loader) (MIT License) & [Loose File Loader](https://www.nexusmods.com/nioh3/mods/90) (download directly from NexusMods; never redistributed here).
 - **Core C/C++ Libraries**: **SafetyHook** (BSL-1.0), **Zydis** (MIT), **zlib** (zlib License), **nlohmann/json** (MIT).
 - **Upstream RE Tool References**: [hearhellacopters/G1Viewer](https://github.com/hearhellacopters/G1Viewer), [kassent/Nioh3-Model-Texture-Mapping-Database](https://github.com/kassent/Nioh3-Model-Texture-Mapping-Database), [Joschuka/Project-G1M](https://github.com/Joschuka/Project-G1M), [eArmada8/yumia_fdata_tools](https://github.com/eArmada8/yumia_fdata_tools), [vlyro/Nioh3-G1MS](https://github.com/vlyro/Nioh3-G1MS), and [Blender 4.5 LTS](https://www.blender.org/).

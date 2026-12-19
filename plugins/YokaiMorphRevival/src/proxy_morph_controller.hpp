@@ -767,6 +767,7 @@ private:
     float                  last_safe_pos_[4]{0.0f, 0.0f, 0.0f, 1.0f};
     uint32_t               pending_frames_                 = 0u;
     uint32_t               active_frames_                  = 0u;
+    double                 active_frames_60_               = 0.0;
     float                  elapsed_sec_                    = 0.0f;
     bool                   player_dissolve_done_           = false;
     float                  player_dissolve_elapsed_frames_ = 0.0f;

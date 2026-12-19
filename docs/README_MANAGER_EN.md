@@ -1,6 +1,6 @@
 # Nioh 3 Modular Mod Manager — User Guide
 
-- **Version**: `v2.0.0-beta2`
+- **Version**: `v2.1.0`
 - **Target Game Build**: **Nioh 3 Steam `v3.0.2.0` (DLC2)**
 - **Suite Author**: **只知道玩大蛇的废柴 (Bilibili)**
 - **License**: **CC BY-NC-SA 4.0** (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International)
@@ -30,9 +30,9 @@
 
 | Preset | Included Features | Save Safety | Prerequisites | Best For |
 | --- | --- | --- | --- | --- |
-| **Recommended** | Unrestricted Skill Slots + Dash Skates (`FullSkates` + `strong_heavy` tracking) + all 6 Nioh 2 Combat Feel toggles + Human Down `v5` + Yokai Suite + **Style Meter HUD** | **Zero Save Risk** | `dinput8.dll` (bundled) + `LooseFileLoader.dll` | Best default single-player experience |
+| **Recommended** | Unrestricted Skill Slots + Dash Skates (`FullSkates` + `strong_heavy` tracking) + all 6 Nioh 2 Combat Feel toggles + Human Down `v5` + Yokai Suite (>60 FPS fix) + **Style Meter HUD** + **`Nioh3PerfOpt v1.5` (`ExtremeHQ`)** | **Zero Save Risk** | `dinput8.dll` (bundled) + `LooseFileLoader.dll` | Best default single-player experience |
 | **Full Suite (Exp.)** | Recommended + **Katana Dual Arts (Zantetsuken / Senshin)** + **Samurai Splitstaff (23 Nodes, Drop & Forge)** | **Writes to Save (Backup First!)** | `dinput8.dll` + `LooseFileLoader.dll` | Players wanting custom Katana arts & Samurai Splitstaff |
-| **Combat Feel Only** | Unrestricted Skill Slots + Dash Skates + Nioh 2 Combat Feel + Human Down `v5` (no Yokai Suite or Style Meter) | **Zero Save Risk** | `dinput8.dll` (`LooseFileLoader.dll` only for Ki Pulse audio/visual) | Pure melee combat refinement |
+| **Combat Feel Only** | Unrestricted Skill Slots + Dash Skates + Nioh 2 Combat Feel + Human Down `v5` + `Nioh3PerfOpt v1.5` (no Yokai Suite or Style Meter) | **Zero Save Risk** | `dinput8.dll` (`LooseFileLoader.dll` only for Ki Pulse audio/visual) | Pure melee combat refinement + high FPS |
 | **Dash Skates Only** | Dash Skates (`FullSkates`) + Vanilla High/Mid Dash Strong tracking only | **Zero Save Risk** | **Zero DLL / No Loaders Needed** | Ultra-lightweight pure archive build |
 
 ---
@@ -70,7 +70,17 @@
    - **Ame-no-Mitori Guardian Spirit Ultimate** with Talisman Ki-Pulse cancel, plus full Gamepad & KBM (`LAlt` conflict-free remap) support.
 6. **Style Meter HUD**
    - **Default ON!** Live action-game style rank gauge (`D -> SSS`) supporting instant English & Chinese localization. Runs cleanly even when Yokai Suite is turned OFF.
-7. **Living Weapon 99 Shadow Log (Experimental · Default OFF)**
+7. **Native CPU + DX12 GPU Performance Optimizer (`Nioh3PerfOpt v1.5`)**
+   - **Default ON (`ExtremeHQ`)**: Native C++ performance plugin featuring 378 verified v3.0.2.0 CPU hot-path patches (atomic stalls, AVX2/SSE2 math, RenderParams memcpy, draw-list galloping, PSO lookup memoization & disk cache, hybrid P-core affinity, background-starvation fix, and online-safe Adaptive Pacing) plus **lossless DX12 Barrier Coalescing (-68.5% redundant barriers) and PSO deduplication (26%)**.
+   - **4 Built-In Presets**:
+     - **`ExtremeHQ` (Default)**: 100% native resolution high visual fidelity; live-verified **104+ FPS avg / 69 FPS 1% low / 0 hitches >=33ms** on RTX 4060 1080p combat.
+     - **`BalancedHQ`**: Lighter native-resolution visual tuning closer to vanilla.
+     - **`PureArch`**: 100% pixel-identical vanilla visuals (pure lossless CPU + DX12 architecture fixes only).
+     - **`Performance`**: Extra GPU headroom via lighter SSAO (`0.50x`), shadow distance (`0.70x`), and volumetric fog grid (`0.60x`).
+   - In-game hotkeys: `F8` (GPU X-Ray + hardware timestamp pass profile), `F9` (5s CPU X-Ray), `F10` (Reset window), `F11` (Dump snapshot).
+   - Also pairs with the **`YokaiMorphRevival.dll` >60 FPS Yokai Skill early-dissipation fix** so morph abilities never terminate mid-animation at high frame rates.
+   - *Community Research Credits: Thanks to **AhmxdNYC** (`Nioh-3-Engine`, MIT) and **yogesh1239** (`nioh3fps`, MIT) for their pioneering Nioh 3 engine optimization work.*
+8. **Living Weapon 99 Shadow Log (Experimental · Default OFF)**
    - Read-only telemetry observation mode for prototype testing; keep OFF for normal play.
 
 ### 3.2 Experimental Extensions (Writes to Character Save — Backup First!)
@@ -121,7 +131,7 @@
 
 ### 6.2 Restore Pure Vanilla
 - Clicking **`Restore Vanilla`** atomically restores all 20 clean Steam `v3.0.2.0` files from `archive_backup_v3.02_vanilla\` after SHA-256 verification and removes only suite-managed plugins/mods.
-- **Strictly preserved**: `plugins\YokaiMorphRevival_loadout.json`, `plugins\YokaiMorphRevival.ini`, `plugins\UnrestrictedSkillSlots.ini`, `dinput8.dll`, `plugins\LooseFileLoader.*`, and all third-party mods.
+- **Strictly preserved**: `plugins\YokaiMorphRevival_loadout.json`, `plugins\YokaiMorphRevival.ini`, `plugins\UnrestrictedSkillSlots.ini`, `plugins\Nioh3PerfOpt.ini`, `plugins\Nioh3PerfOpt_pso.cache`, `dinput8.dll`, `plugins\LooseFileLoader.*`, and all third-party mods.
 
 ### 6.3 Official Update Protection
 - Verified strictly for **Steam `v3.0.2.0`**. If an official patch updates `Nioh3.exe`, the header turns red (**`Update Detected — Write Locked!`**) and blocks all writes/rollbacks so old archives can never corrupt an updated game.

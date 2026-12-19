@@ -54,6 +54,8 @@
 4. **[Loose File Loader](https://www.nexusmods.com/nioh3/mods/90)** by **kassent** (source: [Nioh3-Plugins](https://github.com/kassent/Nioh3-Plugins)). The author prohibits re-uploading the compiled file to third-party sites; in the public shareable edition, please download it directly from NexusMods and import it via the manager.
 5. **miniz / zlib / nlohmann-json / fmt / spdlog** — MIT / zlib / public-domain licenses; notices included in `ThirdPartyNotices/`.
 6. **Style Meter (`src/style99/`)** — Copyright (c) 2026 **AhmxdNYC**, **MIT License** (Style Meter scoring engine & rank art in `YokaiMorphRevival.dll`).
+7. **[Nioh-3-Engine](https://github.com/AhmxdNYC/Nioh-3-Engine)** — Author: **AhmxdNYC**, **MIT License** (CPU/engine optimization research referenced in `Nioh3PerfOpt.dll`). See `ThirdPartyNotices/Nioh-3-Engine.txt`.
+8. **[nioh3fps](https://github.com/yogesh1239/nioh3fps)** — Author: **yogesh1239**, **MIT License** (Adaptive real-time pacing & render-pass research referenced in `Nioh3PerfOpt.dll`). See `ThirdPartyNotices/nioh3fps.txt`.
 
 **前置来源与版本说明 / Prerequisite Edition Notice**
 
