@@ -445,8 +445,9 @@ try {
     Assert-True ([System.IO.File]::Exists((Join-Path $rc2Game 'archive_backup_v3.02_vanilla\vanilla_backup_manifest.json'))) 'v3.02 vanilla backup not created on RC2 upgrade!'
     Assert-True (-not [System.IO.File]::Exists((Join-Path $rc2Game 'mods\YokaiMorph_V4_N2Port\0x14EF2B85.g1a'))) 'Retired RC2 0x14EF2B85.g1a was NOT removed during RC2 upgrade!'
     Assert-True ((Get-Sha256Upper (Join-Path $rc2Game 'mods\ModSuite_KiPulseSound\0x8627BCDF.srsa')) -eq '8E56435C965F821A87A7379C6766FC5C3826729BE6DE9C3E6CA8E70B9834F2CA') 'Stale RC2 KiPulseSound was NOT upgraded to v3.0.2.0!'
-    Assert-True ((Get-Sha256Upper (Join-Path $rc2Game 'plugins\YokaiMorphRevival.dll')) -eq '25410BC8F1EAE08A8B1ED2CC7C50128741F000939468546E6218C0377AC66B57') 'YMR DLL not upgraded!'
+    Assert-True ((Get-Sha256Upper (Join-Path $rc2Game 'plugins\YokaiMorphRevival.dll')) -eq '59E2DF99B3C720BB6A46F28E561E904DBD663934B8C93C5805E71255A1B0AEAD') 'YMR DLL not upgraded!'
     Assert-True ((Get-Sha256Upper (Join-Path $rc2Game 'plugins\UnrestrictedSkillSlots.dll')) -eq '4ED4987AFE3B43E7E05F03EE7EE3424E9544DF9446A421C25A7BC4C7E826A0B8') 'USS DLL not upgraded!'
+    Assert-True ((Get-Sha256Upper (Join-Path $rc2Game 'plugins\Nioh3PerfOpt.dll')) -eq '40D5FB3DEEEF5A16291316391B629B93C25A4E6760AC95500840CE926509CF75') 'Nioh3PerfOpt DLL not installed on RC2 upgrade!'
     Assert-True (([System.IO.File]::ReadAllText($rc2LoadoutPath)) -ceq $rc2LoadoutText) 'RC2 loadout.json altered during upgrade!'
     $rc2IniAfter = [System.IO.File]::ReadAllText($rc2IniPath, [System.Text.Encoding]::UTF8)
     Assert-True ($rc2IniAfter -match '(?m)^\s*KbmSlot1Key\s*=\s*Q\b') 'RC2 custom KbmSlot1Key=Q lost during upgrade!'
